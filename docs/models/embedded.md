@@ -6,44 +6,40 @@ Full payload of the event.
 
 ```typescript
 import { Embedded } from "mollie-api-typescript/models";
-import { RFCDate } from "mollie-api-typescript/types";
 
 let value: Embedded = {
   entity: {
-    resource: "business-account-draft-transfer",
-    id: "badrt_87GByBuj4UCcUTEbs6aGJ",
+    resource: "dispute",
+    id: "dsp_5B8cwPMGnU",
     mode: "live",
-    debtor: {
-      fullName: "Jan Jansen",
-      account: {
-        iban: "NL02ABNA0123456789",
-      },
+    createdAt: "2024-03-20T09:13:37+00:00",
+    updatedAt: new Date("2026-01-15T10:30:00Z"),
+    responseDueBefore: new Date("2024-02-12T12:13:35.0Z"),
+    reason: {
+      code: "4855",
+      description: "Goods or services not provided or not as described",
     },
-    creditor: {
-      fullName: "Jan Jansen",
-      account: {
-        iban: "NL02ABNA0123456789",
-      },
-    },
+    status: "response-required",
     amount: {
       currency: "EUR",
       value: "10.00",
     },
-    description: "Invoice 12345",
-    scheduledExecutionDate: new RFCDate("2025-03-01"),
-    status: "pending-review",
-    statusReason: {
-      code: "deleted-by-creator",
-      message: "The draft transfer has been deleted by the user who created it",
-    },
-    createdAt: "2024-03-20T09:13:37+00:00",
-    approvedAt: "2025-01-01T12:05:00+00:00",
-    declinedAt: "2025-01-01T12:05:00+00:00",
-    deletedAt: "2025-01-01T12:05:00+00:00",
+    paymentId: "tr_5B8cwPMGnU",
     links: {
       self: {
-        href:
-          "https://api.mollie.com/v2/business-accounts/draft-transfers/badrt_87GByBuj4UCcUTEbs6aGJ",
+        href: "https://...",
+        type: "application/hal+json",
+      },
+      payment: {
+        href: "https://...",
+        type: "application/hal+json",
+      },
+      defenses: {
+        href: "https://...",
+        type: "application/hal+json",
+      },
+      documentation: {
+        href: "https://...",
         type: "application/hal+json",
       },
     },

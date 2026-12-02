@@ -25,6 +25,8 @@ import {
   EntityChargeback,
   EntityChargeback$inboundSchema,
 } from "./entitychargeback.js";
+import { EntityDispute, EntityDispute$inboundSchema } from "./entitydispute.js";
+import { EntityFile, EntityFile$inboundSchema } from "./entityfile.js";
 import {
   EntityPayoutResponse,
   EntityPayoutResponse$inboundSchema,
@@ -116,6 +118,12 @@ export const EntityWebhookEventWebhookEventTypes = {
     "unmatched-credit-transfer.return.failed",
   ReportCompleted: "report.completed",
   ReportFailed: "report.failed",
+  DisputeCreated: "dispute.created",
+  DisputeUpdated: "dispute.updated",
+  DisputeResolved: "dispute.resolved",
+  FileAccepted: "file.accepted",
+  FileRejected: "file.rejected",
+  FileFailed: "file.failed",
   Wildcard: "*",
 } as const;
 /**
@@ -131,8 +139,10 @@ export type EntityWebhookEventWebhookEventTypes = OpenEnum<
 export type Entity =
   | PaymentLinkResponse
   | TransferResponse
+  | EntityDispute
   | PaymentResponse
   | RefundResponse
+  | EntityFile
   | DraftTransferResponse
   | CaptureResponse
   | BusinessAccountResponse
@@ -147,8 +157,10 @@ export type Embedded = {
   entity?:
     | PaymentLinkResponse
     | TransferResponse
+    | EntityDispute
     | PaymentResponse
     | RefundResponse
+    | EntityFile
     | DraftTransferResponse
     | CaptureResponse
     | BusinessAccountResponse
@@ -216,8 +228,10 @@ export const Entity$inboundSchema: z.ZodType<Entity, z.ZodTypeDef, unknown> = z
   .union([
     PaymentLinkResponse$inboundSchema,
     TransferResponse$inboundSchema,
+    EntityDispute$inboundSchema,
     PaymentResponse$inboundSchema,
     RefundResponse$inboundSchema,
+    EntityFile$inboundSchema,
     DraftTransferResponse$inboundSchema,
     CaptureResponse$inboundSchema,
     BusinessAccountResponse$inboundSchema,
@@ -245,8 +259,10 @@ export const Embedded$inboundSchema: z.ZodType<
   entity: z.union([
     PaymentLinkResponse$inboundSchema,
     TransferResponse$inboundSchema,
+    EntityDispute$inboundSchema,
     PaymentResponse$inboundSchema,
     RefundResponse$inboundSchema,
+    EntityFile$inboundSchema,
     DraftTransferResponse$inboundSchema,
     CaptureResponse$inboundSchema,
     BusinessAccountResponse$inboundSchema,
