@@ -8,5 +8,7 @@ import { MollieHooks } from "./mollie-hooks.js";
  */
 
 export function initHooks(hooks: Hooks) {
-  hooks.registerBeforeCreateRequestHook(new MollieHooks());
+  const mollieHooks = new MollieHooks();
+  hooks.registerBeforeCreateRequestHook(mollieHooks);
+  hooks.registerSDKInitHook(mollieHooks);
 }
