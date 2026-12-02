@@ -6,7 +6,6 @@
 import { SDKHooks } from "../hooks/hooks.js";
 import { HookContext } from "../hooks/types.js";
 import {
-  ClientCreationError,
   ConnectionError,
   InvalidRequestError,
   RequestAbortedError,
@@ -29,7 +28,6 @@ import { Logger } from "./logger.js";
 import { combineSignals } from "./primitives.js";
 import { retry, RetryConfig } from "./retries.js";
 import { SecurityState } from "./security.js";
-import { clientCanHaveGlobalFields, clientHasGlobalFields } from "../hooks/mollie-auth-utils.js";
 
 export type RequestOptions = {
   /**
@@ -116,12 +114,6 @@ export class ClientSDK {
     this.#logger = this._options.debugLogger;
     if (!this.#logger && env().CLIENT_DEBUG) {
       this.#logger = console;
-    }
-
-    if (!clientCanHaveGlobalFields(options) && clientHasGlobalFields(options)) {
-      throw new ClientCreationError("Invalid client configuration", {
-        cause: 'Global fields like testmode and profileId can only be set when using an Access or oAuth Key.'
-      });
     }
   }
 

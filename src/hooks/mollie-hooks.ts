@@ -1,10 +1,20 @@
 import { RequestInput } from "../lib/http.js";
-import { BeforeCreateRequestHook, HookContext } from "./types.js";
-import { SDK_METADATA } from "../lib/config.js";
+import { BeforeCreateRequestHook, HookContext, SDKInitHook } from "./types.js";
+import { SDK_METADATA, SDKOptions } from "../lib/config.js";
+import { ClientCreationError } from "../models/errors/httpclienterrors.js";
 import { globalUsage } from "./global-usage.js";
-import { clientCanHaveGlobalFields } from "./mollie-auth-utils.js";
+import { clientCanHaveGlobalFields, clientHasGlobalFields } from "./mollie-auth-utils.js";
 
-export class MollieHooks implements BeforeCreateRequestHook {
+export class MollieHooks implements BeforeCreateRequestHook, SDKInitHook {
+    sdkInit(opts: SDKOptions): SDKOptions {
+        if (!clientCanHaveGlobalFields(opts) && clientHasGlobalFields(opts)) {
+            throw new ClientCreationError("Invalid client configuration", {
+                cause: "Global fields like testmode and profileId can only be set when using an Access or oAuth Key.",
+            });
+        }
+        return opts;
+    }
+
     beforeCreateRequest(hookContext: HookContext, input: RequestInput): RequestInput {
         // Validate path parameters
         this.validatePathParameters(input);
