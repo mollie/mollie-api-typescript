@@ -5,7 +5,7 @@
 
 import * as z from "zod/v3";
 import { remap as remap$ } from "../lib/primitives.js";
-import { safeParse } from "../lib/schemas.js";
+import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import * as openEnums from "../types/enums.js";
 import { OpenEnum } from "../types/enums.js";
 import { Result as SafeParseResult } from "../types/fp.js";
@@ -117,10 +117,12 @@ export const EntityDisputeReason$inboundSchema: z.ZodType<
   EntityDisputeReason,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  code: z.string().optional(),
-  description: z.string().optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    code: z.string().optional(),
+    description: z.string().optional(),
+  })
+);
 
 export function entityDisputeReasonFromJSON(
   jsonString: string,
@@ -137,19 +139,23 @@ export const EntityDisputeStatus$inboundSchema: z.ZodType<
   EntityDisputeStatus,
   z.ZodTypeDef,
   unknown
-> = openEnums.inboundSchema(EntityDisputeStatus);
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EntityDisputeStatus)
+);
 
 /** @internal */
 export const EntityDisputeLinks$inboundSchema: z.ZodType<
   EntityDisputeLinks,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  self: Url$inboundSchema.optional(),
-  payment: Url$inboundSchema.optional(),
-  defenses: Url$inboundSchema.optional(),
-  documentation: Url$inboundSchema.optional(),
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    self: Url$inboundSchema.optional(),
+    payment: Url$inboundSchema.optional(),
+    defenses: Url$inboundSchema.optional(),
+    documentation: Url$inboundSchema.optional(),
+  })
+);
 
 export function entityDisputeLinksFromJSON(
   jsonString: string,
@@ -166,25 +172,29 @@ export const EntityDispute$inboundSchema: z.ZodType<
   EntityDispute,
   z.ZodTypeDef,
   unknown
-> = z.object({
-  resource: z.string(),
-  id: z.string(),
-  mode: Mode$inboundSchema,
-  createdAt: z.string(),
-  updatedAt: z.string().datetime({ offset: true }).transform(v => new Date(v)),
-  responseDueBefore: z.string().datetime({ offset: true }).transform(v =>
-    new Date(v)
-  ),
-  reason: z.lazy(() => EntityDisputeReason$inboundSchema),
-  status: EntityDisputeStatus$inboundSchema,
-  amount: Amount$inboundSchema,
-  paymentId: z.string(),
-  _links: z.lazy(() => EntityDisputeLinks$inboundSchema),
-}).transform((v) => {
-  return remap$(v, {
-    "_links": "links",
-  });
-});
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    resource: z.string(),
+    id: z.string(),
+    mode: Mode$inboundSchema,
+    createdAt: z.string(),
+    updatedAt: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    responseDueBefore: z.string().datetime({ offset: true }).transform(v =>
+      new Date(v)
+    ),
+    reason: z.lazy(() => EntityDisputeReason$inboundSchema),
+    status: EntityDisputeStatus$inboundSchema,
+    amount: Amount$inboundSchema,
+    paymentId: z.string(),
+    _links: z.lazy(() => EntityDisputeLinks$inboundSchema),
+  }).transform((v) => {
+    return remap$(v, {
+      "_links": "links",
+    });
+  })
+);
 
 export function entityDisputeFromJSON(
   jsonString: string,
