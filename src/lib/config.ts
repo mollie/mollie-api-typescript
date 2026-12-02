@@ -79,7 +79,7 @@ export const SDK_METADATA = {
   language: "typescript",
   openapiDocVersion: "1.0.0",
   sdkVersion: "1.12.49",
-  genVersion: "2.961.1",
+  genVersion: "2.969.4",
   userAgent:
-    "speakeasy-sdk/typescript 1.12.49 2.961.1 1.0.0 mollie-api-typescript",
+    "speakeasy-sdk/typescript 1.12.49 2.969.4 1.0.0 mollie-api-typescript",
 } as const;
