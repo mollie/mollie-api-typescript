@@ -1,9 +1,8 @@
 import { RequestInput } from "../lib/http.js";
 import { BeforeCreateRequestHook, HookContext, SDKInitHook } from "./types.js";
 import { SDK_METADATA, SDKOptions } from "../lib/config.js";
-import { ClientCreationError } from "../models/errors/httpclienterrors.js";
 import { globalUsage } from "./global-usage.js";
-import { clientCanHaveGlobalFields, clientHasGlobalFields } from "./mollie-auth-utils.js";
+import { clientCanHaveGlobalFields, ClientCreationError, clientHasGlobalFields } from "./mollie-auth-utils.js";
 
 export class MollieHooks implements BeforeCreateRequestHook, SDKInitHook {
     sdkInit(opts: SDKOptions): SDKOptions {
