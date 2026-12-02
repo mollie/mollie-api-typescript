@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 76982daf-49ff-4801-baec-ca0febb15538
 management:
-  docChecksum: 4afb838923553b2c29b8409cad5fe1f4
+  docChecksum: d25df759f2117bc41458cc85f3cc9607
   docVersion: 1.0.0
   speakeasyVersion: 1.809.0
   generationVersion: 2.961.1
@@ -11,9 +11,9 @@ management:
   installationURL: https://github.com/mollie/mollie-api-typescript
   published: true
 persistentEdits:
-  generation_id: 51bf5bf2-521e-4d02-a7e4-f9d12674e858
-  pristine_commit_hash: 3378eff9931fe03b0c13afbd2f9ae3432d151cf2
-  pristine_tree_hash: bcbedba83f8b42853dbb2e66b24a99572ad004a2
+  generation_id: b075c8fa-3b90-46d2-9e89-b021c1c73bd1
+  pristine_commit_hash: 346aa5049bb09d7bacab5675b403a100e6275a57
+  pristine_tree_hash: 5f71397553e67d28f8070a3bef93aa905be14f10
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -28,6 +28,7 @@ features:
     globalServerURLs: 2.83.1
     globals: 2.82.2
     groups: 2.81.3
+    ignores: 2.81.1
     inputOutputModels: 2.82.1
     methodArguments: 0.1.2
     methodSecurity: 2.82.8
@@ -290,8 +291,8 @@ trackedFiles:
     pristine_git_object: 5e2046655afe3af7c35f64b97930f2d0885a58ee
   docs/models/createwebhook.md:
     id: 3103d2a611e4
-    last_write_checksum: sha1:d4b4d57deee3003c9df290d46d832a7b809b2775
-    pristine_git_object: 86525f8860a0b7792b8b404873481312f9969fef
+    last_write_checksum: sha1:c681b1c429de5bfc21d118a5f07c5c9eb9a5a049
+    pristine_git_object: 6a8f48ec77aca870ab0e6b6883e205c2655ac562
   docs/models/createwebhooklinks.md:
     id: 3ca78cee0264
     last_write_checksum: sha1:7ac87b7edb59af107dc0649f2025039760fd6fc7
@@ -374,12 +375,12 @@ trackedFiles:
     pristine_git_object: 79e4b0bde9ead59d2224a912349704256a505414
   docs/models/embedded.md:
     id: 1c789be188a3
-    last_write_checksum: sha1:0e599dc8f74f3490911f37a2da41530aa8694aaa
-    pristine_git_object: e41e9ede005e2f42409fdc2ada164bd4f1b7a962
+    last_write_checksum: sha1:35faebe362f2deada15496ae2818a1eb74bba3b0
+    pristine_git_object: 8aef83e545ec41c008536582769387d1873a9a0e
   docs/models/entity.md:
     id: 903c73579a5c
-    last_write_checksum: sha1:940e0e46ea31994db61e0b7d483d34e912f5389a
-    pristine_git_object: b6923ee87a3ea53e7aebe6570072d1d57ab9205e
+    last_write_checksum: sha1:3f3e2841b9c39eea4efb49d8c1945e13cd27400b
+    pristine_git_object: 7d8d99e6076e5dd1fec45c4adea6f4894f071ada
   docs/models/entitybalance.md:
     id: aa9b25037f5a
     last_write_checksum: sha1:83471217708a78ffce5c060200023382aae6167d
@@ -480,6 +481,34 @@ trackedFiles:
     id: 388bbc5399a9
     last_write_checksum: sha1:667b08c662d8fa7dc764ba862ff881258bc82919
     pristine_git_object: 180edaf39e5240fc8a66a1414ac6b901ee0af8d7
+  docs/models/entitydispute.md:
+    id: ee9e9e6ceabd
+    last_write_checksum: sha1:579e2e5c0ad4da477151d9226dae0005169ba403
+    pristine_git_object: f8290126a1a68bd26564678ce2315a2c266f6111
+  docs/models/entitydisputelinks.md:
+    id: 2dfafc55afc5
+    last_write_checksum: sha1:4bb22ae989fa180d8a4be5a19c4c451e01f5b267
+    pristine_git_object: 9c8de24d617ba495fda74f9cff8ad2eb3aecc914
+  docs/models/entitydisputereason.md:
+    id: 9a59d2473f5d
+    last_write_checksum: sha1:fdb04370818a52a4959f49b6ac3b3a113d9d9550
+    pristine_git_object: 756fb06adb401b4bf4cd6e55de8e40f61abeec9a
+  docs/models/entitydisputestatus.md:
+    id: c05c23c70948
+    last_write_checksum: sha1:65929f68ddab77476c96bbb2967c974776c86b4c
+    pristine_git_object: eb8c60735a873be17754e8ac808c7bb4e3794cda
+  docs/models/entityfile.md:
+    id: d99f91f834fd
+    last_write_checksum: sha1:229dcb58b8751a4ce4a19838897f7c426b816c01
+    pristine_git_object: 540e28c839a99aac36ec70b83fa153c6cd5f7151
+  docs/models/entityfilelinks.md:
+    id: e7b1956d927f
+    last_write_checksum: sha1:fcf6ee994ecd34f3adb7687b423af56547e9b39e
+    pristine_git_object: d5c83d3e5983e40f35a93c3084daaecdb76b1739
+  docs/models/entityfilestatus.md:
+    id: f5ddc61c3c25
+    last_write_checksum: sha1:a12c9221ec490d5311ddc29495f91048447a9e00
+    pristine_git_object: 1c5eab357ef1c2cab2d0c1e9d15a28395272110c
   docs/models/entityinvoice.md:
     id: 7f80794812d3
     last_write_checksum: sha1:9bea9dc5ee0d421560a6b8ea7f2ff79879fe59a8
@@ -686,20 +715,20 @@ trackedFiles:
     pristine_git_object: 110debd370ba56d92b73826c4446f0818ff6088a
   docs/models/entitywebhook.md:
     id: 361d48680953
-    last_write_checksum: sha1:9f803b75c83a4b021a262e76a389a46cdc3f3e39
-    pristine_git_object: 75fdfcf7b2f59fa62e6312c271a88329c7810987
+    last_write_checksum: sha1:bf9b7642ea0fbefbc33f54b513b2be974c703fad
+    pristine_git_object: cf2dd7a1216e58e2a155765e19e9036045ed51ad
   docs/models/entitywebhookevent.md:
     id: 4608ce0972bf
-    last_write_checksum: sha1:ea27a84ef8c90ac46465c2599e41b613754c918e
-    pristine_git_object: 5ff6c617330b182147d4fe7fe240fb56f07e564e
+    last_write_checksum: sha1:6e6b1d20d3044fd4de265c72b7a6a010552a2a53
+    pristine_git_object: 4d2bccd7f9888b1756f1d5b69d9b5f2dfe359c78
   docs/models/entitywebhookeventlinks.md:
     id: 14a5bb4d4b2f
     last_write_checksum: sha1:ba8a8f0cf399cbbbe5c9478357a840828e8b866c
     pristine_git_object: 5217d72c8c509180ef7b7fdc37675be98fc57522
   docs/models/entitywebhookeventwebhookeventtypes.md:
     id: 197b04a2a12d
-    last_write_checksum: sha1:d976c5b17b9e8f004c8847460f85e716f6313486
-    pristine_git_object: fce9612d311f149067ef101f8360467db3e0644f
+    last_write_checksum: sha1:09764e65852171b4c05fb4cd31c39c64385888cb
+    pristine_git_object: e5a8c03be5bec8eba49c6d3c9d1107c3e679facc
   docs/models/entitywebhooklinks.md:
     id: 604767b2d528
     last_write_checksum: sha1:d0d70e5a81669eae30e83c7d0238625aeaf60079
@@ -962,8 +991,8 @@ trackedFiles:
     pristine_git_object: 6290e602a3ce86451324112fd39f85df6f30ad42
   docs/models/listentitywebhook.md:
     id: b9a1bc200a10
-    last_write_checksum: sha1:8593102ade0cd4a38ec3518e0123a1e2029c2ac9
-    pristine_git_object: 793bb63c96b6215979a986c8a973007c6ee575a9
+    last_write_checksum: sha1:521bf4961f9ac2235db5dff9f79faf8aa6650493
+    pristine_git_object: 0c720589454c09fcca9cac411c7de152e60b6a9d
   docs/models/listentitywebhooklinks.md:
     id: 35f28e909bf0
     last_write_checksum: sha1:0d4b0a4de0b874e9fb984b6989fb828de40c46c2
@@ -1394,8 +1423,8 @@ trackedFiles:
     pristine_git_object: 64259cd1e91947412cdbc89c4403f3f8db72bd26
   docs/models/operations/createbusinessaccountrequest.md:
     id: 617052307ba5
-    last_write_checksum: sha1:b9b84ef8c7c7ae2b7d59a88f7a6592e6093beac9
-    pristine_git_object: 503df0bc785540209d0e6eaa1a9592f3231d83f7
+    last_write_checksum: sha1:aaf95695b50190f3416b38e8c0210a40b3cb1ecf
+    pristine_git_object: b3e75f9681b9a2f68c8c90b5cecad46b3386d6b0
   docs/models/operations/createbusinessaccountrequestbody.md:
     id: 688f4dcd44da
     last_write_checksum: sha1:a15d9fa4d8c67d8264849e170e6b7b7183972096
@@ -2558,8 +2587,8 @@ trackedFiles:
     pristine_git_object: 90c4905720ea4aac42370f47c29d8fb1cd070d22
   docs/models/operations/listwebhooksembedded.md:
     id: b9954be1eb4f
-    last_write_checksum: sha1:15333124d172b7c02ae0107bd03f238c8ce4dc38
-    pristine_git_object: 9f2400351a9ad8257372969b04e6b75b5454af19
+    last_write_checksum: sha1:67dc05519966538d86dc13ffc0787230ce12f89f
+    pristine_git_object: 8c737ecc2194509e1df5a8de605eb208bba01823
   docs/models/operations/listwebhooksglobals.md:
     id: ec97c0ab3cb7
     last_write_checksum: sha1:03bd7473b1a6c3dae16c0adfb92e20c317d2c39b
@@ -3008,6 +3037,10 @@ trackedFiles:
     id: af47c728a319
     last_write_checksum: sha1:4254c8e69dcb9debd0ee3dc1634fa9679c3161d1
     pristine_git_object: 08737d709483fc92eabb4513a50977b358e9dc74
+  docs/models/purpose.md:
+    id: 911feb51081e
+    last_write_checksum: sha1:a50eba0702941af257dfca624837b07fac0cc99f
+    pristine_git_object: 651c85099cd0d367fc08c2edaba5d9d5309c53df
   docs/models/rate.md:
     id: 85de0d5f4416
     last_write_checksum: sha1:58c7cea6af24ae60d99aa1f2b37860a8d99c51e1
@@ -3618,16 +3651,16 @@ trackedFiles:
     pristine_git_object: bf00c815a138b20b49f86c15e36d6c3d238ad8cb
   docs/models/webhookeventtypes.md:
     id: 9f3a891e62d0
-    last_write_checksum: sha1:5e22a1a5662fb998b526ac60e5cd4ce9240a2c93
-    pristine_git_object: ef632e0e789671ea02255db6713b7f9fa48b5809
+    last_write_checksum: sha1:a7e5a00cbc3cf0bf1eaf86d7a6b05c98f3aff5e1
+    pristine_git_object: 8109f41cbb001b3cd8170921d7893d2a19623375
   docs/models/webhookstatus.md:
     id: 68d3b89180be
     last_write_checksum: sha1:a630589a089fac56e988fbfc73db108091cb200c
     pristine_git_object: aae63e878df720c3511f5613ade6f2b0b211efde
   docs/sdks/accounts/README.md:
     id: d6c754b1ca96
-    last_write_checksum: sha1:cb0af2092130e717ae0064146d18e8737c9d0da3
-    pristine_git_object: a633a70dd72875bfd60b25609dcaf48cdd26ce13
+    last_write_checksum: sha1:f9eeac2a42e464180e6eb7a661519fcc1930d2bd
+    pristine_git_object: 5a8104e2b2efbd96b0363613d733984067076fbf
   docs/sdks/balances/README.md:
     id: 6ca85866f00d
     last_write_checksum: sha1:0bdbfe89807059f87e4fd016d4a1b438a729e026
@@ -3802,24 +3835,24 @@ trackedFiles:
     pristine_git_object: d10b7be9e8140e55332ca52fe2e81c56096c954e
   src/funcs/accountsCreateAccount.ts:
     id: 941f478254e4
-    last_write_checksum: sha1:07d3dda9a504363b40febefbd39c6d555334a304
-    pristine_git_object: 64fa9b1b136e00729a5d86332e72fbe367994c8b
+    last_write_checksum: sha1:5df88b7eee9320aabea9dd8ead85edc183cb6f7c
+    pristine_git_object: dbab781dff704036419e1c0c755aabf428c7d674
   src/funcs/accountsGet.ts:
     id: d510cda6e9c2
-    last_write_checksum: sha1:c6c41e350522d8c2a63211b8ea65fc8ef02ecd28
-    pristine_git_object: c525c50559b5a0554e207efbd93b41b4dab93440
+    last_write_checksum: sha1:fe9832e14bc5ee0d481389e052b586d2481c761c
+    pristine_git_object: 3bb22cd8784370993462cce81d82335511d72dcc
   src/funcs/accountsGetAccount.ts:
     id: 64a1ea801d45
-    last_write_checksum: sha1:602f2c2aad21dd589a804a6d45a7a9f2a0f4faf2
-    pristine_git_object: c62178b0180be6312a5449e68798307851f69daf
+    last_write_checksum: sha1:b55f30a7cd8902c9beedaac25cf374f003ea53a7
+    pristine_git_object: 5a4da05ae65a567e48e8d535390c8de42ad5cec9
   src/funcs/accountsList.ts:
     id: d5dc1c9c2e7b
-    last_write_checksum: sha1:e6041695af7f50141743007b731f9946b30e29b8
-    pristine_git_object: e4fad178ceabe1de44b77ca0a726d330ddd49737
+    last_write_checksum: sha1:bad55219222ed4ed3732ece05c26e737479f279c
+    pristine_git_object: 32a6cb3510ad8616a6de00677623c42837e47c69
   src/funcs/accountsListAccounts.ts:
     id: 3152dffe957e
-    last_write_checksum: sha1:0240df60a5c93af27a176a8a93fa6d5c69fdf502
-    pristine_git_object: 3a6ee3b41b8f062b2bceb6b21ae6a5cbc6341859
+    last_write_checksum: sha1:fdd19f584b3959a4bbfc70c4341f64c9b5256dfe
+    pristine_git_object: d4454817b184b02e614a40d9421b28028f423e04
   src/funcs/balanceTransfersCreate.ts:
     id: 144f52b655ea
     last_write_checksum: sha1:a40ed057432ff5b798c9e06787e794fa26f75a4a
@@ -4338,7 +4371,7 @@ trackedFiles:
     pristine_git_object: de7f4565e1f41b78b77a42c2e3ae01a761920afc
   src/index.ts:
     id: c5fb850250c7
-    last_write_checksum: sha1:d17689619de8fa08eca22d0c848343f9b3fac9a6
+    last_write_checksum: sha1:7ed2a5fa061eff70d4a20f33fc3269c60a5b1821
     pristine_git_object: 35c2fb4c999bde2ca2b78b36088b052235d4bdff
   src/lib/base64.ts:
     id: "598522066688"
@@ -4386,7 +4419,7 @@ trackedFiles:
     pristine_git_object: 094499f7b29dae06a9ba30b925ab332d8b8ed924
   src/lib/sdks.ts:
     id: 8a6d91f1218d
-    last_write_checksum: sha1:af3d401eb872c03e242342fea4c0c020e74bdcd4
+    last_write_checksum: sha1:fd7a1e788023c2a1ba06724bbcc48ef5bce9f9e3
     pristine_git_object: e9a45a0549036663d6ecd487db3c594c9560b7b8
   src/lib/security.ts:
     id: 0502afa7922e
@@ -5255,6 +5288,14 @@ trackedFiles:
     id: 65180cd2134c
     last_write_checksum: sha1:c9b7720594f73107de5628e121a1e9630a79d880
     pristine_git_object: f7b033d6900ce71bbdd27485b6920c0472accd43
+  src/models/entitydispute.ts:
+    id: 0554f1d9601a
+    last_write_checksum: sha1:c526e4c6ac2289c5ae4a9adfe92831936b46ddc7
+    pristine_git_object: 3fae021f9bba3399218a251bd7a360c983c31adf
+  src/models/entityfile.ts:
+    id: 41b5d2206a91
+    last_write_checksum: sha1:ff0c848053803344733359e99b243d181b0302b3
+    pristine_git_object: f271a7d978302b4851246916255b103fdb2b4c6e
   src/models/entityinvoice.ts:
     id: d802d46c038b
     last_write_checksum: sha1:4da15d7be21415d2c0c66bf537142fd736f51d0f
@@ -5313,8 +5354,8 @@ trackedFiles:
     pristine_git_object: 6aab142e8c984bf939fa09cc222ea833b6a27650
   src/models/entitywebhookevent.ts:
     id: a5f0d7ee2012
-    last_write_checksum: sha1:e93f01a3a74760b6a22b33a69c2926f62e03a7a6
-    pristine_git_object: ade3727198d44f87b1be3a1d50718dfade7e6451
+    last_write_checksum: sha1:5c2b11f56e30525dae0f73e8bc6c2ba2c506df13
+    pristine_git_object: 9501718ee3c1f6997341ba86eaa8d69f23fe4659
   src/models/errorresponse.ts:
     id: 55a21b891851
     last_write_checksum: sha1:764857bf667325dc5049ab5527bc372a2b8e2858
@@ -5333,7 +5374,7 @@ trackedFiles:
     pristine_git_object: 02f736dc1a6a6206c16d15b90025ea4d67bd0d47
   src/models/errors/httpclienterrors.ts:
     id: 6948de76af99
-    last_write_checksum: sha1:192b0b2cf9d1adf7bfb099ea4c367c6830968401
+    last_write_checksum: sha1:ecfe6470690d643550eb3f425796c18ff9311aa7
     pristine_git_object: 53bb3cfae157b89fda8e4a5b0f1dd709da82c1c9
   src/models/errors/index.ts:
     id: c4e22507cb83
@@ -5353,8 +5394,8 @@ trackedFiles:
     pristine_git_object: c575be7a68de5750041bc51b5b1296493dfa2bab
   src/models/index.ts:
     id: f93644b0f37e
-    last_write_checksum: sha1:bd18478b9c993e29544015079cdbaefe2ce000f7
-    pristine_git_object: f0f126dd73e4a108aee5ea5fa88ea613484492cf
+    last_write_checksum: sha1:957edcc9bf9935c8bad992072a516cf1d368d7b6
+    pristine_git_object: 6fbfc26dc4b2785ebb00c3f5e743f69833407045
   src/models/linecategories.ts:
     id: 502e2d0ea1e2
     last_write_checksum: sha1:cdef34c68b38732566990ec0c57ec8c915c3adce
@@ -6577,16 +6618,16 @@ trackedFiles:
     pristine_git_object: 81e30a8d6bc95b888d33b4ded3d02423e8ad6a98
   src/models/webhookeventtypes.ts:
     id: 30a0f0667a6f
-    last_write_checksum: sha1:186f66e118804f388031e94cbc12116cf76a1b6f
-    pristine_git_object: 2805b10a55d8055245bcf3fcdbb74fa0138ec316
+    last_write_checksum: sha1:057179d5c45655766ed6722d142bb22e34b63336
+    pristine_git_object: 85c0befb829e7bef7c26f2c08186bd5e5e5fe670
   src/models/webhookstatus.ts:
     id: 6c9f7f890791
     last_write_checksum: sha1:1dff0ad624159d1f21c770cc777d539c34197b91
     pristine_git_object: 5a2a64426229ebc22e7a296a7a60292af24cd65e
   src/sdk/accounts.ts:
     id: a4031260e046
-    last_write_checksum: sha1:5a816eea5ad6da25ae1f64f8e735592a9b914bd7
-    pristine_git_object: 0ba32445fa27c28a569451aa4716353eb6cb8d7d
+    last_write_checksum: sha1:fe889618b189e4ff5ae7cbae061fa7dcb27785a1
+    pristine_git_object: df0ca2fab1aa91aff1ee07c99e851f6c8791c88e
   src/sdk/balances.ts:
     id: 9ad229cb9d64
     last_write_checksum: sha1:6dfdd29419b820f775a5bd2b7d2839568a1c99ba
@@ -12069,7 +12110,6 @@ examples:
         "201":
           application/hal+json: {"resource": "business-account", "id": "ba_nopqrstuvwxyz23456789A", "accountDetails": {"accountHolderName": "Mollie B.V.", "name": "Main Checking Account", "currency": "EUR", "iban": "NL95MLLE1234567890", "bic": "MLLENL2AXXX"}, "balance": {"total": {"currency": "EUR", "value": "0.00"}}, "status": "active", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "_links": {"self": {"href": "https://api.mollie.com/v2/business-accounts/accounts/ba_nopqrstuvwxyz23456789A", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/create-business-account", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: "## Typescript SDK Changes:\n* `client.webhooks.create()`: \n  *  `request` **Changed**\n  *  `response.eventTypes[].enum(businessAccount.created)` **Added** (Breaking ⚠️)\n* `client.webhooks.list()`: \n  *  `request` **Changed**\n  *  `response.Embedded.webhooks[].eventTypes[].enum(businessAccount.created)` **Added** (Breaking ⚠️)\n* `client.webhooks.update()`: \n  *  `request` **Changed**\n  *  `response.eventTypes[].enum(businessAccount.created)` **Added** (Breaking ⚠️)\n* `client.webhooks.get()`: \n  *  `request` **Changed**\n  *  `response.eventTypes[].enum(businessAccount.created)` **Added** (Breaking ⚠️)\n* `client.webhookEvents.get()`: \n  *  `request` **Changed**\n  *  `response` **Changed** (Breaking ⚠️)\n* `client.transfers.create()`: \n  *  `request.idempotencyKey1` **Removed** (Breaking ⚠️)\n* `client.refunds.create()`:  `request` **Changed**\n* `client.paymentLinks.get()`:  `request` **Changed**\n* `client.balances.getPrimary()`:  `request` **Changed**\n* `client.balances.getReport()`:  `request` **Changed**\n* `client.balances.listTransactions()`:  `request` **Changed**\n* `client.reports.create()`:  `request` **Changed**\n* `client.reports.get()`:  `request` **Changed**\n* `client.settlements.list()`:  `request` **Changed**\n* `client.settlements.get()`:  `request` **Changed**\n* `client.settlements.getOpen()`:  `request` **Changed**\n* `client.settlements.getNext()`:  `request` **Changed**\n* `client.settlements.listPayments()`:  `request` **Changed**\n* `client.settlements.listCaptures()`:  `request` **Changed**\n* `client.settlements.listRefunds()`:  `request` **Changed**\n* `client.settlements.listChargebacks()`:  `request` **Changed**\n* `client.invoices.list()`:  `request` **Changed**\n* `client.invoices.get()`:  `request` **Changed**\n* `client.permissions.list()`:  `request` **Changed**\n* `client.permissions.get()`:  `request` **Changed**\n* `client.organizations.get()`:  `request` **Changed**\n* `client.organizations.getCurrent()`:  `request` **Changed**\n* `client.organizations.getPartner()`:  `request` **Changed**\n* `client.profiles.create()`:  `request` **Changed**\n* `client.profiles.list()`:  `request` **Changed**\n* `client.profiles.get()`:  `request` **Changed**\n* `client.profiles.update()`:  `request` **Changed**\n* `client.profiles.delete()`:  `request` **Changed**\n* `client.profiles.getCurrent()`:  `request` **Changed**\n* `client.onboarding.get()`:  `request` **Changed**\n* `client.onboarding.submit()`:  `request` **Changed**\n* `client.capabilities.list()`:  `request` **Changed**\n* `client.clients.list()`:  `request` **Changed**\n* `client.clients.get()`:  `request` **Changed**\n* `client.clientLinks.create()`:  `request` **Changed**\n* `client.webhooks.delete()`:  `request` **Changed**\n* `client.webhooks.test()`:  `request` **Changed**\n* `client.balanceTransfers.create()`:  `request` **Changed**\n* `client.balanceTransfers.list()`:  `request` **Changed**\n* `client.balanceTransfers.get()`:  `request` **Changed**\n* `client.payments.create()`:  `request` **Changed**\n* `client.payments.list()`:  `request` **Changed**\n* `client.payments.get()`:  `request` **Changed**\n* `client.payments.update()`:  `request` **Changed**\n* `client.refunds.all()`:  `request` **Changed**\n* `client.payments.releaseAuthorization()`:  `request` **Changed**\n* `client.unmatchedCreditTransfers.list()`:  `request` **Changed**\n* `client.unmatchedCreditTransfers.get()`:  `request` **Changed**\n* `client.unmatchedCreditTransfers.match()`:  `request` **Changed**\n* `client.unmatchedCreditTransfers.return()`:  `request` **Changed**\n* `client.checkoutSessions.create()`:  `request` **Changed**\n* `client.checkoutSessions.get()`:  `request` **Changed**\n* `client.methods.list()`:  `request` **Changed**\n* `client.methods.all()`:  `request` **Changed**\n* `client.methods.get()`:  `request` **Changed**\n* `client.methods.enable()`:  `request` **Changed**\n* `client.methods.disable()`:  `request` **Changed**\n* `client.methods.enableIssuer()`:  `request` **Changed**\n* `client.methods.disableIssuer()`:  `request` **Changed**\n* `client.balances.list()`:  `request` **Changed**\n* `client.refunds.list()`:  `request` **Changed**\n* `client.balances.get()`:  `request` **Changed**\n* `client.refunds.get()`:  `request` **Changed**\n* `client.payments.cancel()`:  `request` **Changed**\n* `client.chargebacks.list()`:  `request` **Changed**\n* `client.chargebacks.get()`:  `request` **Changed**\n* `client.chargebacks.all()`:  `request` **Changed**\n* `client.captures.create()`:  `request` **Changed**\n* `client.captures.list()`:  `request` **Changed**\n* `client.captures.get()`:  `request` **Changed**\n* `client.wallets.requestApplePaySession()`:  `request` **Changed**\n* `client.paymentLinks.create()`:  `request` **Changed**\n* `client.paymentLinks.list()`:  `request` **Changed**\n* `client.refunds.cancel()`:  `request` **Changed**\n* `client.paymentLinks.update()`:  `request` **Changed**\n* `client.paymentLinks.delete()`:  `request` **Changed**\n* `client.paymentLinks.listPayments()`:  `request` **Changed**\n* `client.terminals.list()`:  `request` **Changed**\n* `client.terminals.get()`:  `request` **Changed**\n* `client.terminals.terminalsRequestPairingCode()`:  `request` **Changed**\n* `client.terminals.terminalsListPairingCodes()`:  `request` **Changed**\n* `client.terminals.terminalsGetPairingCode()`:  `request` **Changed**\n* `client.terminals.terminalsRevokePairingCode()`:  `request` **Changed**\n* `client.delayedRouting.create()`:  `request` **Changed**\n* `client.delayedRouting.list()`:  `request` **Changed**\n* `client.delayedRouting.get()`:  `request` **Changed**\n* `client.customers.create()`:  `request` **Changed**\n* `client.customers.list()`:  `request` **Changed**\n* `client.customers.get()`:  `request` **Changed**\n* `client.customers.update()`:  `request` **Changed**\n* `client.customers.delete()`:  `request` **Changed**\n* `client.customers.createPayment()`:  `request` **Changed**\n* `client.customers.listPayments()`:  `request` **Changed**\n* `client.mandates.create()`:  `request` **Changed**\n* `client.mandates.list()`:  `request` **Changed**\n* `client.mandates.get()`:  `request` **Changed**\n* `client.mandates.revoke()`:  `request` **Changed**\n* `client.subscriptions.create()`:  `request` **Changed**\n* `client.subscriptions.list()`:  `request` **Changed**\n* `client.subscriptions.get()`:  `request` **Changed**\n* `client.subscriptions.update()`:  `request` **Changed**\n* `client.subscriptions.cancel()`:  `request` **Changed**\n* `client.subscriptions.all()`:  `request` **Changed**\n* `client.subscriptions.listPayments()`:  `request` **Changed**\n* `client.salesInvoices.create()`:  `request` **Changed**\n* `client.salesInvoices.list()`:  `request` **Changed**\n* `client.salesInvoices.get()`:  `request` **Changed**\n* `client.salesInvoices.update()`:  `request` **Changed**\n* `client.salesInvoices.delete()`:  `request` **Changed**\n* `client.accounts.listAccounts()`: \n  *  `request` **Changed**\n  *  `response.Embedded.businessAccounts[].Links` **Added**\n* `client.accounts.getAccount()`: \n  *  `request` **Changed**\n  *  `response.Links` **Added**\n* `client.accounts.list()`:  `request` **Changed**\n* `client.accounts.get()`:  `request` **Changed**\n* `client.accounts.createAccount()`: **Added**\n* `client.transfers.get()`:  `request` **Changed**\n* `client.verifyPayee.create()`:  `request` **Changed**\n* `client.draftTransfers.create()`:  `request` **Changed**\n* `client.draftTransfers.list()`:  `request` **Changed**\n* `client.draftTransfers.get()`:  `request` **Changed**\n* `client.draftTransfers.cancel()`:  `request` **Changed**\n* `client.payouts.create()`:  `request` **Changed**\n* `client.payouts.list()`:  `request` **Changed**\n* `client.payouts.get()`:  `request` **Changed**\n* `client.payouts.cancel()`:  `request` **Changed**\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

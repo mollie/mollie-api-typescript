@@ -34,8 +34,12 @@ tags:
     description: Operations related to the Customers API
   - name: Delayed Routing API
     description: Operations related to the Delayed Routing API
+  - name: Disputes API
+    description: Operations related to the Disputes API
   - name: Draft Transfers API
     description: Operations related to the Draft Transfers API
+  - name: Files API
+    description: Operations related to the Files API
   - name: Invoices API
     description: Operations related to the Invoices API
   - name: Mandates API
@@ -19396,6 +19400,1376 @@ paths:
           - language: ruby
             code: ''
       x-speakeasy-group: terminals
+  /v2/payments/{paymentId}/disputes:
+    parameters:
+      - name: paymentId
+        description: The ID of the payment to list disputes for.
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/paymentToken'
+    get:
+      summary: List payment disputes
+      x-speakeasy-ignore: true
+      tags:
+        - Disputes API
+      operationId: list-payment-disputes
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - disputes.read
+        - oAuth:
+            - disputes.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+
+        Returns disputes linked to a payment.
+      parameters:
+        - $ref: '#/components/parameters/testmode'
+        - name: from
+          description: The last dispute ID from the previous page.
+          in: query
+          required: false
+          schema:
+            type:
+              - string
+              - 'null'
+            example: dsp_7MgL4wea46qkRcoTZjWEH
+        - name: limit
+          description: The maximum number of disputes to return. Defaults to 10.
+          in: query
+          required: false
+          schema:
+            type:
+              - integer
+              - 'null'
+            minimum: 1
+            maximum: 250
+            example: 10
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of disputes linked to the payment.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    properties:
+                      disputes:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/entity-dispute-embedded'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              example:
+                count: 1
+                _embedded:
+                  disputes:
+                    - resource: dispute
+                      id: dsp_5B8cwPMGnU6qLbRvo7qEZo
+                      mode: live
+                      createdAt: '2024-02-12T11:58:35Z'
+                      updatedAt: '2026-01-15T10:30:00Z'
+                      responseDueBefore: '2026-01-20T12:00:00Z'
+                      reason:
+                        code: '4855'
+                        description: Goods or services not provided or not as described
+                      status: open
+                      amount:
+                        value: '12.34'
+                        currency: EUR
+                      paymentId: tr_5B8cwPMGnU6qLbRvo7qEZo
+                      _links:
+                        self:
+                          href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo
+                          type: application/hal+json
+                        payment:
+                          href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo
+                          type: application/hal+json
+                        defenses:
+                          href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+                          type: application/hal+json
+                        documentation:
+                          href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
+                          type: text/html
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo/disputes
+                    type: application/hal+json
+                  next: null
+                  previous: null
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/disputes-api/list-payment-disputes
+                    type: text/html
+        '400':
+          $ref: '#/components/responses/400-invalid-list-request'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET 'https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo/disputes?limit=10' \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: disputes
+  /v2/disputes:
+    get:
+      summary: List disputes
+      x-speakeasy-ignore: true
+      tags:
+        - Disputes API
+      operationId: list-disputes
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - disputes.read
+        - oAuth:
+            - disputes.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+
+        Returns disputes for the authenticated merchant. Filter by status or payment ID, or sort by response deadline.
+        For update-time synchronization, sort by `updatedAt` in ascending order and follow each next link unchanged.
+        Pages can repeat disputes. This is an at-least-once scan, not an exactly-once change feed.
+      parameters:
+        - name: from
+          description: The last dispute ID from the previous page.
+          in: query
+          required: false
+          schema:
+            type:
+              - string
+              - 'null'
+            example: dsp_7MgL4wea46qkRcoTZjWEH
+        - name: limit
+          description: The maximum number of disputes to return. Defaults to 10.
+          in: query
+          required: false
+          schema:
+            type:
+              - integer
+              - 'null'
+            minimum: 1
+            maximum: 250
+            example: 10
+        - name: status
+          description: Filter disputes by status.
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/dispute-status'
+        - name: paymentId
+          description: Filter disputes by payment ID.
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/paymentToken'
+        - name: sort[responseDueBefore]
+          description: |-
+            Used for setting the direction of the result set. Defaults to descending order, meaning the results are ordered
+            starting from the ones with the nearest response deadline.
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/dispute-sort-response-due-before'
+        - name: sort[updatedAt]
+          description: Sort disputes by their latest update, oldest first. Use this for update-time synchronization.
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/dispute-sort-updated-at'
+        - name: updatedSince
+          description: |-
+            Include disputes updated at or after this timestamp. Use the `updatedUntil` value from the first page as the
+            upper watermark for the scan.
+          in: query
+          required: false
+          schema:
+            type:
+              - string
+              - 'null'
+            format: date-time
+            example: '2026-01-15T10:30:00Z'
+        - name: cursor
+          description: An opaque continuation cursor for update-time synchronization. Follow the next link unchanged.
+          in: query
+          required: false
+          schema:
+            type:
+              - string
+              - 'null'
+            example: opaque-cursor-value
+        - $ref: '#/components/parameters/testmode'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of dispute objects.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  updatedUntil:
+                    type:
+                      - string
+                      - 'null'
+                    format: date-time
+                    description: |-
+                      The fixed upper watermark for an update-time synchronization scan. Not present on ordinary list
+                      requests.
+                    readOnly: true
+                    example: '2026-01-15T11:00:00Z'
+                  _embedded:
+                    type: object
+                    properties:
+                      disputes:
+                        description: An array of dispute objects.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/list-entity-dispute'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              example:
+                count: 1
+                updatedUntil: '2026-01-15T11:00:00Z'
+                _embedded:
+                  disputes:
+                    - resource: dispute
+                      id: dsp_5B8cwPMGnU6qLbRvo7qEZo
+                      mode: live
+                      createdAt: '2024-02-12T11:58:35.0Z'
+                      updatedAt: '2026-01-15T10:30:00Z'
+                      responseDueBefore: '2024-02-12T12:13:35.0Z'
+                      reason:
+                        code: '4855'
+                        description: Goods or services not provided or not as described
+                      status: response-required
+                      amount:
+                        value: '12.34'
+                        currency: EUR
+                      paymentId: tr_5B8cwPMGnU6qLbRvo7qEZo
+                      _links:
+                        self:
+                          href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo
+                          type: application/hal+json
+                        payment:
+                          href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo
+                          type: application/hal+json
+                        defenses:
+                          href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+                          type: application/hal+json
+                        documentation:
+                          href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
+                          type: text/html
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/disputes?limit=5
+                    type: application/hal+json
+                  previous: null
+                  next:
+                    href: https://api.mollie.com/v2/disputes?from=dsp_5B8cwPMGnU6qLbRvo7qEZo&limit=5
+                    type: application/hal+json
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/disputes-api/list-disputes
+                    type: text/html
+        '400':
+          $ref: '#/components/responses/400-invalid-list-request'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -G -X GET https://api.mollie.com/v2/disputes \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM" \
+                  --data-urlencode 'sort[updatedAt]=asc' \
+                  --data-urlencode 'updatedSince=2026-01-15T10:30:00Z'
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: disputes
+  /v2/disputes/{disputeId}:
+    parameters:
+      - $ref: '#/components/parameters/parent-dispute-id'
+    get:
+      summary: Get dispute
+      x-speakeasy-ignore: true
+      tags:
+        - Disputes API
+      operationId: get-dispute
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - disputes.read
+        - oAuth:
+            - disputes.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+
+        Returns details about a dispute, including its status, reason, amount, related payment, and requested embeds.
+      parameters:
+        - name: embed
+          in: query
+          required: false
+          description: |-
+            This endpoint allows embedding related API items by appending the
+            following values via the `embed` query string parameter. Separate values with a comma.
+          schema:
+            $ref: '#/components/schemas/dispute-embed'
+        - $ref: '#/components/parameters/testmode'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: The dispute object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-dispute-embedded'
+              examples:
+                get-dispute-200-1:
+                  $ref: '#/components/examples/get-dispute'
+                get-dispute-200-2:
+                  summary: Get dispute with embedded evidence
+                  x-request: ./requests.yaml#/api-get-dispute-with-embedded-evidence
+                  value:
+                    resource: dispute
+                    id: dsp_5B8cwPMGnU6qLbRvo7qEZo
+                    mode: live
+                    createdAt: '2024-02-12T11:58:35.0Z'
+                    updatedAt: '2026-01-15T10:30:00Z'
+                    responseDueBefore: '2024-02-12T12:13:35.0Z'
+                    reason:
+                      code: '4855'
+                      description: Goods or services not provided or not as described
+                    status: response-required
+                    amount:
+                      value: '12.34'
+                      currency: EUR
+                    paymentId: tr_5B8cwPMGnU6qLbRvo7qEZo
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      payment:
+                        href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      defenses:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
+                        type: text/html
+                    _embedded:
+                      evidence:
+                        - resource: evidence
+                          type: file
+                          id: dspe_abc123
+                          fileId: file_1A2B3C4D5E
+                          description: Screenshot of the delivery confirmation
+                          _links:
+                            download:
+                              href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/abcde12345
+                              type: application/pdf
+                              expiresAt: '2024-02-12T12:23:35.0Z'
+                        - resource: evidence
+                          type: file
+                          id: dspe_def456
+                          fileId: file_6F7G8H9I0J
+                          description: null
+                          _links:
+                            download:
+                              href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/fghij67890
+                              type: image/png
+                              expiresAt: '2024-02-12T12:23:35.0Z'
+                get-dispute-200-3:
+                  summary: Get dispute with no evidence submitted
+                  x-request: ./requests.yaml#/api-get-dispute-with-embedded-evidence
+                  value:
+                    resource: dispute
+                    id: dsp_5B8cwPMGnU6qLbRvo7qEZo
+                    mode: live
+                    createdAt: '2024-02-12T11:58:35.0Z'
+                    updatedAt: '2026-01-15T10:30:00Z'
+                    responseDueBefore: '2024-02-12T12:13:35.0Z'
+                    reason:
+                      code: '4855'
+                      description: Goods or services not provided or not as described
+                    status: response-required
+                    amount:
+                      value: '12.34'
+                      currency: EUR
+                    paymentId: tr_5B8cwPMGnU6qLbRvo7qEZo
+                    _embedded:
+                      evidence: []
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      payment:
+                        href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      defenses:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
+                        type: text/html
+                get-dispute-200-4:
+                  summary: Get dispute with evidence and resolution
+                  x-request: ./requests.yaml#/api-get-dispute-with-embedded-evidence-and-resolution
+                  value:
+                    resource: dispute
+                    id: dsp_5B8cwPMGnU6qLbRvo7qEZo
+                    mode: live
+                    createdAt: '2024-02-12T11:58:35Z'
+                    updatedAt: '2026-01-15T10:30:00Z'
+                    responseDueBefore: '2026-02-12T12:13:35Z'
+                    reason:
+                      code: '4855'
+                      description: Goods or services not provided or not as described
+                    status: lost
+                    amount:
+                      value: '12.34'
+                      currency: EUR
+                    paymentId: tr_5B8cwPMGnU6qLbRvo7qEZo
+                    _embedded:
+                      evidence:
+                        - resource: evidence
+                          type: file
+                          id: dspe_ghi789
+                          fileId: file_2A3B4C5D6E
+                          description: Provider-supplied evidence file
+                          _links:
+                            download:
+                              href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/klmno12345
+                              type: application/pdf
+                              expiresAt: '2026-01-15T10:40:00Z'
+                      resolution:
+                        resource: dispute-resolution
+                        id: dspr_5B8cwPMGnU6qLbRvo7qEZo
+                        type: loss-accepted
+                        outcome: LOST
+                        outcomeDetails: The dispute was resolved in favor of the cardholder.
+                        createdAt: '2026-01-15T10:35:00Z'
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      payment:
+                        href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      defenses:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
+                        type: text/html
+                get-dispute-200-5:
+                  summary: Get dispute with a resolution embed
+                  x-request: ./requests.yaml#/api-get-dispute-with-embedded-resolution
+                  value:
+                    resource: dispute
+                    id: dsp_5B8cwPMGnU6qLbRvo7qEZo
+                    mode: live
+                    createdAt: '2024-02-12T11:58:35Z'
+                    updatedAt: '2026-01-15T10:30:00Z'
+                    responseDueBefore: '2026-02-12T12:13:35Z'
+                    reason:
+                      code: '4855'
+                      description: Goods or services not provided or not as described
+                    status: lost
+                    amount:
+                      value: '12.34'
+                      currency: EUR
+                    paymentId: tr_5B8cwPMGnU6qLbRvo7qEZo
+                    _embedded:
+                      resolution:
+                        resource: dispute-resolution
+                        id: dspr_5B8cwPMGnU6qLbRvo7qEZo
+                        type: loss-accepted
+                        outcome: LOST
+                        outcomeDetails: The dispute was resolved in favor of the cardholder.
+                        createdAt: '2026-01-15T10:35:00Z'
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      payment:
+                        href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo
+                        type: application/hal+json
+                      defenses:
+                        href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: disputes
+  /v2/disputes/{disputeId}/defenses:
+    parameters:
+      - $ref: '#/components/parameters/parent-dispute-id'
+    get:
+      summary: List defenses
+      x-speakeasy-ignore: true
+      tags:
+        - Disputes API
+      operationId: list-defenses
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - disputes.read
+        - oAuth:
+            - disputes.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+
+        Returns defenses submitted for a dispute. Each defense contains the merchant's explanation and evidence.
+      parameters:
+        - $ref: '#/components/parameters/testmode'
+        - name: from
+          description: The last defense ID from the previous page.
+          in: query
+          required: false
+          schema:
+            type:
+              - string
+              - 'null'
+            example: dspd_5B8cwPMGnU6qLbRvo7qEZo
+        - name: limit
+          description: The maximum number of defenses to return. Defaults to 10.
+          in: query
+          required: false
+          schema:
+            type:
+              - integer
+              - 'null'
+            minimum: 1
+            maximum: 250
+            example: 10
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of dispute defense objects.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    properties:
+                      disputeDefenses:
+                        description: An array of dispute defense objects.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/list-entity-dispute-defense'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              example:
+                count: 1
+                _embedded:
+                  disputeDefenses:
+                    - resource: dispute-defense
+                      id: dspd_5B8cwPMGnU6qLbRvo7qEZo
+                      mode: live
+                      status: completed
+                      createdAt: '2024-02-12T11:58:35.0Z'
+                      submitter: me
+                      description: |
+                        Customer received the product and used it for several weeks before claiming a dispute
+                      evidence:
+                        - fileId: file_1A2B3C4D5E
+                          description: Shipping confirmation
+                          type: shipping-proof
+                        - fileId: file_2F3G4H5I6J
+                          description: Customer communication
+                          type: customer-communication
+                      _links:
+                        self:
+                          href: |
+                            https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses/dspd_5B8cwPMGnU6qLbRvo7qEZo
+                          type: application/hal+json
+                        documentation:
+                          href: https://docs.mollie.com/reference/v2/disputes-api/get-defense
+                          type: text/html
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+                    type: application/hal+json
+                  previous: null
+                  next: null
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/disputes-api/list-defenses
+                    type: text/html
+        '400':
+          $ref: '#/components/responses/400-invalid-list-request'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: disputes
+    post:
+      summary: Create defense
+      x-speakeasy-ignore: true
+      tags:
+        - Disputes API
+      operationId: create-defense
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - disputes.write
+        - oAuth:
+            - disputes.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+
+        Submits a defense for a dispute. The API stores the defense before it submits the defense to the payment provider
+        asynchronously. Reuse the same idempotency key when you retry a request.
+      parameters:
+        - $ref: '#/components/parameters/testmode'
+        - name: Idempotency-Key
+          description: |-
+            A client-generated key that prevents duplicate submissions. The same key for an organization returns the
+            cached response for 24 hours. Use a key no longer than 64 characters.
+          in: header
+          required: false
+          schema:
+            type:
+              - string
+              - 'null'
+            maxLength: 64
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create-defense-request'
+      responses:
+        '202':
+          description: The defense was accepted and queued for submission to the payment provider.
+        '400':
+          description: The request is invalid.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: The defense request is invalid.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '401':
+          description: The request is not authenticated.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 401
+                title: Unauthorized
+                detail: Missing authentication, or failed to authenticate.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '403':
+          description: The access token does not have the required scope.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 403
+                title: Forbidden
+                detail: The access token does not have the 'disputes.write' scope.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '422':
+          description: The request contains validation errors. For example, invalid evidence type or missing required fields.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: The evidence type 'invalid-type' is not supported.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+        '503':
+          description: The disputes service is temporarily unavailable.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 503
+                title: Service Unavailable
+                detail: The disputes service is temporarily unavailable. Please try again later.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X POST https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM" \
+                  -H "Idempotency-Key: 123e4567-e89b-12d3-a456-426614174000" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "description": "Customer received and used the product before disputing",
+                    "evidence": [
+                      {
+                        "fileId": "file_1A2B3C4D5E",
+                        "description": "Shipping confirmation",
+                        "type": "shipping-proof"
+                      }
+                    ]
+                  }'
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: disputes
+  /v2/disputes/{disputeId}/resolutions:
+    parameters:
+      - $ref: '#/components/parameters/parent-dispute-id'
+    post:
+      summary: Create dispute resolution
+      x-speakeasy-ignore: true
+      tags:
+        - Disputes API
+      operationId: create-dispute-resolution
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - disputes.write
+        - oAuth:
+            - disputes.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+
+        Accepting the loss is an available action for a dispute.
+
+        Accepting the loss means that you have no evidence to submit and acknowledge the dispute as lost.
+
+        The dispute status changes to `lost`. The payment provider may create a chargeback or confirm an existing
+        chargeback.
+
+        The API processes this request synchronously. The action is irreversible.
+        Reuse the same idempotency key when you retry a request.
+      parameters:
+        - $ref: '#/components/parameters/testmode'
+        - name: Idempotency-Key
+          description: |-
+            A client-generated key that prevents duplicate resolutions. The same key for an organization returns the
+            cached response for 24 hours. Use a key no longer than 64 characters.
+          in: header
+          required: false
+          schema:
+            type:
+              - string
+              - 'null'
+            maxLength: 64
+            example: 123e4567-e89b-12d3-a456-426614174000
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - type
+              properties:
+                type:
+                  $ref: '#/components/schemas/resolution-type'
+      responses:
+        '204':
+          description: The loss was accepted. No content is returned.
+        '400':
+          description: The request is invalid. For example, when the dispute is already resolved (won or lost).
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: The dispute cannot be accepted as lost because it is already resolved.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '401':
+          description: The request is not authenticated.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 401
+                title: Unauthorized
+                detail: Missing authentication, or failed to authenticate.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '403':
+          description: The access token does not have the required scope.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 403
+                title: Forbidden
+                detail: The access token does not have the 'disputes.write' scope.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '422':
+          description: The request violates a business rule.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: The dispute cannot be resolved because the required evidence is missing.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+        '503':
+          description: The disputes service is temporarily unavailable.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 503
+                title: Service Unavailable
+                detail: The disputes service is temporarily unavailable. Please try again later.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X POST https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/resolutions \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM" \
+                  -H "Idempotency-Key: 123e4567-e89b-12d3-a456-426614174000" \
+                  -H "Content-Type: application/json" \
+                  -d '{
+                    "type": "loss-accepted"
+                  }'
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: disputes
+  /v2/disputes/{disputeId}/defenses/{defenseId}:
+    parameters:
+      - $ref: '#/components/parameters/parent-dispute-id'
+      - name: defenseId
+        description: Provide the ID of the related defense.
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/disputeDefenseToken'
+    get:
+      summary: Get defense
+      x-speakeasy-ignore: true
+      tags:
+        - Disputes API
+      operationId: get-defense
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - disputes.read
+        - oAuth:
+            - disputes.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+
+        Retrieves the details of a specific defense, including all evidence and the merchant's explanation. Useful for
+        reviewing previously submitted responses to a dispute.
+      parameters:
+        - $ref: '#/components/parameters/testmode'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: The dispute defense object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-dispute-defense'
+              example:
+                resource: dispute-defense
+                id: dspd_5B8cwPMGnU6qLbRvo7qEZo
+                mode: live
+                status: completed
+                createdAt: '2024-02-12T11:58:35.0Z'
+                submitter: me
+                description: Customer received the product and used it for several weeks before claiming a dispute
+                evidence:
+                  - fileId: file_1A2B3C4D5E
+                    description: Shipping confirmation
+                    type: shipping-proof
+                  - fileId: file_2F3G4H5I6J
+                    description: Customer communication
+                    type: customer-communication
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses/dspd_5B8cwPMGnU6qLbRvo7qEZo
+                    type: application/hal+json
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/disputes-api/get-defense
+                    type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET \
+                  https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses/dspd_5B8cwPMGnU6qLbRvo7qEZo \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: disputes
+  /v2/files:
+    get:
+      summary: List files
+      x-speakeasy-ignore: true
+      tags:
+        - Files API
+      operationId: list-files
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - files.read
+        - oAuth:
+            - files.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+        > At present, file uploads and downloads are only supported for dispute evidence.
+
+        Retrieves a list of files uploaded to the platform.
+      parameters:
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            example: file_1A2B3C4D5E
+        - name: purpose
+          description: Filter files by purpose.
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/file-purpose'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of file objects.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                properties:
+                  _embedded:
+                    type: object
+                    properties:
+                      files:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/list-entity-file'
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _links:
+                    type: object
+                    properties:
+                      self:
+                        $ref: '#/components/schemas/url'
+                      documentation:
+                        $ref: '#/components/schemas/url'
+              example:
+                count: 1
+                _embedded:
+                  files:
+                    - resource: file
+                      id: file_1A2B3C4D5E
+                      mode: live
+                      createdAt: '2024-02-12T11:58:35.0Z'
+                      expiresAt: '2024-02-12T12:13:35.0Z'
+                      filename: shipping-receipt.pdf
+                      sizeInBytes: 8429
+                      purpose: dispute-evidence
+                      profileId: pfl_5B8cwPMGnU
+                      status: accepted
+                      _links:
+                        self:
+                          href: https://api.mollie.com/v2/files/file_1A2B3C4D5E
+                          type: application/hal+json
+                        documentation:
+                          href: https://docs.mollie.com/reference/v2/files-api/get-file
+                          type: text/html
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/files
+                    type: application/hal+json
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/files-api/list-files
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/files \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: files
+    post:
+      summary: Upload file
+      x-speakeasy-ignore: true
+      tags:
+        - Files API
+      operationId: upload-file
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - files.write
+        - oAuth:
+            - files.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+        > At present, file uploads and downloads are only supported for dispute evidence.
+
+        Uploads a file to the platform. The file must be sent as multipart/form-data and comply with RFC 2388.
+        Currently, only files with the purpose `dispute-evidence` are accepted.
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - file
+                - purpose
+              properties:
+                file:
+                  type: string
+                  format: binary
+                  description: |-
+                    A file to upload. Make sure that the specifications follow RFC 2388, which defines file transfers
+                    for the multipart/form-data protocol.
+                  example: shipping-receipt.pdf
+                purpose:
+                  $ref: '#/components/schemas/file-purpose'
+                profileId:
+                  type: string
+                  description: The identifier referring to the [profile](get-profile) this entity will belong to.
+                  example: pfl_5B8cwPMGnU
+      responses:
+        '201':
+          description: The file object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-file'
+              example:
+                resource: file
+                id: file_1A2B3C4D5E
+                mode: live
+                createdAt: '2024-02-12T11:58:35.0Z'
+                expiresAt: '2024-02-12T12:13:35.0Z'
+                filename: shipping-receipt.pdf
+                sizeInBytes: 8429
+                purpose: dispute-evidence
+                status: pending
+                profileId: pfl_5B8cwPMGnU
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/files/file_1A2B3C4D5E
+                    type: application/hal+json
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/files-api/upload-file
+                    type: text/html
+        '400':
+          description: Invalid request format or malformed multipart data.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: Invalid multipart/form-data format or missing required fields.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '413':
+          description: File size exceeds the maximum limit.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 413
+                title: Request Entity Too Large
+                detail: File size exceeds the maximum limit of 10MB.
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '422':
+          description: Validation errors (missing or invalid purpose, etc.).
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: 'Purpose is required and must be one of: dispute-evidence.'
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/errors
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X POST https://api.mollie.com/v2/files \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM" \
+                  -F "file=@/path/to/shipping-receipt.pdf" \
+                  -F "purpose=dispute-evidence"
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      x-speakeasy-group: files
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+  /v2/files/{fileId}:
+    parameters:
+      - name: fileId
+        description: Provide the ID of the related file.
+        in: path
+        required: true
+        schema:
+          $ref: '#/components/schemas/fileToken'
+    get:
+      summary: Get file
+      x-speakeasy-ignore: true
+      tags:
+        - Files API
+      operationId: get-file
+      security:
+        - apiKey: []
+        - advancedAccessToken:
+            - files.read
+        - oAuth:
+            - files.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change.
+        > At present, file uploads and downloads are only supported for dispute evidence.
+
+        Retrieves the details of a previously uploaded file.
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/files/file_1A2B3C4D5E \
+                  -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
+          - language: php
+            code: No example available.
+          - language: node
+            code: No example available.
+          - language: python
+            code: No example available.
+          - language: ruby
+            code: No example available.
+      responses:
+        '200':
+          description: The file details.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-file'
+              example:
+                resource: file
+                id: file_1A2B3C4D5E
+                mode: live
+                createdAt: '2024-02-12T11:58:35.0Z'
+                expiresAt: '2024-02-12T12:13:35.0Z'
+                filename: shipping-receipt.pdf
+                sizeInBytes: 8429
+                purpose: dispute-evidence
+                status: accepted
+                statusReason: null
+                profileId: pfl_5B8cwPMGnU
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/files/file_1A2B3C4D5E
+                    type: application/hal+json
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/files-api/get-file
+                    type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-group: files
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
   /v2/payments/{paymentId}/routes:
     parameters:
       - $ref: '#/components/parameters/parent-payment-id'
@@ -27485,9 +28859,17 @@ paths:
         - oAuth:
             - business-accounts.write
       description: |-
-        > 🔒 Restricted access
+        > 🚧 Beta feature
         >
-        > This API is currently only available to Mollie's authorized partners via OAuth. Direct access for individual businesses isn't available yet, but it's on our roadmap — check back here for updates.
+        > This feature is currently in beta testing, and the final specification may still change.
+
+        > 🔐 **Request signing required**
+        >
+        > Signature enforcement is mandatory for Direct Customer API users for `live` mode requests.
+        >
+        > Sign every request with the `X-Client-Signature` and `X-Client-Signed-At` headers.
+        >
+        > [Learn how to sign requests](https://docs.mollie.com/reference/request-signing)
 
         Create a new business account for the authenticated organization.
 
@@ -27508,7 +28890,7 @@ paths:
           required: false
           schema:
             type: string
-          example: 123e4567-e89b-12d3-a456-426614174000
+          example: 00000000-0000-0000-0000-000000000000
         - $ref: '#/components/parameters/x-client-signature'
         - $ref: '#/components/parameters/x-client-signed-at'
       requestBody:
@@ -27680,9 +29062,13 @@ paths:
         - oAuth:
             - business-accounts.read
       description: |-
-        > 🔒 Restricted access
+        > 🔐 **Request signing required**
         >
-        > This API is currently only available to Mollie's authorized partners via OAuth. Direct access for individual businesses isn't available yet, but it's on our roadmap — check back here for updates.
+        > Signature enforcement is mandatory for Direct Customer API users for `live` mode requests.
+        >
+        > Sign every request with the `X-Client-Signature` and `X-Client-Signed-At` headers.
+        >
+        > [Learn how to sign requests](https://docs.mollie.com/reference/request-signing)
 
         Retrieve all business accounts for the authenticated organization.
 
@@ -27824,9 +29210,13 @@ paths:
         - oAuth:
             - business-accounts.read
       description: |-
-        > 🔒 Restricted access
+        > 🔐 **Request signing required**
         >
-        > This API is currently only available to Mollie's authorized partners via OAuth. Direct access for individual businesses isn't available yet, but it's on our roadmap — check back here for updates.
+        > Signature enforcement is mandatory for Direct Customer API users for `live` mode requests.
+        >
+        > Sign every request with the `X-Client-Signature` and `X-Client-Signed-At` headers.
+        >
+        > [Learn how to sign requests](https://docs.mollie.com/reference/request-signing)
 
         Retrieve a single business account object by its account ID. This allows you to check the current status,
         balance, and account details.
@@ -27899,9 +29289,13 @@ paths:
         - oAuth:
             - business-accounts.read
       description: |-
-        > 🔒 Restricted access
+        > 🔐 **Request signing required**
         >
-        > This API is currently only available to Mollie's authorized partners via OAuth. Direct access for individual businesses isn't available yet, but it's on our roadmap — check back here for updates.
+        > Signature enforcement is mandatory for Direct Customer API users for `live` mode requests.
+        >
+        > Sign every request with the `X-Client-Signature` and `X-Client-Signed-At` headers.
+        >
+        > [Learn how to sign requests](https://docs.mollie.com/reference/request-signing)
 
         Retrieve all transactions for a specific business account.
 
@@ -28082,9 +29476,13 @@ paths:
         - oAuth:
             - business-accounts.read
       description: |-
-        > 🔒 Restricted access
+        > 🔐 **Request signing required**
         >
-        > This API is currently only available to Mollie's authorized partners via OAuth. Direct access for individual businesses isn't available yet, but it's on our roadmap — check back here for updates.
+        > Signature enforcement is mandatory for Direct Customer API users for `live` mode requests.
+        >
+        > Sign every request with the `X-Client-Signature` and `X-Client-Signed-At` headers.
+        >
+        > [Learn how to sign requests](https://docs.mollie.com/reference/request-signing)
 
         Retrieve a single transaction object by its transaction ID. This allows you to check the details,
         amount, counterparty, and balance impact of a specific transaction.
@@ -34667,6 +36065,12 @@ components:
         - unmatched-credit-transfer.return.failed
         - report.completed
         - report.failed
+        - dispute.created
+        - dispute.updated
+        - dispute.resolved
+        - file.accepted
+        - file.rejected
+        - file.failed
         - '*'
       x-enumDescriptions:
         payment.paid: A payment has been completed successfully.
@@ -34721,6 +36125,12 @@ components:
         unmatched-credit-transfer.return.failed: A user-triggered return action has failed.
         report.completed: A report has finished generating successfully.
         report.failed: A report has failed to generate.
+        dispute.created: A new dispute has been created for a payment.
+        dispute.updated: A dispute has been updated (for example, its status or deadline changed).
+        dispute.resolved: A dispute has been resolved with a final outcome (`won` or `lost`).
+        file.accepted: An uploaded file passed validation and can be used as dispute evidence.
+        file.rejected: An uploaded file failed validation or security scanning and cannot be used.
+        file.failed: Processing an uploaded file failed due to an internal error.
         '*': All event types.
       example: payment-link.paid
     webhook-status:
@@ -36377,6 +37787,210 @@ components:
         - balance
         - createdAt
         - _links
+    disputeToken:
+      type: string
+      example: dsp_5B8cwPMGnU
+    dispute-status:
+      type: string
+      description: The current status of the dispute.
+      enum:
+        - open
+        - response-required
+        - under-review
+        - lost
+        - won
+      x-enumDescriptions:
+        open: The dispute is open.
+        response-required: A response is required for the dispute.
+        under-review: The payment method provider is reviewing the dispute.
+        lost: The dispute was resolved in favor of the cardholder.
+        won: The dispute was resolved in favor of the merchant.
+      example: response-required
+      x-speakeasy-unknown-values: allow
+    entity-dispute:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - updatedAt
+        - responseDueBefore
+        - reason
+        - status
+        - amount
+        - paymentId
+        - _links
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a dispute object. Will always contain the string `dispute` for this endpoint.
+          readOnly: true
+          example: dispute
+        id:
+          allOf:
+            - $ref: '#/components/schemas/disputeToken'
+          readOnly: true
+        mode:
+          $ref: '#/components/schemas/mode'
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+        updatedAt:
+          type: string
+          format: date-time
+          description: The timestamp of the latest accepted update to the dispute.
+          readOnly: true
+          example: '2026-01-15T10:30:00Z'
+        responseDueBefore:
+          type: string
+          format: date-time
+          description: |-
+            The deadline by which a response to the dispute is expected, in
+            [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          readOnly: true
+          example: '2024-02-12T12:13:35.0Z'
+        reason:
+          type: object
+          description: Details about the dispute reason.
+          readOnly: true
+          properties:
+            code:
+              type: string
+              description: The reason code received from the payment method provider.
+              readOnly: true
+              example: '4855'
+            description:
+              type: string
+              description: A human-readable description of the dispute reason.
+              readOnly: true
+              example: Goods or services not provided or not as described
+        status:
+          allOf:
+            - $ref: '#/components/schemas/dispute-status'
+          readOnly: true
+        amount:
+          $ref: '#/components/schemas/amount'
+        paymentId:
+          allOf:
+            - $ref: '#/components/schemas/paymentToken'
+          readOnly: true
+        _links:
+          type: object
+          description: |-
+            An object with several URL objects relevant to the dispute. Every URL object will contain an `href` and a
+            `type` field.
+          readOnly: true
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+            payment:
+              $ref: '#/components/schemas/url'
+            defenses:
+              $ref: '#/components/schemas/url'
+            documentation:
+              $ref: '#/components/schemas/url'
+    fileToken:
+      type: string
+      example: file_1A2B3C4D5E
+    file-purpose:
+      type: string
+      description: The purpose of the file.
+      enum:
+        - dispute-evidence
+      x-enumDescriptions:
+        dispute-evidence: Supporting evidence uploaded for a dispute defense.
+      example: dispute-evidence
+    file-status:
+      type: string
+      description: The current status of the file.
+      enum:
+        - pending
+        - accepted
+        - rejected
+        - failed
+      x-enumDescriptions:
+        pending: The file has been uploaded and is awaiting processing and validation.
+        accepted: The file passed validation and can be attached to a dispute defense.
+        rejected: The file failed validation and cannot be used.
+        failed: Processing the file failed due to an internal error.
+      example: accepted
+      x-speakeasy-unknown-values: allow
+    entity-file:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - expiresAt
+        - filename
+        - sizeInBytes
+        - purpose
+        - status
+        - _links
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a file object. Will always contain the string `file` for this endpoint.
+          readOnly: true
+          example: file
+        id:
+          allOf:
+            - $ref: '#/components/schemas/fileToken'
+          readOnly: true
+        mode:
+          $ref: '#/components/schemas/mode'
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+        expiresAt:
+          type: string
+          description: The file's date and time of expiration, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          readOnly: true
+          example: '2024-02-12T12:13:35.0Z'
+        filename:
+          type: string
+          description: The original filename.
+          readOnly: true
+          example: shipping-receipt.pdf
+        sizeInBytes:
+          type: integer
+          description: File size in bytes.
+          readOnly: true
+          example: 8429
+        purpose:
+          allOf:
+            - $ref: '#/components/schemas/file-purpose-response'
+          readOnly: true
+        profileId:
+          type: string
+          description: The identifier referring to the [profile](get-profile) this entity belongs to.
+          readOnly: true
+          example: pfl_5B8cwPMGnU
+        status:
+          allOf:
+            - $ref: '#/components/schemas/file-status'
+          readOnly: true
+        statusReason:
+          type:
+            - string
+            - 'null'
+          description: |-
+            A more detailed explanation of the file's status.
+
+            It will be `null` when the status is `pending` or `accepted`.
+          readOnly: true
+          example: The file has been accepted as valid evidence.
+        _links:
+          type: object
+          description: |-
+            An object with several URL objects relevant to the file. Every URL object will contain an `href` and a
+            `type` field.
+          readOnly: true
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+            documentation:
+              $ref: '#/components/schemas/url'
     entity-webhook-event:
       type: object
       required:
@@ -36440,6 +38054,10 @@ components:
                   $ref: '#/components/schemas/draft-transfer-response'
                 - title: business-account.*
                   $ref: '#/components/schemas/business-account-response'
+                - title: dispute.*
+                  $ref: '#/components/schemas/entity-dispute'
+                - title: file.*
+                  $ref: '#/components/schemas/entity-file'
         _links:
           type: object
           description: An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
@@ -38220,6 +39838,445 @@ components:
             documentation:
               $ref: '#/components/schemas/url'
           readOnly: true
+    resource:
+      type: string
+      description: Indicates the response contains a dispute object. Will always contain the string `dispute` for this endpoint.
+      readOnly: true
+      example: dispute
+    id:
+      allOf:
+        - $ref: '#/components/schemas/disputeToken'
+      readOnly: true
+    updatedAt:
+      type: string
+      format: date-time
+      description: The timestamp of the latest accepted update to the dispute.
+      readOnly: true
+      example: '2026-01-15T10:30:00Z'
+    responseDueBefore:
+      type: string
+      format: date-time
+      description: |-
+        The deadline by which a response to the dispute is expected, in
+        [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+      readOnly: true
+      example: '2024-02-12T12:13:35.0Z'
+    reason:
+      type: object
+      description: Details about the dispute reason.
+      readOnly: true
+      properties:
+        code:
+          type: string
+          description: The reason code received from the payment method provider.
+          readOnly: true
+          example: '4855'
+        description:
+          type: string
+          description: A human-readable description of the dispute reason.
+          readOnly: true
+          example: Goods or services not provided or not as described
+    status:
+      allOf:
+        - $ref: '#/components/schemas/dispute-status'
+      readOnly: true
+    paymentId:
+      allOf:
+        - $ref: '#/components/schemas/paymentToken'
+      readOnly: true
+    disputeResolutionToken:
+      type: string
+      example: dspr_5B8cwPMGnU6qLbRvo7qEZo
+    resolution-type:
+      type: string
+      description: The type of resolution applied to the dispute.
+      enum:
+        - loss-accepted
+      x-enumDescriptions:
+        loss-accepted: Accepts the dispute as a loss.
+      example: loss-accepted
+    resolution-outcome:
+      type: string
+      description: The canonical outcome of the resolution.
+      enum:
+        - WON
+        - LOST
+      x-enumDescriptions:
+        WON: The dispute was resolved in favor of the merchant.
+        LOST: The dispute was resolved in favor of the customer.
+      example: LOST
+      x-speakeasy-unknown-values: allow
+    entity-dispute-resolution:
+      type: object
+      required:
+        - resource
+        - id
+        - type
+        - createdAt
+      properties:
+        resource:
+          type: string
+          description: |-
+            Indicates the response contains a dispute resolution object. Will always contain the string `dispute-resolution`
+            for this endpoint.
+          readOnly: true
+          example: dispute-resolution
+        id:
+          allOf:
+            - $ref: '#/components/schemas/disputeResolutionToken'
+          readOnly: true
+        type:
+          allOf:
+            - $ref: '#/components/schemas/resolution-type-response'
+          readOnly: true
+        outcome:
+          allOf:
+            - $ref: '#/components/schemas/resolution-outcome'
+          readOnly: true
+        outcomeDetails:
+          type:
+            - string
+            - 'null'
+          readOnly: true
+          example: The dispute was resolved in favor of the merchant.
+          description: Additional outcome details from the payment provider or card scheme.
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+    _links:
+      type: object
+      description: |-
+        An object with several URL objects relevant to the dispute. Every URL object will contain an `href` and a
+        `type` field.
+      readOnly: true
+      properties:
+        self:
+          $ref: '#/components/schemas/url'
+        payment:
+          $ref: '#/components/schemas/url'
+        defenses:
+          $ref: '#/components/schemas/url'
+        documentation:
+          $ref: '#/components/schemas/url'
+    entity-dispute-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - updatedAt
+        - responseDueBefore
+        - reason
+        - status
+        - amount
+        - paymentId
+        - _links
+      properties:
+        resource:
+          $ref: '#/components/schemas/resource'
+        id:
+          $ref: '#/components/schemas/id'
+        mode:
+          $ref: '#/components/schemas/mode'
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+        updatedAt:
+          $ref: '#/components/schemas/updatedAt'
+        responseDueBefore:
+          $ref: '#/components/schemas/responseDueBefore'
+        reason:
+          $ref: '#/components/schemas/reason'
+        status:
+          $ref: '#/components/schemas/status'
+        amount:
+          $ref: '#/components/schemas/amount'
+        paymentId:
+          $ref: '#/components/schemas/paymentId'
+        _embedded:
+          type: object
+          description: |-
+            An object with the embedded resources you requested via the `embed` query string parameter. Only present
+            when the `embed` parameter was used.
+          readOnly: true
+          properties:
+            evidence:
+              type: array
+              items:
+                type: object
+                required:
+                  - resource
+                  - type
+                  - id
+                  - fileId
+                  - _links
+                properties:
+                  resource:
+                    type: string
+                    description: Indicates the item is an evidence object. Will always contain the string `evidence`.
+                    readOnly: true
+                    example: evidence
+                  type:
+                    type: string
+                    description: Evidence item type.
+                    example: file
+                  id:
+                    type: string
+                    description: The identifier uniquely referring to this evidence item.
+                    readOnly: true
+                    example: dspe_abc123
+                  fileId:
+                    allOf:
+                      - $ref: '#/components/schemas/fileToken'
+                    readOnly: true
+                  description:
+                    type:
+                      - string
+                      - 'null'
+                    description: A description supplied by the customer or payment provider.
+                    readOnly: true
+                    example: Screenshot of the delivery confirmation
+                  _links:
+                    type: object
+                    required:
+                      - download
+                    properties:
+                      download:
+                        type: object
+                        required:
+                          - href
+                          - type
+                          - expiresAt
+                        properties:
+                          href:
+                            type: string
+                            readOnly: true
+                            example: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/evidence-downloads/abcde12345
+                          type:
+                            type: string
+                            readOnly: true
+                            example: application/pdf
+                          expiresAt:
+                            type: string
+                            format: date-time
+                            readOnly: true
+                            example: '2026-01-15T10:40:00Z'
+              description: |-
+                Evidence files submitted by the customer or supplied by the payment method provider.
+
+                Every file download link is single-use and expires 10 minutes after this response was generated. Fetch the
+                dispute again with `embed=evidence` to get fresh links.
+            resolution:
+              allOf:
+                - $ref: '#/components/schemas/entity-dispute-resolution'
+                - description: The latest resolution. Present only when `embed=resolution` is requested and a resolution exists.
+        _links:
+          $ref: '#/components/schemas/_links'
+    dispute-sort-response-due-before:
+      type:
+        - string
+        - 'null'
+      description: Sort direction for disputes ordered by response deadline.
+      enum:
+        - desc
+        - null
+      x-enumDescriptions:
+        desc: Sort disputes starting from the nearest response deadline.
+      example: desc
+    dispute-sort-updated-at:
+      type:
+        - string
+        - 'null'
+      description: Sort direction for disputes ordered by their latest update.
+      enum:
+        - asc
+        - null
+      x-enumDescriptions:
+        asc: Sort disputes from the oldest update to the most recent.
+      example: asc
+    dispute-embed:
+      type:
+        - string
+        - 'null'
+      description: Related resources to include in the dispute response.
+      enum:
+        - evidence
+        - resolution
+        - null
+      x-enumDescriptions:
+        evidence: Embed evidence submitted by the customer or supplied by the payment method provider.
+        resolution: Embed the latest resolution for the dispute, if one exists.
+      example: evidence
+    disputeDefenseToken:
+      type: string
+      example: dspd_5B8cwPMGnU6qLbRvo7qEZo
+    defense-submitter:
+      type: string
+      description: Indicates who submitted the dispute defense.
+      enum:
+        - customer
+        - payment-method
+        - me
+      x-enumDescriptions:
+        customer: The defense was submitted by the customer.
+        payment-method: The defense was submitted by the payment method provider.
+        me: The defense was submitted by the merchant.
+      example: me
+      x-speakeasy-unknown-values: allow
+    defense-status:
+      type: string
+      description: The processing state of the defense submission.
+      enum:
+        - pending
+        - submitted
+        - completed
+      x-enumDescriptions:
+        pending: The defense has been stored and is queued for submission to the payment method provider.
+        submitted: The defense has been submitted to the payment method provider.
+        completed: The payment method provider has finished processing the defense submission.
+      example: pending
+      x-speakeasy-unknown-values: allow
+    evidence-type:
+      type: string
+      description: The type of evidence attached to a dispute defense.
+      enum:
+        - shipping-proof
+        - customer-communication
+        - refund-proof
+        - cancellation-policy
+        - terms-of-service
+        - receipt
+        - other
+      x-enumDescriptions:
+        shipping-proof: Proof of shipment or delivery.
+        customer-communication: Correspondence with the customer regarding the order or dispute.
+        refund-proof: Proof that a refund has already been issued.
+        cancellation-policy: The cancellation policy agreed to by the customer.
+        terms-of-service: The terms of service agreed to by the customer.
+        receipt: A receipt or invoice for the purchase.
+        other: Any other supporting evidence.
+      example: shipping-proof
+    entity-dispute-defense:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - submitter
+        - status
+        - evidence
+        - _links
+      properties:
+        resource:
+          type: string
+          description: |-
+            Indicates the response contains a dispute defense object. Will always contain the string `dispute-defense`
+            for this endpoint.
+          readOnly: true
+          example: dispute-defense
+        id:
+          allOf:
+            - $ref: '#/components/schemas/disputeDefenseToken'
+          readOnly: true
+        mode:
+          $ref: '#/components/schemas/mode'
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+        submitter:
+          allOf:
+            - $ref: '#/components/schemas/defense-submitter'
+          readOnly: true
+        status:
+          allOf:
+            - $ref: '#/components/schemas/defense-status'
+          readOnly: true
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 2000
+          description: Additional information provided with the defense.
+          example: Customer received the product and used it for several weeks
+        evidence:
+          type: array
+          maxItems: 50
+          description: Evidence files attached to the defense. A defense can contain up to 50 items.
+          example:
+            - fileId: file_1A2B3C4D5E
+              description: Shipping confirmation
+              type: shipping-proof
+          items:
+            type: object
+            required:
+              - fileId
+              - type
+            properties:
+              fileId:
+                allOf:
+                  - $ref: '#/components/schemas/fileToken'
+                  - description: The ID of the uploaded file.
+                minLength: 1
+                maxLength: 255
+              description:
+                type:
+                  - string
+                  - 'null'
+                maxLength: 255
+                description: Description of the evidence.
+                example: Shipping confirmation
+              type:
+                $ref: '#/components/schemas/evidence-type-response'
+        _links:
+          type: object
+          description: |-
+            An object with several URL objects relevant to the dispute defense. Every URL object will contain an `href`
+            and a `type` field.
+          readOnly: true
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+            documentation:
+              $ref: '#/components/schemas/url'
+    create-defense-request:
+      type: object
+      required:
+        - evidence
+      properties:
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 2000
+          description: Additional information about the defense.
+          example: Customer received the product and used it before disputing.
+        evidence:
+          type: array
+          maxItems: 50
+          example:
+            - fileId: file_1A2B3C4D5E
+              description: Shipping confirmation
+              type: shipping-proof
+          items:
+            type: object
+            required:
+              - fileId
+              - type
+            properties:
+              fileId:
+                type: string
+                minLength: 1
+                maxLength: 255
+                description: The ID of an uploaded evidence file.
+                example: file_1A2B3C4D5E
+              description:
+                type:
+                  - string
+                  - 'null'
+                maxLength: 255
+                description: A short description of the evidence.
+                example: Shipping confirmation
+              type:
+                $ref: '#/components/schemas/evidence-type'
     connectRouteToken:
       type: string
       pattern: ^crt_.+$
@@ -41322,6 +43379,240 @@ components:
             self:
               $ref: '#/components/schemas/url'
           readOnly: true
+    list-entity-dispute:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - updatedAt
+        - responseDueBefore
+        - reason
+        - status
+        - amount
+        - paymentId
+        - _links
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a dispute object. Will always contain the string `dispute` for this endpoint.
+          readOnly: true
+          example: dispute
+        id:
+          allOf:
+            - $ref: '#/components/schemas/disputeToken'
+          readOnly: true
+        mode:
+          $ref: '#/components/schemas/mode'
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+        updatedAt:
+          type: string
+          format: date-time
+          description: The timestamp of the latest accepted update to the dispute.
+          readOnly: true
+          example: '2026-01-15T10:30:00Z'
+        responseDueBefore:
+          type: string
+          format: date-time
+          description: |-
+            The deadline by which a response to the dispute is expected, in
+            [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          readOnly: true
+          example: '2024-02-12T12:13:35.0Z'
+        reason:
+          type: object
+          description: Details about the dispute reason.
+          readOnly: true
+          properties:
+            code:
+              type: string
+              description: The reason code received from the payment method provider.
+              readOnly: true
+              example: '4855'
+            description:
+              type: string
+              description: A human-readable description of the dispute reason.
+              readOnly: true
+              example: Goods or services not provided or not as described
+        status:
+          allOf:
+            - $ref: '#/components/schemas/dispute-status'
+          readOnly: true
+        amount:
+          $ref: '#/components/schemas/amount'
+        paymentId:
+          allOf:
+            - $ref: '#/components/schemas/paymentToken'
+          readOnly: true
+        _links:
+          type: object
+          description: |-
+            An object with several URL objects relevant to the dispute. Every URL object will contain an `href` and a
+            `type` field.
+          readOnly: true
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+            payment:
+              $ref: '#/components/schemas/url'
+            defenses:
+              $ref: '#/components/schemas/url'
+    list-entity-dispute-defense:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - submitter
+        - status
+        - evidence
+        - _links
+      properties:
+        resource:
+          type: string
+          description: |-
+            Indicates the response contains a dispute defense object. Will always contain the string `dispute-defense`
+            for this endpoint.
+          readOnly: true
+          example: dispute-defense
+        id:
+          allOf:
+            - $ref: '#/components/schemas/disputeDefenseToken'
+          readOnly: true
+        mode:
+          $ref: '#/components/schemas/mode'
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+        submitter:
+          allOf:
+            - $ref: '#/components/schemas/defense-submitter'
+          readOnly: true
+        status:
+          allOf:
+            - $ref: '#/components/schemas/defense-status'
+          readOnly: true
+        description:
+          type:
+            - string
+            - 'null'
+          maxLength: 2000
+          description: Additional information provided with the defense.
+          example: Customer received the product and used it for several weeks
+        evidence:
+          type: array
+          maxItems: 50
+          description: Evidence files attached to the defense. A defense can contain up to 50 items.
+          example:
+            - fileId: file_1A2B3C4D5E
+              description: Shipping confirmation
+              type: shipping-proof
+          items:
+            type: object
+            required:
+              - fileId
+              - type
+            properties:
+              fileId:
+                allOf:
+                  - $ref: '#/components/schemas/fileToken'
+                  - description: The ID of the uploaded file.
+                minLength: 1
+                maxLength: 255
+              description:
+                type:
+                  - string
+                  - 'null'
+                maxLength: 255
+                description: Description of the evidence.
+                example: Shipping confirmation
+              type:
+                $ref: '#/components/schemas/evidence-type-response'
+        _links:
+          type: object
+          description: |-
+            An object with several URL objects relevant to the dispute defense. Every URL object will contain an `href`
+            and a `type` field.
+          readOnly: true
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+    list-entity-file:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - expiresAt
+        - filename
+        - sizeInBytes
+        - purpose
+        - status
+        - _links
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a file object. Will always contain the string `file` for this endpoint.
+          readOnly: true
+          example: file
+        id:
+          allOf:
+            - $ref: '#/components/schemas/fileToken'
+          readOnly: true
+        mode:
+          $ref: '#/components/schemas/mode'
+        createdAt:
+          $ref: '#/components/schemas/created-at'
+        expiresAt:
+          type: string
+          description: The file's date and time of expiration, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.
+          readOnly: true
+          example: '2024-02-12T12:13:35.0Z'
+        filename:
+          type: string
+          description: The original filename.
+          readOnly: true
+          example: shipping-receipt.pdf
+        sizeInBytes:
+          type: integer
+          description: File size in bytes.
+          readOnly: true
+          example: 8429
+        purpose:
+          allOf:
+            - $ref: '#/components/schemas/file-purpose-response'
+          readOnly: true
+        profileId:
+          type: string
+          description: The identifier referring to the [profile](get-profile) this entity belongs to.
+          readOnly: true
+          example: pfl_5B8cwPMGnU
+        status:
+          allOf:
+            - $ref: '#/components/schemas/file-status'
+          readOnly: true
+        statusReason:
+          type:
+            - string
+            - 'null'
+          description: |-
+            A more detailed explanation of the file's status.
+
+            It will be `null` when the status is `pending` or `accepted`.
+          readOnly: true
+          example: The file has been accepted as valid evidence.
+        _links:
+          type: object
+          description: |-
+            An object with several URL objects relevant to the file. Every URL object will contain an `href` and a
+            `type` field.
+          readOnly: true
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
     list-entity-route:
       type: object
       properties:
@@ -44131,6 +46422,12 @@ components:
         - unmatched-credit-transfer.return.failed
         - report.completed
         - report.failed
+        - dispute.created
+        - dispute.updated
+        - dispute.resolved
+        - file.accepted
+        - file.rejected
+        - file.failed
         - '*'
       x-enumDescriptions:
         payment.paid: A payment has been completed successfully.
@@ -44185,6 +46482,12 @@ components:
         unmatched-credit-transfer.return.failed: A user-triggered return action has failed.
         report.completed: A report has finished generating successfully.
         report.failed: A report has failed to generate.
+        dispute.created: A new dispute has been created for a payment.
+        dispute.updated: A dispute has been updated (for example, its status or deadline changed).
+        dispute.resolved: A dispute has been resolved with a final outcome (`won` or `lost`).
+        file.accepted: An uploaded file passed validation and can be used as dispute evidence.
+        file.rejected: An uploaded file failed validation or security scanning and cannot be used.
+        file.failed: Processing an uploaded file failed due to an internal error.
         '*': All event types.
       example: payment-link.paid
       x-speakeasy-unknown-values: allow
@@ -45050,6 +47353,15 @@ components:
         account-closed: The draft transfer was declined because the debtor account was closed.
       example: deleted-by-creator
       x-speakeasy-unknown-values: allow
+    file-purpose-response:
+      type: string
+      description: The purpose of the file.
+      enum:
+        - dispute-evidence
+      x-enumDescriptions:
+        dispute-evidence: Supporting evidence uploaded for a dispute defense.
+      example: dispute-evidence
+      x-speakeasy-unknown-values: allow
     entity-balance-transfer-response:
       type: object
       properties:
@@ -45493,6 +47805,36 @@ components:
         - oneoff
         - first
       example: oneoff
+      x-speakeasy-unknown-values: allow
+    resolution-type-response:
+      type: string
+      description: The type of resolution applied to the dispute.
+      enum:
+        - loss-accepted
+      x-enumDescriptions:
+        loss-accepted: Accepts the dispute as a loss.
+      example: loss-accepted
+      x-speakeasy-unknown-values: allow
+    evidence-type-response:
+      type: string
+      description: The type of evidence attached to a dispute defense.
+      enum:
+        - shipping-proof
+        - customer-communication
+        - refund-proof
+        - cancellation-policy
+        - terms-of-service
+        - receipt
+        - other
+      x-enumDescriptions:
+        shipping-proof: Proof of shipment or delivery.
+        customer-communication: Correspondence with the customer regarding the order or dispute.
+        refund-proof: Proof that a refund has already been issued.
+        cancellation-policy: The cancellation policy agreed to by the customer.
+        terms-of-service: The terms of service agreed to by the customer.
+        receipt: A receipt or invoice for the purchase.
+        other: Any other supporting evidence.
+      example: shipping-proof
       x-speakeasy-unknown-values: allow
     entity-customer-response:
       type: object
@@ -46095,6 +48437,13 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/terminalPairingCodeToken'
+    parent-dispute-id:
+      name: disputeId
+      description: Provide the ID of the related dispute.
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/disputeToken'
     route-id:
       name: routeId
       description: Provide the ID of the route.
@@ -46638,6 +48987,36 @@ components:
             type: text/html
           documentation:
             href: ...
+            type: text/html
+    get-dispute:
+      summary: The dispute object
+      value:
+        resource: dispute
+        id: dsp_5B8cwPMGnU6qLbRvo7qEZo
+        mode: live
+        createdAt: '2024-02-12T11:58:35.0Z'
+        updatedAt: '2026-01-15T10:30:00Z'
+        responseDueBefore: '2024-02-12T12:13:35.0Z'
+        reason:
+          code: '4855'
+          description: Goods or services not provided or not as described
+        status: response-required
+        amount:
+          value: '12.34'
+          currency: EUR
+        paymentId: tr_5B8cwPMGnU6qLbRvo7qEZo
+        _links:
+          self:
+            href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo
+            type: application/hal+json
+          payment:
+            href: https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo
+            type: application/hal+json
+          defenses:
+            href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses
+            type: application/hal+json
+          documentation:
+            href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
             type: text/html
     get-customer:
       summary: A customer object
