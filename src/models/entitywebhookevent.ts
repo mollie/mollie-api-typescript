@@ -153,7 +153,7 @@ export type Entity =
 /**
  * Full payload of the event.
  */
-export type Embedded = {
+export type EntityWebhookEventEmbedded = {
   entity?:
     | PaymentLinkResponse
     | TransferResponse
@@ -209,7 +209,7 @@ export type EntityWebhookEvent = {
   /**
    * Full payload of the event.
    */
-  embedded?: Embedded | null | undefined;
+  embedded?: EntityWebhookEventEmbedded | null | undefined;
   /**
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
@@ -255,8 +255,8 @@ export function entityFromJSON(
 }
 
 /** @internal */
-export const Embedded$inboundSchema: z.ZodType<
-  Embedded,
+export const EntityWebhookEventEmbedded$inboundSchema: z.ZodType<
+  EntityWebhookEventEmbedded,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
@@ -278,13 +278,13 @@ export const Embedded$inboundSchema: z.ZodType<
   })
 );
 
-export function embeddedFromJSON(
+export function entityWebhookEventEmbeddedFromJSON(
   jsonString: string,
-): SafeParseResult<Embedded, SDKValidationError> {
+): SafeParseResult<EntityWebhookEventEmbedded, SDKValidationError> {
   return safeParse(
     jsonString,
-    (x) => Embedded$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'Embedded' from JSON`,
+    (x) => EntityWebhookEventEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EntityWebhookEventEmbedded' from JSON`,
   );
 }
 
@@ -323,7 +323,9 @@ export const EntityWebhookEvent$inboundSchema: z.ZodType<
     type: EntityWebhookEventWebhookEventTypes$inboundSchema,
     entityId: z.string(),
     createdAt: z.string(),
-    _embedded: z.nullable(z.lazy(() => Embedded$inboundSchema)).optional(),
+    _embedded: z.nullable(
+      z.lazy(() => EntityWebhookEventEmbedded$inboundSchema),
+    ).optional(),
     _links: z.lazy(() => EntityWebhookEventLinks$inboundSchema),
   }).transform((v) => {
     return remap$(v, {

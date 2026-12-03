@@ -16,13 +16,13 @@ import { Url, Url$inboundSchema } from "./url.js";
 /**
  * The purpose of the file.
  */
-export const Purpose = {
+export const EntityFilePurpose = {
   DisputeEvidence: "dispute-evidence",
 } as const;
 /**
  * The purpose of the file.
  */
-export type Purpose = OpenEnum<typeof Purpose>;
+export type EntityFilePurpose = OpenEnum<typeof EntityFilePurpose>;
 
 /**
  * The current status of the file.
@@ -81,7 +81,7 @@ export type EntityFile = {
    * File size in bytes.
    */
   sizeInBytes: number;
-  purpose: Purpose;
+  purpose: EntityFilePurpose;
   /**
    * The identifier referring to the [profile](get-profile) this entity belongs to.
    */
@@ -105,8 +105,13 @@ export type EntityFile = {
 };
 
 /** @internal */
-export const Purpose$inboundSchema: z.ZodType<Purpose, z.ZodTypeDef, unknown> =
-  /* @__PURE__ */ lazySchema$(() => openEnums.inboundSchema(Purpose));
+export const EntityFilePurpose$inboundSchema: z.ZodType<
+  EntityFilePurpose,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  openEnums.inboundSchema(EntityFilePurpose)
+);
 
 /** @internal */
 export const EntityFileStatus$inboundSchema: z.ZodType<
@@ -153,7 +158,7 @@ export const EntityFile$inboundSchema: z.ZodType<
     expiresAt: z.string(),
     filename: z.string(),
     sizeInBytes: z.number().int(),
-    purpose: Purpose$inboundSchema,
+    purpose: EntityFilePurpose$inboundSchema,
     profileId: z.string().optional(),
     status: EntityFileStatus$inboundSchema,
     statusReason: z.nullable(z.string()).optional(),
