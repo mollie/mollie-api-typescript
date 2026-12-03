@@ -1,0 +1,29 @@
+# EntityDisputeResolution
+
+The latest resolution. Present only when `embed=resolution` is requested and a resolution exists.
+
+## Example Usage
+
+```typescript
+import { EntityDisputeResolution } from "mollie-api-typescript/models";
+
+let value: EntityDisputeResolution = {
+  resource: "dispute-resolution",
+  id: "dspr_5B8cwPMGnU6qLbRvo7qEZo",
+  type: "loss-accepted",
+  outcome: "LOST",
+  outcomeDetails: "The dispute was resolved in favor of the merchant.",
+  createdAt: "2024-03-20T09:13:37+00:00",
+};
+```
+
+## Fields
+
+| Field                                                                                                                               | Type                                                                                                                                | Required                                                                                                                            | Description                                                                                                                         | Example                                                                                                                             |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `resource`                                                                                                                          | *string*                                                                                                                            | :heavy_check_mark:                                                                                                                  | Indicates the response contains a dispute resolution object. Will always contain the string `dispute-resolution`<br/>for this endpoint. | dispute-resolution                                                                                                                  |
+| `id`                                                                                                                                | *string*                                                                                                                            | :heavy_check_mark:                                                                                                                  | N/A                                                                                                                                 | dspr_5B8cwPMGnU6qLbRvo7qEZo                                                                                                         |
+| `type`                                                                                                                              | [models.EntityDisputeResolutionType](../models/entitydisputeresolutiontype.md)                                                      | :heavy_check_mark:                                                                                                                  | N/A                                                                                                                                 | loss-accepted                                                                                                                       |
+| `outcome`                                                                                                                           | [models.Outcome](../models/outcome.md)                                                                                              | :heavy_minus_sign:                                                                                                                  | N/A                                                                                                                                 | LOST                                                                                                                                |
+| `outcomeDetails`                                                                                                                    | *string*                                                                                                                            | :heavy_minus_sign:                                                                                                                  | Additional outcome details from the payment provider or card scheme.                                                                | The dispute was resolved in favor of the merchant.                                                                                  |
+| `createdAt`                                                                                                                         | *string*                                                                                                                            | :heavy_check_mark:                                                                                                                  | The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.                               | 2024-03-20T09:13:37+00:00                                                                                                           |

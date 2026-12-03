@@ -1,13 +1,13 @@
-# Type
+# RefundRequestType
 
 The type of source. Currently only the source type `organization` is supported.
 
 ## Example Usage
 
 ```typescript
-import { Type } from "mollie-api-typescript/models";
+import { RefundRequestType } from "mollie-api-typescript/models";
 
-let value: Type = "organization";
+let value: RefundRequestType = "organization";
 ```
 
 ## Values

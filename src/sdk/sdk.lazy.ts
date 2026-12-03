@@ -15,7 +15,9 @@ import { ClientLinks } from "./clientlinks.lazy.js";
 import { Clients } from "./clients.lazy.js";
 import { Customers } from "./customers.lazy.js";
 import { DelayedRouting } from "./delayedrouting.lazy.js";
+import { Disputes } from "./disputes.lazy.js";
 import { DraftTransfers } from "./drafttransfers.lazy.js";
+import { Files } from "./files.lazy.js";
 import { Invoices } from "./invoices.lazy.js";
 import { Mandates } from "./mandates.lazy.js";
 import { Methods } from "./methods.lazy.js";
@@ -166,6 +168,16 @@ export class Client extends ClientSDK {
   private _terminals?: Terminals;
   get terminals(): Terminals {
     return (this._terminals ??= new Terminals(this._options));
+  }
+
+  private _disputes?: Disputes;
+  get disputes(): Disputes {
+    return (this._disputes ??= new Disputes(this._options));
+  }
+
+  private _files?: Files;
+  get files(): Files {
+    return (this._files ??= new Files(this._options));
   }
 
   private _delayedRouting?: DelayedRouting;

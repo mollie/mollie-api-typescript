@@ -19410,7 +19410,7 @@ paths:
           $ref: '#/components/schemas/paymentToken'
     get:
       summary: List payment disputes
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: list-for-payment
       tags:
         - Disputes API
       operationId: list-payment-disputes
@@ -19516,6 +19516,10 @@ paths:
           $ref: '#/components/responses/404-invalid-id'
         '429':
           $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
       x-readme:
         code-samples:
           - language: shell
@@ -19523,18 +19527,18 @@ paths:
               curl -X GET 'https://api.mollie.com/v2/payments/tr_5B8cwPMGnU6qLbRvo7qEZo/disputes?limit=10' \
                   -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: disputes
   /v2/disputes:
     get:
       summary: List disputes
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: list
       tags:
         - Disputes API
       operationId: list-disputes
@@ -19701,6 +19705,10 @@ paths:
           $ref: '#/components/responses/400-invalid-list-request'
         '429':
           $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
       x-readme:
         code-samples:
           - language: shell
@@ -19710,20 +19718,20 @@ paths:
                   --data-urlencode 'sort[updatedAt]=asc' \
                   --data-urlencode 'updatedSince=2026-01-15T10:30:00Z'
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: disputes
   /v2/disputes/{disputeId}:
     parameters:
       - $ref: '#/components/parameters/parent-dispute-id'
     get:
       summary: Get dispute
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: get
       tags:
         - Disputes API
       operationId: get-dispute
@@ -19948,20 +19956,20 @@ paths:
               curl -X GET https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo \
                   -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: disputes
   /v2/disputes/{disputeId}/defenses:
     parameters:
       - $ref: '#/components/parameters/parent-dispute-id'
     get:
       summary: List defenses
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: list-defenses
       tags:
         - Disputes API
       operationId: list-defenses
@@ -20064,6 +20072,10 @@ paths:
           $ref: '#/components/responses/404-invalid-id'
         '429':
           $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
       x-readme:
         code-samples:
           - language: shell
@@ -20071,17 +20083,17 @@ paths:
               curl -X GET https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses \
                   -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: disputes
     post:
       summary: Create defense
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: create-defense
       tags:
         - Disputes API
       operationId: create-defense
@@ -20123,6 +20135,29 @@ paths:
       responses:
         '202':
           description: The defense was accepted and queued for submission to the payment provider.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-dispute-defense'
+              example:
+                resource: dispute-defense
+                id: dspd_5B8cwPMGnU6qLbRvo7qEZo
+                mode: live
+                status: pending
+                createdAt: '2024-02-12T11:58:35.0Z'
+                submitter: me
+                description: Customer received the product and used it for several weeks before claiming a dispute
+                evidence:
+                  - fileId: file_1A2B3C4D5E
+                    description: Shipping confirmation
+                    type: shipping-proof
+                _links:
+                  self:
+                    href: https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses/dspd_5B8cwPMGnU6qLbRvo7qEZo
+                    type: application/hal+json
+                  documentation:
+                    href: https://docs.mollie.com/reference/v2/disputes-api/create-defense
+                    type: text/html
         '400':
           description: The request is invalid.
           content:
@@ -20216,20 +20251,20 @@ paths:
                     ]
                   }'
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: disputes
   /v2/disputes/{disputeId}/resolutions:
     parameters:
       - $ref: '#/components/parameters/parent-dispute-id'
     post:
       summary: Create dispute resolution
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: create-resolution
       tags:
         - Disputes API
       operationId: create-dispute-resolution
@@ -20369,13 +20404,13 @@ paths:
                     "type": "loss-accepted"
                   }'
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: disputes
   /v2/disputes/{disputeId}/defenses/{defenseId}:
     parameters:
@@ -20388,7 +20423,7 @@ paths:
           $ref: '#/components/schemas/disputeDefenseToken'
     get:
       summary: Get defense
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: get-defense
       tags:
         - Disputes API
       operationId: get-defense
@@ -20451,18 +20486,18 @@ paths:
                   https://api.mollie.com/v2/disputes/dsp_5B8cwPMGnU6qLbRvo7qEZo/defenses/dspd_5B8cwPMGnU6qLbRvo7qEZo \
                   -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: disputes
   /v2/files:
     get:
       summary: List files
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: list
       tags:
         - Files API
       operationId: list-files
@@ -20511,12 +20546,7 @@ paths:
                   count:
                     $ref: '#/components/schemas/list-count'
                   _links:
-                    type: object
-                    properties:
-                      self:
-                        $ref: '#/components/schemas/url'
-                      documentation:
-                        $ref: '#/components/schemas/url'
+                    $ref: '#/components/schemas/list-links'
               example:
                 count: 1
                 _embedded:
@@ -20542,11 +20572,17 @@ paths:
                   self:
                     href: https://api.mollie.com/v2/files
                     type: application/hal+json
+                  previous: null
+                  next: null
                   documentation:
                     href: https://docs.mollie.com/reference/v2/files-api/list-files
                     type: text/html
         '429':
           $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
       x-readme:
         code-samples:
           - language: shell
@@ -20554,17 +20590,17 @@ paths:
               curl -X GET https://api.mollie.com/v2/files \
                   -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: files
     post:
       summary: Upload file
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: upload
       tags:
         - Files API
       operationId: upload-file
@@ -20583,6 +20619,7 @@ paths:
         Uploads a file to the platform. The file must be sent as multipart/form-data and comply with RFC 2388.
         Currently, only files with the purpose `dispute-evidence` are accepted.
       requestBody:
+        required: true
         content:
           multipart/form-data:
             schema:
@@ -20682,13 +20719,13 @@ paths:
                   -F "file=@/path/to/shipping-receipt.pdf" \
                   -F "purpose=dispute-evidence"
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       x-speakeasy-group: files
       parameters:
         - $ref: '#/components/parameters/idempotency-key'
@@ -20704,7 +20741,7 @@ paths:
           $ref: '#/components/schemas/fileToken'
     get:
       summary: Get file
-      x-speakeasy-ignore: true
+      x-speakeasy-name-override: get
       tags:
         - Files API
       operationId: get-file
@@ -20728,13 +20765,13 @@ paths:
               curl -X GET https://api.mollie.com/v2/files/file_1A2B3C4D5E \
                   -H "Authorization: Bearer live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM"
           - language: php
-            code: No example available.
+            code: ''
           - language: node
-            code: No example available.
+            code: ''
           - language: python
-            code: No example available.
+            code: ''
           - language: ruby
-            code: No example available.
+            code: ''
       responses:
         '200':
           description: The file details.

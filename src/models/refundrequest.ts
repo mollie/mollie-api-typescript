@@ -16,19 +16,19 @@ import {
 /**
  * The type of source. Currently only the source type `organization` is supported.
  */
-export const Type = {
+export const RefundRequestType = {
   Organization: "organization",
 } as const;
 /**
  * The type of source. Currently only the source type `organization` is supported.
  */
-export type Type = ClosedEnum<typeof Type>;
+export type RefundRequestType = ClosedEnum<typeof RefundRequestType>;
 
 /**
  * Where the funds will be pulled back from.
  */
 export type RefundRequestSource = {
-  type?: Type | undefined;
+  type?: RefundRequestType | undefined;
   organizationId?: string | undefined;
 };
 
@@ -101,8 +101,9 @@ export type RefundRequest = {
 };
 
 /** @internal */
-export const Type$outboundSchema: z.ZodNativeEnum<typeof Type> =
-  /* @__PURE__ */ lazySchema$(() => z.nativeEnum(Type));
+export const RefundRequestType$outboundSchema: z.ZodNativeEnum<
+  typeof RefundRequestType
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(RefundRequestType));
 
 /** @internal */
 export type RefundRequestSource$Outbound = {
@@ -117,7 +118,7 @@ export const RefundRequestSource$outboundSchema: z.ZodType<
   RefundRequestSource
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    type: Type$outboundSchema.optional(),
+    type: RefundRequestType$outboundSchema.optional(),
     organizationId: z.string().optional(),
   })
 );

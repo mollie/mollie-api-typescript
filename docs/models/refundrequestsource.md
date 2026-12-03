@@ -15,7 +15,7 @@ let value: RefundRequestSource = {
 
 ## Fields
 
-| Field                            | Type                             | Required                         | Description                      | Example                          |
-| -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- | -------------------------------- |
-| `type`                           | [models.Type](../models/type.md) | :heavy_minus_sign:               | N/A                              | organization                     |
-| `organizationId`                 | *string*                         | :heavy_minus_sign:               | N/A                              | org_1234567                      |
+| Field                                                      | Type                                                       | Required                                                   | Description                                                | Example                                                    |
+| ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- | ---------------------------------------------------------- |
+| `type`                                                     | [models.RefundRequestType](../models/refundrequesttype.md) | :heavy_minus_sign:                                         | N/A                                                        | organization                                               |
+| `organizationId`                                           | *string*                                                   | :heavy_minus_sign:                                         | N/A                                                        | org_1234567                                                |

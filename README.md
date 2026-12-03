@@ -34,6 +34,7 @@ Developer-friendly & type-safe Typescript SDK specifically catered to leverage *
   * [Standalone functions](#standalone-functions)
   * [Global Parameters](#global-parameters)
   * [Pagination](#pagination)
+  * [File uploads](#file-uploads)
   * [Retries](#retries)
   * [Webhook Signature Validation](#webhook-signature-validation)
   * [Error Handling](#error-handling)
@@ -365,12 +366,28 @@ let client = new Client({
 * [list](docs/sdks/delayedrouting/README.md#list) - List payment routes
 * [get](docs/sdks/delayedrouting/README.md#get) - Get a delayed route
 
+### [Disputes](docs/sdks/disputes/README.md)
+
+* [listForPayment](docs/sdks/disputes/README.md#listforpayment) - List payment disputes
+* [list](docs/sdks/disputes/README.md#list) - List disputes
+* [get](docs/sdks/disputes/README.md#get) - Get dispute
+* [listDefenses](docs/sdks/disputes/README.md#listdefenses) - List defenses
+* [createDefense](docs/sdks/disputes/README.md#createdefense) - Create defense
+* [createResolution](docs/sdks/disputes/README.md#createresolution) - Create dispute resolution
+* [getDefense](docs/sdks/disputes/README.md#getdefense) - Get defense
+
 ### [DraftTransfers](docs/sdks/drafttransfers/README.md)
 
 * [create](docs/sdks/drafttransfers/README.md#create) - Create draft transfer
 * [list](docs/sdks/drafttransfers/README.md#list) - List draft transfers
 * [get](docs/sdks/drafttransfers/README.md#get) - Get draft transfer
 * [cancel](docs/sdks/drafttransfers/README.md#cancel) - Cancel draft transfer
+
+### [Files](docs/sdks/files/README.md)
+
+* [list](docs/sdks/files/README.md#list) - List files
+* [upload](docs/sdks/files/README.md#upload) - Upload file
+* [get](docs/sdks/files/README.md#get) - Get file
 
 ### [Invoices](docs/sdks/invoices/README.md)
 
@@ -586,10 +603,20 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`delayedRoutingCreate`](docs/sdks/delayedrouting/README.md#create) - Create a delayed route
 - [`delayedRoutingGet`](docs/sdks/delayedrouting/README.md#get) - Get a delayed route
 - [`delayedRoutingList`](docs/sdks/delayedrouting/README.md#list) - List payment routes
+- [`disputesCreateDefense`](docs/sdks/disputes/README.md#createdefense) - Create defense
+- [`disputesCreateResolution`](docs/sdks/disputes/README.md#createresolution) - Create dispute resolution
+- [`disputesGet`](docs/sdks/disputes/README.md#get) - Get dispute
+- [`disputesGetDefense`](docs/sdks/disputes/README.md#getdefense) - Get defense
+- [`disputesList`](docs/sdks/disputes/README.md#list) - List disputes
+- [`disputesListDefenses`](docs/sdks/disputes/README.md#listdefenses) - List defenses
+- [`disputesListForPayment`](docs/sdks/disputes/README.md#listforpayment) - List payment disputes
 - [`draftTransfersCancel`](docs/sdks/drafttransfers/README.md#cancel) - Cancel draft transfer
 - [`draftTransfersCreate`](docs/sdks/drafttransfers/README.md#create) - Create draft transfer
 - [`draftTransfersGet`](docs/sdks/drafttransfers/README.md#get) - Get draft transfer
 - [`draftTransfersList`](docs/sdks/drafttransfers/README.md#list) - List draft transfers
+- [`filesGet`](docs/sdks/files/README.md#get) - Get file
+- [`filesList`](docs/sdks/files/README.md#list) - List files
+- [`filesUpload`](docs/sdks/files/README.md#upload) - Upload file
 - [`invoicesGet`](docs/sdks/invoices/README.md#get) - Get invoice
 - [`invoicesList`](docs/sdks/invoices/README.md#list) - List invoices
 - [`mandatesCreate`](docs/sdks/mandates/README.md#create) - Create mandate
@@ -780,6 +807,50 @@ run();
 
 ```
 <!-- End Pagination [pagination] -->
+
+<!-- Start File uploads [file-upload] -->
+## File uploads
+
+Certain SDK methods accept files as part of a multi-part request. It is possible and typically recommended to upload files as a stream rather than reading the entire contents into memory. This avoids excessive memory consumption and potentially crashing with out-of-memory errors when working with very large files. The following example demonstrates how to attach a file stream to a request.
+
+> [!TIP]
+>
+> Depending on your JavaScript runtime, there are convenient utilities that return a handle to a file without reading the entire contents into memory:
+>
+> - **Node.js v20+:** Since v20, Node.js comes with a native `openAsBlob` function in [`node:fs`](https://nodejs.org/docs/latest-v20.x/api/fs.html#fsopenasblobpath-options).
+> - **Bun:** The native [`Bun.file`](https://bun.sh/docs/api/file-io#reading-files-bun-file) function produces a file handle that can be used for streaming file uploads.
+> - **Browsers:** All supported browsers return an instance to a [`File`](https://developer.mozilla.org/en-US/docs/Web/API/File) when reading the value from an `<input type="file">` element.
+> - **Node.js v18:** A file stream can be created using the `fileFrom` helper from [`fetch-blob/from.js`](https://www.npmjs.com/package/fetch-blob).
+
+```typescript
+import { Client } from "mollie-api-typescript";
+import { openAsBlob } from "node:fs";
+
+const client = new Client({
+  security: {
+    apiKey: process.env["CLIENT_API_KEY"] ?? "",
+  },
+});
+
+async function run() {
+  const result = await client.files.upload({
+    idempotencyKey: "123e4567-e89b-12d3-a456-426",
+    xClientSignature: "MEUCIQDx8sJvK3z...",
+    xClientSignedAt: "2025-01-01T12:00:00Z",
+    requestBody: {
+      file: await openAsBlob("example.file"),
+      purpose: "dispute-evidence",
+      profileId: "pfl_5B8cwPMGnU",
+    },
+  });
+
+  console.log(result);
+}
+
+run();
+
+```
+<!-- End File uploads [file-upload] -->
 
 <!-- Start Retries [retries] -->
 ## Retries

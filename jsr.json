@@ -2,7 +2,7 @@
 
 {
   "name": "mollie-api-typescript",
-  "version": "1.12.50",
+  "version": "1.13.0",
   "exports": {
     ".": "./src/index.ts",
     "./node": "./src/node.ts",

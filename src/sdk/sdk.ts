@@ -15,7 +15,9 @@ import { ClientLinks } from "./clientlinks.js";
 import { Clients } from "./clients.js";
 import { Customers } from "./customers.js";
 import { DelayedRouting } from "./delayedrouting.js";
+import { Disputes } from "./disputes.js";
 import { DraftTransfers } from "./drafttransfers.js";
+import { Files } from "./files.js";
 import { Invoices } from "./invoices.js";
 import { Mandates } from "./mandates.js";
 import { Methods } from "./methods.js";
@@ -166,6 +168,16 @@ export class Client extends ClientSDK {
   private _terminals?: Terminals;
   get terminals(): Terminals {
     return (this._terminals ??= new Terminals(this._options));
+  }
+
+  private _disputes?: Disputes;
+  get disputes(): Disputes {
+    return (this._disputes ??= new Disputes(this._options));
+  }
+
+  private _files?: Files;
+  get files(): Files {
+    return (this._files ??= new Files(this._options));
   }
 
   private _delayedRouting?: DelayedRouting;

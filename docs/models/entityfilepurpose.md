@@ -1,13 +1,13 @@
-# Purpose
+# EntityFilePurpose
 
 The purpose of the file.
 
 ## Example Usage
 
 ```typescript
-import { Purpose } from "mollie-api-typescript/models";
+import { EntityFilePurpose } from "mollie-api-typescript/models";
 
-let value: Purpose = "dispute-evidence";
+let value: EntityFilePurpose = "dispute-evidence";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
