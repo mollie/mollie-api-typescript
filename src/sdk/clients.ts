@@ -4,8 +4,11 @@
  */
 
 import { clientsGet } from "../funcs/clientsGet.js";
+import { clientsGetBillingConfiguration } from "../funcs/clientsGetBillingConfiguration.js";
 import { clientsList } from "../funcs/clientsList.js";
+import { clientsUpdateBillingConfiguration } from "../funcs/clientsUpdateBillingConfiguration.js";
 import { ClientSDK, RequestOptions } from "../lib/sdks.js";
+import * as models from "../models/index.js";
 import * as operations from "../models/operations/index.js";
 import { unwrapAsync } from "../types/fp.js";
 import { PageIterator, unwrapResultIterator } from "../types/operations.js";
@@ -41,6 +44,50 @@ export class Clients extends ClientSDK {
     options?: RequestOptions,
   ): Promise<operations.GetClientResponse> {
     return unwrapAsync(clientsGet(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Get billing configuration
+   *
+   * @remarks
+   * > 🚧 Beta feature
+   * >
+   * > This feature is currently in private beta, and the final specification may still change. To
+   * > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+   *
+   * Retrieve the billing configuration for a single client.
+   */
+  async getBillingConfiguration(
+    request: operations.GetBillingConfigurationRequest,
+    options?: RequestOptions,
+  ): Promise<models.EntityBillingConfiguration> {
+    return unwrapAsync(clientsGetBillingConfiguration(
+      this,
+      request,
+      options,
+    ));
+  }
+
+  /**
+   * Update billing configuration
+   *
+   * @remarks
+   * > 🚧 Beta feature
+   * >
+   * > This feature is currently in private beta, and the final specification may still change. To
+   * > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+   *
+   * Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice template.
+   */
+  async updateBillingConfiguration(
+    request: operations.UpdateBillingConfigurationRequest,
+    options?: RequestOptions,
+  ): Promise<void> {
+    return unwrapAsync(clientsUpdateBillingConfiguration(
       this,
       request,
       options,
