@@ -40,6 +40,8 @@ tags:
     description: Operations related to the Draft Transfers API
   - name: Files API
     description: Operations related to the Files API
+  - name: Invoice Templates API
+    description: Operations related to the Invoice Templates API
   - name: Invoices API
     description: Operations related to the Invoices API
   - name: Mandates API
@@ -72,6 +74,8 @@ tags:
     description: Operations related to the Settlements API
   - name: Subscriptions API
     description: Operations related to the Subscriptions API
+  - name: Tax Schemes API
+    description: Operations related to the Tax Schemes API
   - name: Terminals API
     description: Operations related to the Terminals API
   - name: Transfers API
@@ -7647,6 +7651,217 @@ paths:
 
               client = Mollie::Client.get('org_12345678')
       x-speakeasy-group: clients
+  /v2/clients/{organizationId}/billing-configuration:
+    parameters:
+      - $ref: '#/components/parameters/parent-organization-id'
+    get:
+      summary: Get billing configuration
+      x-speakeasy-name-override: getBillingConfiguration
+      tags:
+        - Clients API
+      operationId: get-billing-configuration
+      security:
+        - advancedAccessToken:
+            - clients.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Retrieve the billing configuration for a single client.
+      parameters:
+        - name: _embed
+          description: |-
+            This endpoint allows embedding related API items by appending the following values via the `_embed` query
+            string parameter. Multiple values can be requested together.
+
+            * `tax-scheme`: Include the tax scheme attached to this client, if any.
+            * `invoice-template`: Include the invoice template attached to this client, if any.
+          in: query
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/billing-configuration-embed'
+            example:
+              - invoice-template
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: The billing configuration object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-billing-configuration'
+              examples:
+                get-billing-configuration-200-1:
+                  summary: Billing configuration with a tax scheme and invoice template attached
+                  value:
+                    taxSchemeId: taxs_y27tcqhafthxeHYn5g9BJ
+                    invoiceTemplateId: invt_y27tcqhafthxeHYn5g9BK
+                get-billing-configuration-200-2:
+                  summary: Billing configuration with nothing attached
+                  value:
+                    taxSchemeId: null
+                    invoiceTemplateId: null
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                billing-configuration-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/clients/org_7049691/billing-configuration \
+                  -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: clients
+    patch:
+      summary: Update billing configuration
+      x-speakeasy-name-override: updateBillingConfiguration
+      tags:
+        - Clients API
+      operationId: update-billing-configuration
+      security:
+        - advancedAccessToken:
+            - clients.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Update a client's billing configuration by attaching or detaching a tax scheme and/or an invoice template.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/request-update-billing-configuration'
+      responses:
+        '204':
+          description: The billing configuration has been successfully updated. The response body is empty.
+        '400':
+          description: The invoice template's delivery methods are not allowed for this client's country.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                update-billing-configuration-400-1:
+                  summary: Delivery method not allowed for this client's country
+                  value:
+                    status: 400
+                    title: Bad Request
+                    detail: The invoice template's delivery methods are not allowed for this client's country.
+                    field: invoiceTemplateId
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                billing-configuration-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          description: The client, tax scheme, or invoice template was not found.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                update-billing-configuration-404-1:
+                  summary: Invoice template not found
+                  value:
+                    status: 404
+                    title: Not Found
+                    detail: No invoice template exists with token 'invt_doesnotexist'
+                    field: invoiceTemplateId
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '422':
+          description: |-
+            The request has validation issues. For example, neither `taxSchemeId` nor `invoiceTemplateId` is present in
+            the request body.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                update-billing-configuration-422-1:
+                  summary: Neither field present in the request body
+                  value:
+                    status: 422
+                    title: Unprocessable Entity
+                    detail: At least one of taxSchemeId or invoiceTemplateId must be present in the request body.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X PATCH https://api.mollie.com/v2/clients/org_7049691/billing-configuration \
+                  -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                  -H "Content-Type: application/json" \
+                  -d '{"invoiceTemplateId": "invt_y27tcqhafthxeHYn5g9BJ"}'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: clients
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
   /v2/client-links:
     post:
       summary: Create client link
@@ -8910,6 +9125,1025 @@ paths:
           - language: ruby
             code: ''
       x-speakeasy-group: balance-transfers
+  /v2/connect/invoice-templates:
+    post:
+      summary: Create invoice template
+      x-speakeasy-name-override: create
+      tags:
+        - Invoice Templates API
+      operationId: create-invoice-template
+      security:
+        - advancedAccessToken:
+            - invoice-templates.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Create a new invoice template for your organization.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create-invoice-template-request'
+      responses:
+        '201':
+          description: The invoice template object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-invoice-template'
+              examples:
+                create-invoice-template-201-1:
+                  summary: Create invoice template
+                  value:
+                    resource: invoice-template
+                    id: invt_y27tcqhafthxeHYn5g9BJ
+                    name: Default Dutch Invoice
+                    locale: nl_NL
+                    memo: Thank you for your business.
+                    deliveryMethods:
+                      - email
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/create-invoice-template
+                        type: text/html
+        '400':
+          description: A mandatory field is missing from the request body.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                create-invoice-template-400-1:
+                  summary: Create invoice template with a missing mandatory field
+                  value:
+                    status: 400
+                    title: Bad Request
+                    detail: The provided request parameter is invalid.
+                    field: name
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                invoice-template-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '422':
+          description: The request contains an invalid locale or delivery method.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                create-invoice-template-422-1:
+                  summary: Create invoice template with an invalid locale
+                  value:
+                    status: 422
+                    title: Unprocessable Entity
+                    detail: The locale provided is not supported.
+                    field: locale
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X POST https://api.mollie.com/v2/connect/invoice-templates \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{
+                      "name": "Default Dutch Invoice",
+                      "locale": "nl_NL",
+                      "memo": "Thank you for your business.",
+                      "deliveryMethods": ["email"]
+                    }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: invoice-templates
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    get:
+      summary: List invoice templates
+      x-speakeasy-name-override: list
+      tags:
+        - Invoice Templates API
+      operationId: list-invoice-templates
+      security:
+        - advancedAccessToken:
+            - invoice-templates.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Retrieve a paginated list of all invoice templates for your organization. If no invoice templates are available,
+        the resulting array will be empty.
+      parameters:
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type: string
+            example: invt_a81tcqhafthxeHYn5g9BK
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: |-
+            A list of invoice template objects. For a complete reference of the invoice template object, refer to the
+            [Get invoice template endpoint](get-invoice-template) documentation.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - invoiceTemplates
+                    properties:
+                      invoiceTemplates:
+                        description: A list of invoice template objects.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/list-entity-invoice-template'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-invoice-templates-200-1:
+                  summary: A list of invoice template objects
+                  value:
+                    count: 2
+                    _embedded:
+                      invoiceTemplates:
+                        - resource: invoice-template
+                          id: invt_y27tcqhafthxeHYn5g9BJ
+                          name: Default Dutch Invoice
+                          locale: nl_NL
+                          memo: Thank you for your business.
+                          deliveryMethods:
+                            - email
+                          _links:
+                            self:
+                              href: https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ
+                              type: application/hal+json
+                            documentation:
+                              href: https://docs.mollie.com/reference/get-invoice-template
+                              type: text/html
+                        - resource: invoice-template
+                          id: invt_a81tcqhafthxeHYn5g9BK
+                          name: English Invoice
+                          locale: en_US
+                          memo: null
+                          deliveryMethods:
+                            - e-invoice
+                          _links:
+                            self:
+                              href: https://api.mollie.com/v2/connect/invoice-templates/invt_a81tcqhafthxeHYn5g9BK
+                              type: application/hal+json
+                            documentation:
+                              href: https://docs.mollie.com/reference/get-invoice-template
+                              type: text/html
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/invoice-templates?limit=50
+                        type: application/hal+json
+                      previous: null
+                      next: null
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-invoice-templates
+                        type: text/html
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                invoice-template-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/invoice-templates?limit=5 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: invoice-templates
+  /v2/connect/invoice-templates/{invoiceTemplateId}:
+    parameters:
+      - $ref: '#/components/parameters/parent-invoice-template-id'
+    get:
+      summary: Get invoice template
+      x-speakeasy-name-override: get
+      tags:
+        - Invoice Templates API
+      operationId: get-invoice-template
+      security:
+        - advancedAccessToken:
+            - invoice-templates.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Retrieve a single invoice template by its ID.
+      responses:
+        '200':
+          description: The invoice template object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-invoice-template'
+              examples:
+                get-invoice-template-200-1:
+                  summary: Get invoice template
+                  value:
+                    resource: invoice-template
+                    id: invt_y27tcqhafthxeHYn5g9BJ
+                    name: Default Dutch Invoice
+                    locale: nl_NL
+                    memo: Thank you for your business.
+                    deliveryMethods:
+                      - email
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/get-invoice-template
+                        type: text/html
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                invoice-template-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: invoice-templates
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    patch:
+      summary: Update invoice template
+      x-speakeasy-name-override: update
+      tags:
+        - Invoice Templates API
+      operationId: update-invoice-template
+      security:
+        - advancedAccessToken:
+            - invoice-templates.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Update one or more fields of an invoice template. Fields that are omitted are left unchanged. Updating a template
+        affects every client it is attached to.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-invoice-template-request'
+      responses:
+        '204':
+          description: The invoice template has been successfully updated. The response body is empty.
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                invoice-template-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '422':
+          description: The request contains an invalid locale or delivery method.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                update-invoice-template-422-1:
+                  summary: Update invoice template with an invalid delivery method
+                  value:
+                    status: 422
+                    title: Unprocessable Entity
+                    detail: The delivery method provided is not supported.
+                    field: deliveryMethods
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X PATCH https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{
+                      "memo": "Thank you for your continued business."
+                    }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: invoice-templates
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    delete:
+      summary: Delete invoice template
+      x-speakeasy-name-override: delete
+      tags:
+        - Invoice Templates API
+      operationId: delete-invoice-template
+      security:
+        - advancedAccessToken:
+            - invoice-templates.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Delete an invoice template. All client billing configurations referencing it are detached from it as part of the
+        same operation.
+      responses:
+        '204':
+          description: The invoice template has been successfully deleted. The response body is empty.
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                invoice-template-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X DELETE https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: invoice-templates
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+  /v2/connect/tax-schemes:
+    post:
+      summary: Create tax scheme
+      x-speakeasy-name-override: create
+      tags:
+        - Tax Schemes API
+      operationId: create-tax-scheme
+      security:
+        - advancedAccessToken:
+            - tax-scheme.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Create a new tax scheme for your organization. A tax-scheme resource serves as a blueprint for defining a tax
+        configuration applied to client fees.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create-or-update-tax-scheme-request'
+      responses:
+        '201':
+          description: The tax scheme object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-tax-scheme'
+              examples:
+                create-tax-scheme-201-1:
+                  summary: Create tax scheme
+                  value:
+                    resource: tax-scheme
+                    id: taxs_y27tcqhafthxeHYn5g9BJ
+                    transactionFees:
+                      description: Standard.
+                      vat:
+                        rate: '21'
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/create-tax-scheme
+                        type: text/html
+        '400':
+          description: A mandatory field is missing from the request body.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                create-tax-scheme-400-1:
+                  summary: Create tax scheme with a missing mandatory field
+                  value:
+                    status: 400
+                    title: Bad Request
+                    detail: The provided request parameter is invalid.
+                    field: transactionFees
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                tax-scheme-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '422':
+          description: |-
+            The request has validation issues, for example `transactionFees` is an empty object, or `rate` is not a
+            valid numeric string.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                create-tax-scheme-422-1:
+                  summary: Create tax scheme with an invalid rate
+                  value:
+                    status: 422
+                    title: Unprocessable Entity
+                    detail: The rate provided is not a valid numeric string.
+                    field: transactionFees.vat.rate
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X POST https://api.mollie.com/v2/connect/tax-schemes \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{
+                      "transactionFees": {
+                        "description": "Exempt due to reverse charge.",
+                        "vat": {
+                          "rate": "21"
+                        }
+                      }
+                    }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: tax-schemes
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    get:
+      summary: List tax schemes
+      x-speakeasy-name-override: list
+      tags:
+        - Tax Schemes API
+      operationId: list-tax-schemes
+      security:
+        - advancedAccessToken:
+            - tax-scheme.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Retrieve a paginated list of all tax schemes for your organization. If no tax schemes are available, the
+        resulting array will be empty.
+      parameters:
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type: string
+            example: taxs_a81tcqhafthxeHYn5g9BK
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: |-
+            A list of tax scheme objects. For a complete reference of the tax scheme object, refer to the
+            [Get tax scheme endpoint](get-tax-scheme) documentation.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - taxSchemes
+                    properties:
+                      taxSchemes:
+                        description: A list of tax scheme objects.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/list-entity-tax-scheme'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-tax-schemes-200-1:
+                  summary: A list of tax scheme objects
+                  value:
+                    count: 2
+                    _embedded:
+                      taxSchemes:
+                        - resource: tax-scheme
+                          id: taxs_y27tcqhafthxeHYn5g9BJ
+                          transactionFees:
+                            description: Exempt due to reverse charge.
+                            vat:
+                              rate: '21'
+                          _links:
+                            self:
+                              href: https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ
+                              type: application/hal+json
+                            documentation:
+                              href: https://docs.mollie.com/reference/get-tax-scheme
+                              type: text/html
+                        - resource: tax-scheme
+                          id: taxs_a81tcqhafthxeHYn5g9BK
+                          transactionFees:
+                            description: null
+                            vat:
+                              rate: '9'
+                              treatment: standard
+                          _links:
+                            self:
+                              href: https://api.mollie.com/v2/connect/tax-schemes/taxs_a81tcqhafthxeHYn5g9BK
+                              type: application/hal+json
+                            documentation:
+                              href: https://docs.mollie.com/reference/get-tax-scheme
+                              type: text/html
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/tax-schemes?limit=50
+                        type: application/hal+json
+                      previous: null
+                      next: null
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-tax-schemes
+                        type: text/html
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                tax-scheme-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/tax-schemes?limit=5 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: tax-schemes
+  /v2/connect/tax-schemes/{taxSchemeId}:
+    parameters:
+      - $ref: '#/components/parameters/parent-tax-scheme-id'
+    get:
+      summary: Get tax scheme
+      x-speakeasy-name-override: get
+      tags:
+        - Tax Schemes API
+      operationId: get-tax-scheme
+      security:
+        - advancedAccessToken:
+            - tax-scheme.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Retrieve a single tax scheme by its ID.
+      responses:
+        '200':
+          description: The tax scheme object.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-tax-scheme'
+              examples:
+                get-tax-scheme-200-1:
+                  summary: Get tax scheme
+                  value:
+                    resource: tax-scheme
+                    id: taxs_y27tcqhafthxeHYn5g9BJ
+                    transactionFees:
+                      description: Exempt due to reverse charge.
+                      vat:
+                        rate: '21'
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/get-tax-scheme
+                        type: text/html
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                tax-scheme-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: tax-schemes
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    patch:
+      summary: Update tax scheme
+      x-speakeasy-name-override: update
+      tags:
+        - Tax Schemes API
+      operationId: update-tax-scheme
+      security:
+        - advancedAccessToken:
+            - tax-scheme.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Replace the VAT configuration of a tax scheme. The full `transactionFees` object is required again — this
+        endpoint does not merge partial updates into the existing configuration.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/create-or-update-tax-scheme-request'
+      responses:
+        '204':
+          description: The tax scheme has been successfully updated. The response body is empty.
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                tax-scheme-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '422':
+          description: |-
+            The request has validation issues, for example `transactionFees` is an empty object, or `rate` is not a
+            valid numeric string.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                update-tax-scheme-422-1:
+                  summary: Update tax scheme with an empty transactionFees object
+                  value:
+                    status: 422
+                    title: Unprocessable Entity
+                    detail: transactionFees must not be empty.
+                    field: transactionFees
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X PATCH https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{
+                      "transactionFees": {
+                        "vat": {
+                          "rate": "9"
+                        }
+                      }
+                    }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: tax-schemes
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    delete:
+      summary: Delete tax scheme
+      x-speakeasy-name-override: delete
+      tags:
+        - Tax Schemes API
+      operationId: delete-tax-scheme
+      security:
+        - advancedAccessToken:
+            - tax-scheme.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in private beta, and the final specification may still change. To
+        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+
+        Delete a tax scheme. A tax scheme that is currently attached to a client's billing configuration cannot be
+        deleted — detach it first.
+      responses:
+        '204':
+          description: The tax scheme has been successfully deleted. The response body is empty.
+        '403':
+          description: Your organization is not eligible to use Connect Billing.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                tax-scheme-403-1:
+                  summary: Organization not eligible for Connect Billing
+                  value:
+                    status: 403
+                    title: Forbidden
+                    detail: Your organization is not eligible to use Connect Billing.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '409':
+          description: The tax scheme cannot be deleted because it is attached to a client's billing configuration.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              examples:
+                delete-tax-scheme-409-1:
+                  summary: Tax scheme still attached to a billing configuration
+                  value:
+                    status: 409
+                    title: Conflict
+                    detail: The tax scheme cannot be deleted because it is attached to a client's billing configuration.
+                    _links:
+                      documentation:
+                        href: https://docs.mollie.com/errors
+                        type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X DELETE https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: tax-schemes
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
   /v2/payments:
     post:
       summary: Create payment
@@ -19529,9 +20763,31 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const disputes = await client.disputes.listForPayment({
+                paymentId: 'tr_5B8cwPMGnU6qLbRvo7qEZo',
+                limit: 10,
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  disputes = client_sdk.disputes.list_for_payment(
+                      payment_id="tr_5B8cwPMGnU6qLbRvo7qEZo",
+                      limit=10,
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -19720,9 +20976,32 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const disputes = await client.disputes.list({
+                sortUpdatedAt: 'asc',
+                updatedSince: new Date('2026-01-15T10:30:00Z'),
+              });
           - language: python
-            code: ''
+            code: |-
+              from datetime import datetime, timezone
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  disputes = client_sdk.disputes.list(
+                      sort_updated_at=mollie.DisputeSortUpdatedAt.ASC,
+                      updated_since=datetime(2026, 1, 15, 10, 30, tzinfo=timezone.utc),
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -19958,9 +21237,29 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const dispute = await client.disputes.get({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  dispute = client_sdk.disputes.get(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -20085,9 +21384,29 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const defenses = await client.disputes.listDefenses({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  defenses = client_sdk.disputes.list_defenses(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -20253,9 +21572,51 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const defense = await client.disputes.createDefense({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+                idempotencyKey: '123e4567-e89b-12d3-a456-426614174000',
+                createDefenseRequest: {
+                  description: 'Customer received and used the product before disputing',
+                  evidence: [
+                    {
+                      fileId: 'file_1A2B3C4D5E',
+                      description: 'Shipping confirmation',
+                      type: 'shipping-proof',
+                    },
+                  ],
+                },
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  defense = client_sdk.disputes.create_defense(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                      idempotency_key="123e4567-e89b-12d3-a456-426614174000",
+                      create_defense_request=mollie.CreateDefenseRequest(
+                          description="Customer received and used the product before disputing",
+                          evidence=[
+                              mollie.CreateDefenseRequestEvidence(
+                                  file_id="file_1A2B3C4D5E",
+                                  description="Shipping confirmation",
+                                  type=mollie.EvidenceType.SHIPPING_PROOF,
+                              ),
+                          ],
+                      ),
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -20406,9 +21767,37 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              await client.disputes.createResolution({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+                idempotencyKey: '123e4567-e89b-12d3-a456-426614174000',
+                requestBody: {
+                  type: 'loss-accepted',
+                },
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  client_sdk.disputes.create_resolution(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                      idempotency_key="123e4567-e89b-12d3-a456-426614174000",
+                      request_body=mollie.CreateDisputeResolutionRequestBody(
+                          type=mollie.ResolutionType.LOSS_ACCEPTED,
+                      ),
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -20488,9 +21877,31 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const defense = await client.disputes.getDefense({
+                disputeId: 'dsp_5B8cwPMGnU6qLbRvo7qEZo',
+                defenseId: 'dspd_5B8cwPMGnU6qLbRvo7qEZo',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  defense = client_sdk.disputes.get_defense(
+                      dispute_id="dsp_5B8cwPMGnU6qLbRvo7qEZo",
+                      defense_id="dspd_5B8cwPMGnU6qLbRvo7qEZo",
+                  )
           - language: ruby
             code: ''
       x-speakeasy-group: disputes
@@ -20592,9 +22003,25 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const files = await client.files.list();
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  files = client_sdk.files.list()
           - language: ruby
             code: ''
       x-speakeasy-group: files
@@ -20721,9 +22148,43 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { readFile } from 'node:fs/promises';
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const file = await client.files.upload({
+                requestBody: {
+                  file: {
+                    fileName: 'shipping-receipt.pdf',
+                    content: await readFile('/path/to/shipping-receipt.pdf'),
+                  },
+                  purpose: 'dispute-evidence',
+                },
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  with open("/path/to/shipping-receipt.pdf", "rb") as f:
+                      file = client_sdk.files.upload(
+                          request_body=mollie.UploadFileRequestBody(
+                              file=mollie.File(
+                                  file_name="shipping-receipt.pdf",
+                                  content=f,
+                              ),
+                              purpose=mollie.FilePurpose.DISPUTE_EVIDENCE,
+                          ),
+                      )
           - language: ruby
             code: ''
       x-speakeasy-group: files
@@ -20767,9 +22228,29 @@ paths:
           - language: php
             code: ''
           - language: node
-            code: ''
+            code: |-
+              import { Client } from 'mollie-api-typescript';
+
+              const client = new Client({
+                security: { apiKey: 'live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM' },
+              });
+
+              const file = await client.files.get({
+                fileId: 'file_1A2B3C4D5E',
+              });
           - language: python
-            code: ''
+            code: |-
+              import mollie
+              from mollie import ClientSDK
+
+              with ClientSDK(
+                  security=mollie.Security(
+                      api_key="live_dHar4XY7LxsDOtmnkVtjNVWXLSlXsM",
+                  ),
+              ) as client_sdk:
+                  file = client_sdk.files.get(
+                      file_id="file_1A2B3C4D5E",
+                  )
           - language: ruby
             code: ''
       responses:
@@ -35891,6 +37372,229 @@ components:
             documentation:
               $ref: '#/components/schemas/url'
           readOnly: true
+    billing-configuration-embed:
+      type: string
+      description: A related API item that can be embedded into the billing configuration response.
+      enum:
+        - tax-scheme
+        - invoice-template
+      x-enumDescriptions:
+        tax-scheme: Includes the tax scheme attached to this client, if any.
+        invoice-template: Includes the invoice template attached to this client, if any.
+      example: invoice-template
+    taxSchemeToken:
+      type: string
+      pattern: ^taxs_.+$
+      example: taxs_y27tcqhafthxeHYn5g9BJ
+    tax-scheme-vat-treatment:
+      type: string
+      description: The VAT situation applied to this group of billable variants. Defaults to `standard` when omitted.
+      enum:
+        - standard
+        - exempt
+      x-enumDescriptions:
+        standard: Applies the configured VAT rate in full.
+        exempt: Exempts this group of billable variants from VAT.
+      example: standard
+    entity-tax-scheme:
+      type: object
+      properties:
+        resource:
+          type: string
+          description: |-
+            Indicates the response contains a tax scheme object. Will always contain the string `tax-scheme` for this
+            endpoint.
+          readOnly: true
+          example: tax-scheme
+        id:
+          allOf:
+            - $ref: '#/components/schemas/taxSchemeToken'
+          description: |-
+            The identifier uniquely referring to this tax scheme. Mollie assigns this identifier at tax scheme creation
+            time.
+          readOnly: true
+        transactionFees:
+          type: object
+          description: The VAT configuration for the `transactionFees` group of billable variants.
+          properties:
+            description:
+              type:
+                - string
+                - 'null'
+              description: An optional note explaining this group's VAT configuration, for example the reason for a tax exemption.
+              example: Exempt due to reverse charge.
+            vat:
+              type: object
+              description: The VAT rules applied to this group of billable variants.
+              properties:
+                treatment:
+                  $ref: '#/components/schemas/tax-scheme-vat-treatment-response'
+                rate:
+                  type: string
+                  description: The VAT rate as a numeric string, with up to two decimal places.
+                  pattern: ^\d+(\.\d{1,2})?$
+                  example: '21'
+              required:
+                - rate
+          required:
+            - vat
+        _links:
+          type: object
+          description: An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
+          required:
+            - self
+            - documentation
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+            documentation:
+              $ref: '#/components/schemas/url'
+          readOnly: true
+      required:
+        - resource
+        - id
+        - transactionFees
+        - _links
+    invoiceTemplateToken:
+      type: string
+      pattern: ^invt_.+$
+      example: invt_y27tcqhafthxeHYn5g9BJ
+    invoice-template-locale:
+      type: string
+      description: The locale used for invoices generated with this template.
+      enum:
+        - en_US
+        - nl_NL
+        - fr_FR
+        - de_DE
+      x-enumDescriptions:
+        en_US: Generates invoices in American English.
+        nl_NL: Generates invoices in Dutch.
+        fr_FR: Generates invoices in French.
+        de_DE: Generates invoices in German.
+      example: nl_NL
+    invoice-template-delivery-method:
+      type: string
+      description: An atomic delivery method used to send invoices generated with this template.
+      enum:
+        - email
+        - e-invoice
+      x-enumDescriptions:
+        email: Delivers the invoice attached to an email.
+        e-invoice: Delivers the invoice electronically, in the e-invoicing format required by the recipient's country.
+      example: email
+    entity-invoice-template:
+      type: object
+      properties:
+        resource:
+          type: string
+          description: |-
+            Indicates the response contains an invoice template object. Will always contain the string `invoice-template`
+            for this endpoint.
+          readOnly: true
+          example: invoice-template
+        id:
+          allOf:
+            - $ref: '#/components/schemas/invoiceTemplateToken'
+          description: |-
+            The identifier uniquely referring to this invoice template. Mollie assigns this identifier at invoice template
+            creation time.
+          readOnly: true
+        name:
+          type: string
+          description: A name to help identify this invoice template.
+          example: Default Dutch Invoice
+        locale:
+          $ref: '#/components/schemas/invoice-template-locale-response'
+        memo:
+          type:
+            - string
+            - 'null'
+          description: A memo shown on the invoice for invoices generated with this template.
+          example: Thank you for your business.
+        deliveryMethods:
+          type: array
+          description: |-
+            The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be
+            requested together.
+          items:
+            $ref: '#/components/schemas/invoice-template-delivery-method-response'
+          example:
+            - email
+        _links:
+          type: object
+          description: An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
+          required:
+            - self
+            - documentation
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+            documentation:
+              $ref: '#/components/schemas/url'
+          readOnly: true
+      required:
+        - resource
+        - id
+        - name
+        - locale
+        - memo
+        - deliveryMethods
+        - _links
+    entity-billing-configuration:
+      type: object
+      description: |-
+        The billing configuration is a singleton resource: every client has exactly one instance, reflecting the
+        platform's invoicing setup for that client. It has no identifier of its own — its lifecycle is tied to the
+        parent client.
+      properties:
+        taxSchemeId:
+          type:
+            - string
+            - 'null'
+          description: The identifier of the tax scheme attached to this client, or `null` if none is attached.
+          example: taxs_y27tcqhafthxeHYn5g9BJ
+        invoiceTemplateId:
+          type:
+            - string
+            - 'null'
+          description: The identifier of the invoice template attached to this client, or `null` if none is attached.
+          example: invt_y27tcqhafthxeHYn5g9BK
+        _embedded:
+          type: object
+          description: Objects embedded via the `_embed` query string parameter, if requested and present.
+          properties:
+            taxScheme:
+              $ref: '#/components/schemas/entity-tax-scheme'
+              description: The embedded tax scheme object, present when `_embed=tax-scheme` was requested.
+            invoiceTemplate:
+              $ref: '#/components/schemas/entity-invoice-template'
+              description: The embedded invoice template object, present when `_embed=invoice-template` was requested.
+      required:
+        - taxSchemeId
+        - invoiceTemplateId
+    request-update-billing-configuration:
+      type: object
+      description: |-
+        Attach or detach a tax scheme and/or an invoice template to a client's billing configuration. Set a field to
+        `null` to detach it. At least one of `taxSchemeId` / `invoiceTemplateId` must be present in the request body.
+      properties:
+        taxSchemeId:
+          type:
+            - string
+            - 'null'
+          description: |-
+            The identifier of the tax scheme to attach to this client's billing configuration. Pass `null` to detach the
+            client's current tax scheme.
+          example: taxs_y27tcqhafthxeHYn5g9BJ
+        invoiceTemplateId:
+          type:
+            - string
+            - 'null'
+          description: |-
+            The identifier of the invoice template to attach to this client's billing configuration. Pass `null` to
+            detach the client's current invoice template.
+          example: invt_y27tcqhafthxeHYn5g9BJ
     entity-client-link:
       type: object
       properties:
@@ -38265,6 +39969,93 @@ components:
         - statusReason
         - createdAt
         - mode
+    create-invoice-template-request:
+      type: object
+      properties:
+        name:
+          type: string
+          description: A name to help identify this invoice template.
+          example: Default Dutch Invoice
+        locale:
+          $ref: '#/components/schemas/invoice-template-locale'
+        memo:
+          type:
+            - string
+            - 'null'
+          description: A memo shown on the invoice for invoices generated with this template.
+          example: Thank you for your business.
+        deliveryMethods:
+          type: array
+          description: |-
+            The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be
+            requested together.
+          items:
+            $ref: '#/components/schemas/invoice-template-delivery-method'
+          minItems: 1
+          maxItems: 2
+          uniqueItems: true
+          example:
+            - email
+      required:
+        - name
+        - locale
+        - deliveryMethods
+    update-invoice-template-request:
+      type: object
+      description: The invoice template fields to update. All fields are optional. Omit a field to leave it unchanged.
+      properties:
+        name:
+          type: string
+          description: A name to help identify this invoice template.
+          example: Updated Dutch Invoice
+        locale:
+          $ref: '#/components/schemas/invoice-template-locale'
+        memo:
+          type: string
+          description: A memo shown on the invoice for invoices generated with this template.
+          example: Thank you for your continued business.
+        deliveryMethods:
+          type: array
+          description: |-
+            The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be
+            requested together. Omit this field to leave the current delivery methods unchanged; an empty array is treated
+            the same as omitting it.
+          items:
+            $ref: '#/components/schemas/invoice-template-delivery-method'
+          maxItems: 2
+          uniqueItems: true
+          example:
+            - email
+    create-or-update-tax-scheme-request:
+      type: object
+      properties:
+        transactionFees:
+          type: object
+          description: The VAT configuration for billable transaction fees.
+          properties:
+            description:
+              type:
+                - string
+                - 'null'
+              description: An optional note explaining this group's VAT configuration, for example the reason for a tax exemption.
+              example: Exempt due to reverse charge.
+            vat:
+              type: object
+              description: The VAT rules applied to this group of billable variants.
+              properties:
+                treatment:
+                  $ref: '#/components/schemas/tax-scheme-vat-treatment'
+                rate:
+                  type: string
+                  description: The VAT rate as a numeric string, with up to two decimal places.
+                  pattern: ^\d+(\.\d{1,2})?$
+                  example: '21'
+              required:
+                - rate
+          required:
+            - vat
+      required:
+        - transactionFees
     extra-parameter-parameters:
       type: object
       properties:
@@ -43053,6 +44844,117 @@ components:
             self:
               $ref: '#/components/schemas/url'
           readOnly: true
+    list-entity-invoice-template:
+      type: object
+      properties:
+        resource:
+          type: string
+          description: |-
+            Indicates the response contains an invoice template object. Will always contain the string `invoice-template`
+            for this endpoint.
+          readOnly: true
+          example: invoice-template
+        id:
+          allOf:
+            - $ref: '#/components/schemas/invoiceTemplateToken'
+          description: |-
+            The identifier uniquely referring to this invoice template. Mollie assigns this identifier at invoice template
+            creation time.
+          readOnly: true
+        name:
+          type: string
+          description: A name to help identify this invoice template.
+          example: Default Dutch Invoice
+        locale:
+          $ref: '#/components/schemas/invoice-template-locale-response'
+        memo:
+          type:
+            - string
+            - 'null'
+          description: A memo shown on the invoice for invoices generated with this template.
+          example: Thank you for your business.
+        deliveryMethods:
+          type: array
+          description: |-
+            The delivery methods used to send invoices generated with this template. Both `email` and `e-invoice` can be
+            requested together.
+          items:
+            $ref: '#/components/schemas/invoice-template-delivery-method-response'
+          example:
+            - email
+        _links:
+          type: object
+          description: An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
+          required:
+            - self
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+          readOnly: true
+      required:
+        - resource
+        - id
+        - name
+        - locale
+        - memo
+        - deliveryMethods
+        - _links
+    list-entity-tax-scheme:
+      type: object
+      properties:
+        resource:
+          type: string
+          description: |-
+            Indicates the response contains a tax scheme object. Will always contain the string `tax-scheme` for this
+            endpoint.
+          readOnly: true
+          example: tax-scheme
+        id:
+          allOf:
+            - $ref: '#/components/schemas/taxSchemeToken'
+          description: |-
+            The identifier uniquely referring to this tax scheme. Mollie assigns this identifier at tax scheme creation
+            time.
+          readOnly: true
+        transactionFees:
+          type: object
+          description: The VAT configuration for the `transactionFees` group of billable variants.
+          properties:
+            description:
+              type:
+                - string
+                - 'null'
+              description: An optional note explaining this group's VAT configuration, for example the reason for a tax exemption.
+              example: Exempt due to reverse charge.
+            vat:
+              type: object
+              description: The VAT rules applied to this group of billable variants.
+              properties:
+                treatment:
+                  $ref: '#/components/schemas/tax-scheme-vat-treatment-response'
+                rate:
+                  type: string
+                  description: The VAT rate as a numeric string, with up to two decimal places.
+                  pattern: ^\d+(\.\d{1,2})?$
+                  example: '21'
+              required:
+                - rate
+          required:
+            - vat
+        _links:
+          type: object
+          description: An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
+          required:
+            - self
+          properties:
+            self:
+              $ref: '#/components/schemas/url'
+          readOnly: true
+      required:
+        - resource
+        - id
+        - transactionFees
+        - _links
     list-entity-unmatched-credit-transfer:
       type: object
       required:
@@ -46264,6 +48166,43 @@ components:
         - rejected
       example: pending
       x-speakeasy-unknown-values: allow
+    tax-scheme-vat-treatment-response:
+      type: string
+      description: The VAT situation applied to this group of billable variants. Defaults to `standard` when omitted.
+      enum:
+        - standard
+        - exempt
+      x-enumDescriptions:
+        standard: Applies the configured VAT rate in full.
+        exempt: Exempts this group of billable variants from VAT.
+      example: standard
+      x-speakeasy-unknown-values: allow
+    invoice-template-locale-response:
+      type: string
+      description: The locale used for invoices generated with this template.
+      enum:
+        - en_US
+        - nl_NL
+        - fr_FR
+        - de_DE
+      x-enumDescriptions:
+        en_US: Generates invoices in American English.
+        nl_NL: Generates invoices in Dutch.
+        fr_FR: Generates invoices in French.
+        de_DE: Generates invoices in German.
+      example: nl_NL
+      x-speakeasy-unknown-values: allow
+    invoice-template-delivery-method-response:
+      type: string
+      description: An atomic delivery method used to send invoices generated with this template.
+      enum:
+        - email
+        - e-invoice
+      x-enumDescriptions:
+        email: Delivers the invoice attached to an email.
+        e-invoice: Delivers the invoice electronically, in the e-invoicing format required by the recipient's country.
+      example: email
+      x-speakeasy-unknown-values: allow
     entity-client-link-response:
       type: object
       properties:
@@ -48367,6 +50306,20 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/connectBalanceTransferToken'
+    parent-invoice-template-id:
+      name: invoiceTemplateId
+      description: Provide the ID of the related invoice template.
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/invoiceTemplateToken'
+    parent-tax-scheme-id:
+      name: taxSchemeId
+      description: Provide the ID of the related tax scheme.
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/taxSchemeToken'
     include:
       name: include
       description: This endpoint allows you to include additional information via the `include` query string parameter.

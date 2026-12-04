@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 76982daf-49ff-4801-baec-ca0febb15538
 management:
-  docChecksum: 19182c62657cb3ad75734bef018eb0d4
+  docChecksum: 04698cdc1e549f13509a2d113779a805
   docVersion: 1.0.0
-  speakeasyVersion: 1.813.1
-  generationVersion: 2.969.4
-  releaseVersion: 1.13.0
-  configChecksum: 295a6d5e8be3a7255b9e4795b2288ac5
+  speakeasyVersion: 1.813.4
+  generationVersion: 2.969.7
+  releaseVersion: 1.13.1
+  configChecksum: d9b2575cfd6e91d176f25f989ce432be
   repoURL: https://github.com/mollie/mollie-api-typescript.git
   installationURL: https://github.com/mollie/mollie-api-typescript
   published: true
 persistentEdits:
-  generation_id: efa910a2-3a92-4db1-924c-b3c6a0a8fccd
-  pristine_commit_hash: 194e3298c819501bf8009a8a6144df349503e796
-  pristine_tree_hash: 6d47e0439bda9c98fe21691e039b1135e891ed78
+  generation_id: 95900990-652f-4682-904a-b22e2ee4cd35
+  pristine_commit_hash: 36d0367d78fe3fed63e5f159069578bb9a6f3190
+  pristine_tree_hash: 1f9a99e019ccc00b813b28d213372754ada4d608
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -185,6 +185,10 @@ trackedFiles:
     id: d7b49386f93d
     last_write_checksum: sha1:4bd8272292e3688fc9fe78c1fed0a16688a380b9
     pristine_git_object: 308f5d16ff11fc983036946d212cbd2316e3aacc
+  docs/models/billingconfigurationembed.md:
+    id: 7d9667072e88
+    last_write_checksum: sha1:cc6c78e1ad72c5366435b3791210ee05cdc035de
+    pristine_git_object: 0c2bbe20d26ab01e32ff91ebfa8c4bb048d39baa
   docs/models/businessaccountresponse.md:
     id: c09d241bcccd
     last_write_checksum: sha1:ec453bb0872987ec460101e287c738f61c601650
@@ -293,6 +297,22 @@ trackedFiles:
     id: 86b69a928bc2
     last_write_checksum: sha1:3a4552ea5c35d82ee0b302e2c0be44658d00d6b2
     pristine_git_object: d6ed26e0c5bf98aabe89755dfad003af36b2b91b
+  docs/models/createinvoicetemplaterequest.md:
+    id: 0ecb1b4659ce
+    last_write_checksum: sha1:f2aac7ce58bd1f6c85bb68c0dd166546668f8dce
+    pristine_git_object: 0222dd5de0519aee2de61efb27a5c9b5b0a8d7dc
+  docs/models/createorupdatetaxschemerequest.md:
+    id: 4659386325ed
+    last_write_checksum: sha1:123246a7e9dfb5dfa4265269f98a1eb3ea09a735
+    pristine_git_object: bfa777cfaa065aa28a4d43c4d2098744eeb31842
+  docs/models/createorupdatetaxschemerequesttransactionfees.md:
+    id: 717efe1186ce
+    last_write_checksum: sha1:f0108ca5a037fddee368da6c6e3f00fd500c91b4
+    pristine_git_object: d3bd98ef014934a9a21bd929e7ed446cd676e8f4
+  docs/models/createorupdatetaxschemerequestvat.md:
+    id: df5bd5507d4c
+    last_write_checksum: sha1:e4e78e9e9e6af8d9878f8fa61a6ae8608dcb2a97
+    pristine_git_object: b58eac7d16b8f1fd90a05f395e789824049df447
   docs/models/createreportrequest.md:
     id: b89d4b42c47b
     last_write_checksum: sha1:e5c2d67551136c91140356bc9de036a496328d87
@@ -473,6 +493,14 @@ trackedFiles:
     id: 691080ada1eb
     last_write_checksum: sha1:8a35d5ab2c5ef8cb761f2208ef2148eb0b4c7bad
     pristine_git_object: a2c15dd8858eebe7469f53d22c4acc7d817e2022
+  docs/models/entitybillingconfiguration.md:
+    id: 0acfc2c44047
+    last_write_checksum: sha1:28e0388bb96b94f8a59a647dea74a2bb9ce4c968
+    pristine_git_object: bd7caa2070ddc5ccbe656426fe8508d75db77c25
+  docs/models/entitybillingconfigurationembedded.md:
+    id: 5b572ae34026
+    last_write_checksum: sha1:b7ac2b0bfcdddddff974a699126428eece97faaf
+    pristine_git_object: cd21796d6a9c2d688427759fbdf5e6261ad1128a
   docs/models/entitycapability.md:
     id: 638cd856090b
     last_write_checksum: sha1:9d2b9d3c4ab02b4e76dbebd59f9ac4723f35fd65
@@ -605,6 +633,14 @@ trackedFiles:
     id: b024705e56a9
     last_write_checksum: sha1:e67250a2f5007e287add729397583b64a3b285ef
     pristine_git_object: 1a83715fe6b56d100dec2a05032c95c670166006
+  docs/models/entityinvoicetemplate.md:
+    id: 02f61f361e06
+    last_write_checksum: sha1:fd376efbf4090424ff393c9c3e9c64a044126835
+    pristine_git_object: e8383a1b3c8a07500806272ab3fa079a6ebcbdda
+  docs/models/entityinvoicetemplatelinks.md:
+    id: 066cfdbf2e4c
+    last_write_checksum: sha1:cb8e901a222dced43543991da3e94a642f61e383
+    pristine_git_object: 6b9f4f04b1f41c2c2840f53e64cdb47b651f66c2
   docs/models/entityinvoicevatamount.md:
     id: e960f922dcdb
     last_write_checksum: sha1:7754e707a9b426b4ee75399f290a646632dd77bc
@@ -745,6 +781,22 @@ trackedFiles:
     id: 0cda9409beef
     last_write_checksum: sha1:032f86acc58af8828b8889f495e5422ad2665d56
     pristine_git_object: 795fe06de10187f76c32e480b9a70a4fc1201577
+  docs/models/entitytaxscheme.md:
+    id: 111ecc685c40
+    last_write_checksum: sha1:f46cf2227843c37fc8ca6c4730b3b9aecf15b14f
+    pristine_git_object: 033db7d0998b26f953b7e9bcaec66547be3238d4
+  docs/models/entitytaxschemelinks.md:
+    id: f49667f973c0
+    last_write_checksum: sha1:d9f47b25b83376533dededc8761be5a0c368c0b1
+    pristine_git_object: 01a7b4d1a39973f8407948f97dce2c78bb923039
+  docs/models/entitytaxschemetransactionfees.md:
+    id: 346bedc9b7b1
+    last_write_checksum: sha1:ca5e36cb9860f1807c09409e803da6c1518b8ac0
+    pristine_git_object: bf6efac3309d5e0cd290669421edc6ed7c5a9f42
+  docs/models/entitytaxschemevat.md:
+    id: 4054817845c3
+    last_write_checksum: sha1:0deab5e999a78ab51907bdcc51746ee831e848ee
+    pristine_git_object: 7036e6633db7fa024c857d78e69b64511cf34f42
   docs/models/entityterminal.md:
     id: 91068cbfd6c3
     last_write_checksum: sha1:926b56d128f9218b686ea56719fcd59aff17c395
@@ -849,6 +901,22 @@ trackedFiles:
     id: 9eb0aee5c330
     last_write_checksum: sha1:29e37f96f8690b070da2e89c0f9af960ed04e06f
     pristine_git_object: a07924075386158d40c24914d1d12609443b78e6
+  docs/models/invoicetemplatedeliverymethod.md:
+    id: 5a7eb94eb532
+    last_write_checksum: sha1:74a6f54735dfa300548989f6dae57813dd2edace
+    pristine_git_object: 0a704ec990a8caca2e422ea3cb4075d51ea40e9d
+  docs/models/invoicetemplatedeliverymethodresponse.md:
+    id: f7b2fff7aa52
+    last_write_checksum: sha1:b1b6a7300c76d40026f4ab11f7df564df4150550
+    pristine_git_object: 9ab062c8128191fb6c6253ba3079625f7d199f7a
+  docs/models/invoicetemplatelocale.md:
+    id: 16b776124813
+    last_write_checksum: sha1:cf124b4a44a9253acfdafa432930c95e213f42bf
+    pristine_git_object: cefac176f6ba879ade2e4887be878b78bbfbf897
+  docs/models/invoicetemplatelocaleresponse.md:
+    id: 6c422453e4f7
+    last_write_checksum: sha1:5f997d048a7e7d2dadeb24a4e57f153513e29155
+    pristine_git_object: 259809d210ea606e0461d9c0a2ec439767f10e65
   docs/models/linecategories.md:
     id: e003cc7d777c
     last_write_checksum: sha1:178e5afbbbdd9f55ca9a767b08b3e592d4bafaae
@@ -1013,6 +1081,14 @@ trackedFiles:
     id: 4e4b0ec14a2e
     last_write_checksum: sha1:1f3faa3e9ec85dd5231c4130f299c8d245d2f565
     pristine_git_object: a70cc34b69fa7b620aa543c538d92f3e055c7c51
+  docs/models/listentityinvoicetemplate.md:
+    id: e15388c511e3
+    last_write_checksum: sha1:7c2291c684a1804a34b7b32034cfec49053e3403
+    pristine_git_object: ef9584db605d35c5373f228082626e795ced0032
+  docs/models/listentityinvoicetemplatelinks.md:
+    id: 97952a5d57f4
+    last_write_checksum: sha1:37b0d589acce3651c6b76ccec8829655cc0d7041
+    pristine_git_object: d0e30f5f3332a4e6aa705b323dcedd62ee657237
   docs/models/listentityinvoicevatamount.md:
     id: a1369dc6f171
     last_write_checksum: sha1:37134dcd4a3dac2a11c3763d5692c2e66427d560
@@ -1097,6 +1173,22 @@ trackedFiles:
     id: d955c4cd7673
     last_write_checksum: sha1:db754cf309ef2c9b46dda6824dddf18212483555
     pristine_git_object: 6e16811ff0e058f8b6f39d46d1ec969b04356806
+  docs/models/listentitytaxscheme.md:
+    id: b946d5d5b868
+    last_write_checksum: sha1:57a5f971e82e954b45a66d26f58d4a806f0ee7f2
+    pristine_git_object: c2c07c8396b6f214678531bf7211394a9e615f1e
+  docs/models/listentitytaxschemelinks.md:
+    id: 070a212a6e8d
+    last_write_checksum: sha1:9a6d478c955149ee6cc6757bbc4f0511883ee6e8
+    pristine_git_object: e8447ffa494d17c2dfe8d060f6f6315092f3c3b6
+  docs/models/listentitytaxschemetransactionfees.md:
+    id: 3e879127ce6a
+    last_write_checksum: sha1:7973eaaf5eb39c2264411c7f6b4d06be0f3bcb50
+    pristine_git_object: d1403097a1087de2706cbec00b0d36af7a788ff0
+  docs/models/listentitytaxschemevat.md:
+    id: c8ee5da75f70
+    last_write_checksum: sha1:2ad2eb4d0b5e574a920c2f097959a5bab503f24a
+    pristine_git_object: 6ac68e69940809e53e9e54b1986ff9f75447ecc0
   docs/models/listentityterminal.md:
     id: 7c4ee43386f9
     last_write_checksum: sha1:e49e69e91bbb7440d7132202b6b0dd4f97f36afb
@@ -1617,6 +1709,10 @@ trackedFiles:
     id: 364414d3e709
     last_write_checksum: sha1:749d5a4284ce83f636b6b3df125acdff96265932
     pristine_git_object: fb657b515d8403d8bbb38581a0edd29ed0e7e47d
+  docs/models/operations/createinvoicetemplaterequest.md:
+    id: f7336d3e791d
+    last_write_checksum: sha1:05fa13e217b92800707b7e9696cb3c34e8ff55bb
+    pristine_git_object: 263becd7b04a5c84034162c4a228a2eea5823d2b
   docs/models/operations/createmandaterequest.md:
     id: a6fb644d5636
     last_write_checksum: sha1:6b7c0a585c260713e367311b7d73a50e324e6723
@@ -1661,6 +1757,10 @@ trackedFiles:
     id: e71be0fed944
     last_write_checksum: sha1:a373320441d154a3072df93499a5ab56501dc0e6
     pristine_git_object: bef652298ff49a9f93a5a61601f804223915749a
+  docs/models/operations/createtaxschemerequest.md:
+    id: 23a68645d70c
+    last_write_checksum: sha1:7b4692d3e27d90f92fd012c30c2e3c4fc5762a6d
+    pristine_git_object: fb7b8f3d79686ae3fc2d95c15402abfe11693f8b
   docs/models/operations/createtransferrequest.md:
     id: 479572132ed9
     last_write_checksum: sha1:d5dfd3c8790d6733f7e5cf7bfe5b58c242c2e3aa
@@ -1685,6 +1785,10 @@ trackedFiles:
     id: 51239174c86b
     last_write_checksum: sha1:61c5ca34257d8d9fafb846e3ad69ebd863a24ec8
     pristine_git_object: 6f06ad74b8f557e9cbd15f2e57678ae800dff4d7
+  docs/models/operations/deleteinvoicetemplaterequest.md:
+    id: 43eae8a00785
+    last_write_checksum: sha1:95ec8659cb19fe7de2caaea7537e376413802788
+    pristine_git_object: f22966b2936c2adbedd9f3a1b597cd4cdfe6e443
   docs/models/operations/deletepaymentlinkrequest.md:
     id: 1bd951e071a4
     last_write_checksum: sha1:87b293690809d8dfba09338ed645debe8729b736
@@ -1701,6 +1805,10 @@ trackedFiles:
     id: e83ddcab29fc
     last_write_checksum: sha1:92a7dece8f297d8e813f612635070d813bdf0303
     pristine_git_object: 2a92da41d5cbdf0cb84828b8ab113cdcd5bb03b8
+  docs/models/operations/deletetaxschemerequest.md:
+    id: 3945d482667d
+    last_write_checksum: sha1:69d2c2d70d0013304c7890aa306ccd1a22ec14ca
+    pristine_git_object: e141d821f92cd5c379f729f8ca335f8ad9c22d97
   docs/models/operations/deletewebhookrequest.md:
     id: 8f68f0041128
     last_write_checksum: sha1:611f6a554669d31ceeed9ef322b7e49001fd45af
@@ -1753,6 +1861,10 @@ trackedFiles:
     id: 4b2af9000d5c
     last_write_checksum: sha1:aa294bc3f40d9c77505fff7e0417bebaa54e4b42
     pristine_git_object: 0e4659a1bfc8d6b69ee85cb290d2eac63a71ea89
+  docs/models/operations/getbillingconfigurationrequest.md:
+    id: bd91ee3282f3
+    last_write_checksum: sha1:812993ef4cb55209c7fc379724be7ac729f7d5ab
+    pristine_git_object: bd79f6744fe2f4b0b5242aa0d1d28c1f619f406d
   docs/models/operations/getbusinessaccountglobals.md:
     id: 01f4faca0a43
     last_write_checksum: sha1:fb6d94a553791fcbadc136c62389f3b7f5d69919
@@ -1861,6 +1973,10 @@ trackedFiles:
     id: e8373d44ef45
     last_write_checksum: sha1:4782bc4dd10735ef4a7afc755a0f66d0497b48b9
     pristine_git_object: 59dba5b9434ecad3374c6a7abbb364f493133458
+  docs/models/operations/getinvoicetemplaterequest.md:
+    id: "323035041238"
+    last_write_checksum: sha1:af6f76e6f7b2ebe9fe62b7051a917605581659be
+    pristine_git_object: e2498fcf2bc139b9189b35dbfea90139784964bc
   docs/models/operations/getmandateglobals.md:
     id: 0cf2a4f81af2
     last_write_checksum: sha1:c8f5efa3aff6784a4a2a2862a8f5f867276d9053
@@ -2065,6 +2181,10 @@ trackedFiles:
     id: add6959efb16
     last_write_checksum: sha1:643649aacfd5b70e7ed6a0af228d1f5c5fca5321
     pristine_git_object: b03887c98867faffa81b775795967a04222e6a95
+  docs/models/operations/gettaxschemerequest.md:
+    id: db4f1eedf160
+    last_write_checksum: sha1:f330cf87f484a8dea7a5415a362fa8421fc1fe43
+    pristine_git_object: ede13a7ff29d8d4b92ccac46fe5ffe123a618cd1
   docs/models/operations/getterminalglobals.md:
     id: cf4e2e41272f
     last_write_checksum: sha1:97bc30d37a6e378ffcb2cdad129404ce53e86ecc
@@ -2493,6 +2613,22 @@ trackedFiles:
     id: 5975cf1d1b42
     last_write_checksum: sha1:017232f571109fbaede1237f0864218d4163f3f2
     pristine_git_object: e510d9b417ccd784212a5cb1eff7d376a7e13890
+  docs/models/operations/listinvoicetemplatesembedded.md:
+    id: 449049e4fe7e
+    last_write_checksum: sha1:d1e6b4d8a2c4c0e3ca5301ff7a44b40d1d452f4c
+    pristine_git_object: 60ad4a420b89c2c7d595b58cee7526a15f9c20e8
+  docs/models/operations/listinvoicetemplatesrequest.md:
+    id: 3320145fbccd
+    last_write_checksum: sha1:62f3af5bcd558a7805537bb0fa899df1a1611d14
+    pristine_git_object: cd872772c49c8d90d790257de8deda03e54ace6a
+  docs/models/operations/listinvoicetemplatesresponse.md:
+    id: 0112b8b8e9b6
+    last_write_checksum: sha1:62d6d09d5d0e857a656b8315c9a58d9a61718f6f
+    pristine_git_object: 71f17c753824c38251c03fade9786cdb5c04a881
+  docs/models/operations/listinvoicetemplatesresponsebody.md:
+    id: 66cc0d16e298
+    last_write_checksum: sha1:d42f94641c51dbb745a873764c9934f8364294ad
+    pristine_git_object: 0a482dfa87c34bf013822ca5991f1cc4bba3dc25
   docs/models/operations/listmandatesembedded.md:
     id: 33413a44b18e
     last_write_checksum: sha1:af9862bd1bcdf05d582e1bfcdfde366e7e0dad91
@@ -2813,6 +2949,22 @@ trackedFiles:
     id: 8ab9624cfc5c
     last_write_checksum: sha1:f8841510389b4d6a7976ab8bc7f7a3f9153d0161
     pristine_git_object: 5a898568ba58b2df3dc6ab29a9759c47009d79cb
+  docs/models/operations/listtaxschemesembedded.md:
+    id: e489a74806e1
+    last_write_checksum: sha1:388eca0b04fa8158d5adfa8f580b3b33cbf979c3
+    pristine_git_object: dbb8bb95f2e96eb796d3974641a8c7d775626ddb
+  docs/models/operations/listtaxschemesrequest.md:
+    id: 4bbdef4f81b5
+    last_write_checksum: sha1:b5c51dbaf08e0c21afae8b54d3007a9be3298c73
+    pristine_git_object: 09f28953e8e318e7218818a6b8bd995b7c6600b1
+  docs/models/operations/listtaxschemesresponse.md:
+    id: 189b3592454b
+    last_write_checksum: sha1:389c881b4ff952aa40d7ff68fe30398cb4f9b4ed
+    pristine_git_object: 5b8ff09dc3f45c79d794a7c2f76c8547fe8867ed
+  docs/models/operations/listtaxschemesresponsebody.md:
+    id: 2393c42b438c
+    last_write_checksum: sha1:4f75d1e39409f6764bef0080cb95c8f3a3b7e5c3
+    pristine_git_object: b85f4194881d7b0131a046cef2e6ba7c253c35bf
   docs/models/operations/listterminalsembedded.md:
     id: eafb2007cf9c
     last_write_checksum: sha1:6735a88cc3776003b96d283e5fbd16725e76f774
@@ -3021,6 +3173,10 @@ trackedFiles:
     id: 6475b9f7cc52
     last_write_checksum: sha1:dcd184f61c5b0be73945de5190ef5969232fe2d4
     pristine_git_object: 7a12e81a6a37efae015eb82413efcd5265b588a0
+  docs/models/operations/updatebillingconfigurationrequest.md:
+    id: 480fd3d63294
+    last_write_checksum: sha1:4bc47303d9ab822fa7ab99d041405544ef0c95da
+    pristine_git_object: ea22b523972cd9e8af3efd1cb4a95dc9cd8416dd
   docs/models/operations/updatecustomerrequest.md:
     id: f101533d0565
     last_write_checksum: sha1:a9ee38e28da9d004ad984a15f48189059cb90b36
@@ -3029,6 +3185,10 @@ trackedFiles:
     id: 1429cc32f823
     last_write_checksum: sha1:990f7ca06326c0ac63b5f4531359ca88b1558f37
     pristine_git_object: 48196e26c2c02f220e71caa5bd2f1986ff085ee3
+  docs/models/operations/updateinvoicetemplaterequest.md:
+    id: d34f7e35a023
+    last_write_checksum: sha1:e1a3eef990bf39c4486cf628dd6a37c040384b9e
+    pristine_git_object: 85352b10c2d874410bea31609410f0dbb66a1436
   docs/models/operations/updatepaymentlinkrequest.md:
     id: a56d496ccc02
     last_write_checksum: sha1:5d438894a98dd6bff656a05a0e9a7e9f5aaa01d0
@@ -3069,6 +3229,10 @@ trackedFiles:
     id: 956d2e64dc58
     last_write_checksum: sha1:782f1bd5d64bbc49b0f455582d48780e83240911
     pristine_git_object: 1b029b5f2755b6ba5b3daadd86d2fd73a817ffc7
+  docs/models/operations/updatetaxschemerequest.md:
+    id: f78bc816ead8
+    last_write_checksum: sha1:d988f71821e8da6a9c9ced3a4439d9fa34a9d0ee
+    pristine_git_object: e121ec2ffd7e2780efbf042accfb215c26404666
   docs/models/operations/updatewebhookeventtypes.md:
     id: 4edcb3240247
     last_write_checksum: sha1:3db908f4d01aeac25fa7d51a5177dc5330cb1c75
@@ -3389,6 +3553,10 @@ trackedFiles:
     id: f00a97f74beb
     last_write_checksum: sha1:e409351cdfe7f840daf77632d0a9c4fe9861ee6f
     pristine_git_object: 6db7be47b73a26e145cccbae165af07f96253b2f
+  docs/models/requestupdatebillingconfiguration.md:
+    id: fc0f2dea5f45
+    last_write_checksum: sha1:e48155ca6f35d49b67d17f44e1df56b6f14ccdec
+    pristine_git_object: 2c5ba5583a0f99dbc4d28d959316622e46af4e53
   docs/models/resolutiontype.md:
     id: e70a310ffcdd
     last_write_checksum: sha1:42fd974be3b9100eba5890ae9be9893ef9e783f4
@@ -3789,6 +3957,14 @@ trackedFiles:
     id: c3c3ee920234
     last_write_checksum: sha1:13e638ba660d48beb3199c8dbde0d108343752c9
     pristine_git_object: c9c92e585cf2d0aaee62b6a9c7049d50157b6898
+  docs/models/taxschemevattreatment.md:
+    id: 59781d200cca
+    last_write_checksum: sha1:6e587247992c17c998d8a0051ba63d31dc0a846d
+    pristine_git_object: 0f762fca1e6c911c4068117fccac9fb250e4422e
+  docs/models/taxschemevattreatmentresponse.md:
+    id: 517f6c4d61fa
+    last_write_checksum: sha1:f50cd0618884072d66712d927910563a00dfe773
+    pristine_git_object: 55f8f683e7ab5f88cf9349c402f992c983618bb9
   docs/models/terminalbrand.md:
     id: f01056f86b0a
     last_write_checksum: sha1:d209655b5d67b7fc180f7ff2e84d76e98800126e
@@ -3893,6 +4069,10 @@ trackedFiles:
     id: 552e9fc2d380
     last_write_checksum: sha1:f1e6b624722f7fef818e5258e97068c865a033b3
     pristine_git_object: 1faa333a086e7f463068b4cc79846933ed187f19
+  docs/models/updateinvoicetemplaterequest.md:
+    id: e722782de1e7
+    last_write_checksum: sha1:6720f4aa6c8741d071aff81ae64ef92a67caf556
+    pristine_git_object: 5b114f120f11ae666c583db771e04ef2a47773aa
   docs/models/url.md:
     id: 7277b5e13e7c
     last_write_checksum: sha1:2b953d0d74eac640a3203ff443052d50574dd0f6
@@ -3975,8 +4155,8 @@ trackedFiles:
     pristine_git_object: d689f3c17dd4a37972884ba66b69f7bb35675e0d
   docs/sdks/clients/README.md:
     id: ba883fd0c1cf
-    last_write_checksum: sha1:e6f0b6fdb549e00526d6600c0cf49e8e0542b5a8
-    pristine_git_object: 9ea1652a3947a368f22f4e6e28be3153386ec3d5
+    last_write_checksum: sha1:c90c9384d4ef0b64371e30612869629eff5be7bb
+    pristine_git_object: 52020894d303ee69f3a15eb38ecaae4dcc4958a6
   docs/sdks/customers/README.md:
     id: 9332759cffc2
     last_write_checksum: sha1:cb6554a17ef51e2632b03277a566ae544f5efd49
@@ -4001,6 +4181,10 @@ trackedFiles:
     id: a3f76a06eded
     last_write_checksum: sha1:9ae0c0064ab466680024d5d6bcbcde50c52af8c9
     pristine_git_object: a69057ff47de61809cd0a04ec13dd71f722dc223
+  docs/sdks/invoicetemplates/README.md:
+    id: bbbb66fbde8b
+    last_write_checksum: sha1:71de58538656e08a4c735673afd3dc927b8821c0
+    pristine_git_object: 643a66e34676cfb05d7137de855bc3203994394e
   docs/sdks/mandates/README.md:
     id: 5166fb580165
     last_write_checksum: sha1:3038e28b1dd4b092245235a640b81f175b71beb0
@@ -4061,6 +4245,10 @@ trackedFiles:
     id: 298b9ab3c3e0
     last_write_checksum: sha1:8d36650aa74e5197351fe2a2fdfe85ba0c044eec
     pristine_git_object: cd6d2635d598da6b86483365277a32a259620b75
+  docs/sdks/taxschemes/README.md:
+    id: 69df6a5d534b
+    last_write_checksum: sha1:fcb2af0651bbfb80b1fc276beaabebf8459a2650
+    pristine_git_object: 5c2558372baa0f863649169e8c5f59c4e712511e
   docs/sdks/terminals/README.md:
     id: 4b9f7986e224
     last_write_checksum: sha1:1d13a6187eb7d48e8acb8366d31fb8aa1b4a8d44
@@ -4115,12 +4303,12 @@ trackedFiles:
     pristine_git_object: e1171773b572d8ba64c299bd51728aa399e279c0
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:1ff337c84a23c9b50d473eeaa80f14c49cd1d5e2
-    pristine_git_object: 8dd7d42a93006cbf0c7f540d8dad9b6bfd79b523
+    last_write_checksum: sha1:b71e8de2f687d0b2992e43b93d39406f511464bc
+    pristine_git_object: c6010ad1e2d705add370507e858031cc6fdc77a6
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:eea42d0ea85bb4dc9210710f382c50d055034ef0
-    pristine_git_object: da338fa2a72bfcebf99db9705b39842a2a60f5b7
+    last_write_checksum: sha1:13f09b43da87100412c630db4d0071fc57fd1882
+    pristine_git_object: ec78b8c9c003e6e9ba48864bb9bc146f166aa912
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:9c549ca676523723d1e1a5513f6cc441c1da0e78
@@ -4221,10 +4409,18 @@ trackedFiles:
     id: 4b6d3703bc93
     last_write_checksum: sha1:5c795d4b84083d7da056eeebf21d37eafa5bba24
     pristine_git_object: 934e5a1542d0d23a21700cd05fa5c090298e17d9
+  src/funcs/clientsGetBillingConfiguration.ts:
+    id: 1174354bc152
+    last_write_checksum: sha1:be9b7e49709ea75feb63134f4f470c03665481f7
+    pristine_git_object: d1046130cc3201273018b6942ac049b3c2fb3e2e
   src/funcs/clientsList.ts:
     id: e25e0659a6d4
     last_write_checksum: sha1:733535e5b8b80390988a7c6e26a4f95c5345306f
     pristine_git_object: 95d5b990123fad25fe37793c71d9ca43310c584e
+  src/funcs/clientsUpdateBillingConfiguration.ts:
+    id: 42e36e607ef0
+    last_write_checksum: sha1:8985e1ddd64605748945d50d7221acf600c8843c
+    pristine_git_object: 74537f43a6cb9730456dc4e099afffa04fa5239e
   src/funcs/customersCreate.ts:
     id: c42b63f0745d
     last_write_checksum: sha1:1bdf09d6e6e13eae8d6fbb97b3071f86c607372b
@@ -4321,6 +4517,26 @@ trackedFiles:
     id: 9dba8b973eea
     last_write_checksum: sha1:24b65895704f5d2fc9c15292f20821dbc20098ef
     pristine_git_object: 4ed4957cf2ce0ab688d758a5f1cfc538e35d145b
+  src/funcs/invoiceTemplatesCreate.ts:
+    id: 7d627eca5f80
+    last_write_checksum: sha1:6a4f336cecfee81ed17907c325414751124c49bd
+    pristine_git_object: 943dd3cb793305c042f8f8dbac50b97a1b94ae8b
+  src/funcs/invoiceTemplatesDelete.ts:
+    id: ec7041f70124
+    last_write_checksum: sha1:268742eb576e253d2a83710384ada36a4733caad
+    pristine_git_object: 7654ae87c5a9b0a98551cfd224d059ef0ee79daf
+  src/funcs/invoiceTemplatesGet.ts:
+    id: bcb65f80a1f7
+    last_write_checksum: sha1:ce3130f62f57ea81663ee6cad5b6880a221034b1
+    pristine_git_object: 129adf1e3ff43f3ed9910ad2c9bd068e6597452a
+  src/funcs/invoiceTemplatesList.ts:
+    id: c80824a82eb7
+    last_write_checksum: sha1:b99625d677bc26bb429cd2e769f2300e252a05c4
+    pristine_git_object: d9b62adfd26a8fd7ae865778fd310798816c801e
+  src/funcs/invoiceTemplatesUpdate.ts:
+    id: cee43a565d22
+    last_write_checksum: sha1:d6bf4c915df2be7da980605ef4f7cb1cc910c973
+    pristine_git_object: 7e914c7b8e8fa8736c17479f7fc3fdb6ebdb777a
   src/funcs/invoicesGet.ts:
     id: 3376432a455d
     last_write_checksum: sha1:d7a5119eb5542468864c826b04367214651dccd7
@@ -4605,6 +4821,26 @@ trackedFiles:
     id: c1fd00cb15c8
     last_write_checksum: sha1:77a7143fb78f5ff6b678d363c6179dfeb0682efe
     pristine_git_object: b40f338785bfd0dc8fda128e83dad7b6a685d9e1
+  src/funcs/taxSchemesCreate.ts:
+    id: 8178cb60357d
+    last_write_checksum: sha1:c525c2a7ee423a2cc0ebb652b8624c4193465aab
+    pristine_git_object: 0c927db0a75ea35ab6f7e600c69d4bb57d8b3666
+  src/funcs/taxSchemesDelete.ts:
+    id: 537d213a569a
+    last_write_checksum: sha1:b846a42d21dd97e3c992e838bb4b9e442e267c0e
+    pristine_git_object: d63a0907a7696094a0bfafe6ebc13a8ec9e72ca4
+  src/funcs/taxSchemesGet.ts:
+    id: c594f03f21bc
+    last_write_checksum: sha1:6995294ba0cc1b01114a828d2f85509ffe9d8deb
+    pristine_git_object: 8dd870ecc996809ba95b4218b7482eedd61b96f4
+  src/funcs/taxSchemesList.ts:
+    id: f62852cd3967
+    last_write_checksum: sha1:b7e9bd75676d660f36789f16bb0f728bc7cff40b
+    pristine_git_object: ad1f0b16e734514dfa95ea8a1cfce01ef41c6894
+  src/funcs/taxSchemesUpdate.ts:
+    id: a6a0224c3cc9
+    last_write_checksum: sha1:e313d0a76a0bc16b58d1a60efe6ab3681b70bea0
+    pristine_git_object: 039990fa9fbb113cb6463df853d2da5eb66287fc
   src/funcs/terminalsGet.ts:
     id: b69a11921bfe
     last_write_checksum: sha1:cbead9eb130c9e2342338cef8b4a64217044250c
@@ -4711,8 +4947,8 @@ trackedFiles:
     pristine_git_object: 42d9739ab67c2fec0689f83777ffa5e1f875e5d5
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:e74db50887b32e58f10545123bad7bb55ad55e49
-    pristine_git_object: f27bf62a3d39d9c9f7a40bbd33261549741f0c66
+    last_write_checksum: sha1:56b0cc02f8c30168e698043ab15b881c7a1ac74c
+    pristine_git_object: ea89e9f11dc7d0053b49e3cb2cea3173c1f5d3cd
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:9f7ceed155e986b115a171e9ff645533307619c6
@@ -5476,6 +5712,10 @@ trackedFiles:
     id: c59a15fed018
     last_write_checksum: sha1:7b5690f5b838ec4616bf833ecfd8d6bff535205e
     pristine_git_object: 39d3dcc56ddc06805f2dd08998dc89b37384ff5a
+  src/models/billingconfigurationembed.ts:
+    id: 1488b50e8123
+    last_write_checksum: sha1:e2e538543cda866f89c32ec0cf4be72b78b683ff
+    pristine_git_object: 1fcea31632b541bfb2fb0dc5e53c9db5446ab334
   src/models/businessaccountresponse.ts:
     id: e3d4976866ba
     last_write_checksum: sha1:78037e59bcdca32de339976d4f6ece038bab4bd9
@@ -5524,6 +5764,14 @@ trackedFiles:
     id: 816bdee77acb
     last_write_checksum: sha1:7254f2a1b10f1d118f1e56875ef9fc348295f205
     pristine_git_object: a54131cc8efd1f1ca6dc32468b7efbcc3c530a75
+  src/models/createinvoicetemplaterequest.ts:
+    id: baf319333616
+    last_write_checksum: sha1:8c6069f6b209ee75b3b09e87ce353edac757abc9
+    pristine_git_object: 2e369b1e6b576b52dd3f00a468782388a96ed291
+  src/models/createorupdatetaxschemerequest.ts:
+    id: 7f2356e6e598
+    last_write_checksum: sha1:7cb0d1c0bac051b7c382237e6df29e4f1ada6db1
+    pristine_git_object: 9c5a243f220660560c785ea745cac696add4b1bd
   src/models/createreportrequest.ts:
     id: 09f6dfc7d5d4
     last_write_checksum: sha1:71ba8c826269ec1f44bbacfd88cbfda005bff605
@@ -5620,6 +5868,10 @@ trackedFiles:
     id: ab1409432470
     last_write_checksum: sha1:93bca081bb4a9590336a21796ae14621085bb89b
     pristine_git_object: 02bde9aba2883445607f0ab708d95d19464a4ee2
+  src/models/entitybillingconfiguration.ts:
+    id: 11231ab5239e
+    last_write_checksum: sha1:ff93f87a5430edaa7892cc91b8c8ba359e73968f
+    pristine_git_object: 4c252a707aa6e674ca7c1a6c392ee4caffdaa0f1
   src/models/entitycapability.ts:
     id: 161e27cf355c
     last_write_checksum: sha1:07bb9177d99fe662358061895b86e1b97ac5eac6
@@ -5664,6 +5916,10 @@ trackedFiles:
     id: d802d46c038b
     last_write_checksum: sha1:2619fb478ac4ef017c4c409737a3abeb2c8dd0fb
     pristine_git_object: 38ffdd2d9111ccc043d54da4f59d060a0f99c31a
+  src/models/entityinvoicetemplate.ts:
+    id: 5dad98f512ea
+    last_write_checksum: sha1:57a9667f5aadb472ba6890ddbe99f817cef884e4
+    pristine_git_object: a2e11976f08706e064037409d4fac8014511d1f6
   src/models/entitymethodget.ts:
     id: 23b2d217cd79
     last_write_checksum: sha1:caa23839dd607075d1861bc3a3b67f9012b7bae5
@@ -5704,6 +5960,10 @@ trackedFiles:
     id: 21eccbce8d2f
     last_write_checksum: sha1:c305451ca3a94f562f3e530c71c17c86442b3108
     pristine_git_object: b6bda3706d2e6cf62ac618b96671f37641424d84
+  src/models/entitytaxscheme.ts:
+    id: f3af951e257a
+    last_write_checksum: sha1:d04168f866530639c7a9aec069d1b8d70e751d03
+    pristine_git_object: 93fe655212680b1b0846177d9aadfbb713652d0f
   src/models/entityterminal.ts:
     id: c3fd2a6d28ce
     last_write_checksum: sha1:ca122dc1ce5120d0306ef9e6c905286524bb028a
@@ -5770,8 +6030,24 @@ trackedFiles:
     pristine_git_object: beac2bb75d57285e840f1f140d905608d980b6ed
   src/models/index.ts:
     id: f93644b0f37e
-    last_write_checksum: sha1:de7e126b62522a823367a399e3fe42992afa156a
-    pristine_git_object: 5b22940452a6ac4e4d764de88f69d2088f1757cb
+    last_write_checksum: sha1:b6e06a0ea84442b3bb7112b0b849a54ef7ed4957
+    pristine_git_object: 85e5d466b0e6ce810781d3704143c216eb417601
+  src/models/invoicetemplatedeliverymethod.ts:
+    id: aef8f24b361a
+    last_write_checksum: sha1:dc001627ea30c1ca9c3654cd6190c837395ec777
+    pristine_git_object: a5e8ad66917c374a201d1be73faa666d12c667dc
+  src/models/invoicetemplatedeliverymethodresponse.ts:
+    id: b6eabd372291
+    last_write_checksum: sha1:8ed7599a8b046f0faa704204661daaf5f2710164
+    pristine_git_object: e23709b56d85a9951a75231f9d0c4801ede36a61
+  src/models/invoicetemplatelocale.ts:
+    id: 66965670fecf
+    last_write_checksum: sha1:7c5a43a3e4691ff200edcad0a58f4fbbe6d45011
+    pristine_git_object: 643acbf335efd920b9c556822e7ec5dde0faf207
+  src/models/invoicetemplatelocaleresponse.ts:
+    id: 5d06e6f000cb
+    last_write_checksum: sha1:27a6a828ab660a29045d4fc1b0212b0fdc0c5b85
+    pristine_git_object: d7549184d32d24c10d6d14e1b6ead1a76cd64b93
   src/models/linecategories.ts:
     id: 502e2d0ea1e2
     last_write_checksum: sha1:56354d67472f37af7c8f04bf2121f1c85d42bce2
@@ -5820,6 +6096,10 @@ trackedFiles:
     id: 735ea9c2d0e5
     last_write_checksum: sha1:7f61929992eae01a61f4823a56a6a98b9b2a5d20
     pristine_git_object: 27ff89591a757c7836048ddba8a83b07048eedbb
+  src/models/listentityinvoicetemplate.ts:
+    id: 40467fb40c70
+    last_write_checksum: sha1:dc1605e6d680f15aaddc4d1d3e36bb1d3e5aaf5c
+    pristine_git_object: d7453549aaec004224c43f24e5fe9d2a9360df90
   src/models/listentitymethod.ts:
     id: d2fa4a676853
     last_write_checksum: sha1:9c2a3ea82d28f52c895405f476c57b6e80159e12
@@ -5836,6 +6116,10 @@ trackedFiles:
     id: e7f08f1eea93
     last_write_checksum: sha1:64dd7156620dc86ff2bcab49e2ed6aebabf2d399
     pristine_git_object: 6e4565a58658b09c130954da1555f225c6aff145
+  src/models/listentitytaxscheme.ts:
+    id: 6d40e2bf83e1
+    last_write_checksum: sha1:ea0234a1388c0b21883bcc610f2b5ce206ce19ab
+    pristine_git_object: 45d8a326cb5f506fcdac41fd812b485d75d8cc0e
   src/models/listentityterminal.ts:
     id: 2dcfba029d4a
     last_write_checksum: sha1:49f0a49ad44c102646b2d96330cac628103aaa09
@@ -6048,6 +6332,10 @@ trackedFiles:
     id: 1884db8ca709
     last_write_checksum: sha1:fc5881a5af8bcea4e20c79d3785f6b21c03e298f
     pristine_git_object: 3157fc825cde1cf9476aa091214f9c2bc70fba74
+  src/models/operations/createinvoicetemplate.ts:
+    id: 8ec712db170f
+    last_write_checksum: sha1:578898accb17d1184004b315eb8bf40d25be8712
+    pristine_git_object: bd53407b90b0a19a5a2719084eb2be5ba95ff1e5
   src/models/operations/createmandate.ts:
     id: "925247305e45"
     last_write_checksum: sha1:308688746257da079a1aa0db482fa1d60255f282
@@ -6088,6 +6376,10 @@ trackedFiles:
     id: b22b5adbd83d
     last_write_checksum: sha1:846df0b8d3c89caa7d9d38546c7974dc87e34f9c
     pristine_git_object: 8e50fbc4e4fdfa4b401986916baea4f21313ade5
+  src/models/operations/createtaxscheme.ts:
+    id: 12ba78d28986
+    last_write_checksum: sha1:d9b03e07ddc31f407bedd94c30ee960f3869cb64
+    pristine_git_object: ee14ff77300d4703426f749ff1c972b41d6dac52
   src/models/operations/createtransfer.ts:
     id: 72eeb23df9cb
     last_write_checksum: sha1:16d46c5a3df8d6b255e80e9e879c8aae27af933b
@@ -6100,6 +6392,10 @@ trackedFiles:
     id: af7fa075e327
     last_write_checksum: sha1:5a7acf360f60c989b2ddd79ac92db8711497489e
     pristine_git_object: be023b05c55e182e2a79153b5a77b0807ecb5466
+  src/models/operations/deleteinvoicetemplate.ts:
+    id: aa06ab6eb8cf
+    last_write_checksum: sha1:50de66432c35495a594db5209f4101dd3ecfa920
+    pristine_git_object: 48468e622abd3dacea4da9edca56416f0168a302
   src/models/operations/deletepaymentlink.ts:
     id: 7f026eac22f4
     last_write_checksum: sha1:c47b039d29e53d9406e710a97efaae82ea32e199
@@ -6112,6 +6408,10 @@ trackedFiles:
     id: 19d98af187e1
     last_write_checksum: sha1:46a5c5b132ed80684cc105a3f0ebff0166c0de38
     pristine_git_object: 2969303d1e43221a9aa722bacf541d7b12ce054d
+  src/models/operations/deletetaxscheme.ts:
+    id: fe4e5077028e
+    last_write_checksum: sha1:43a38482db0010ad49fb3a30218b0b88516bad7f
+    pristine_git_object: e6afb090fd14c7dcedaaebb191c4e673f746222a
   src/models/operations/deletewebhook.ts:
     id: bf5e54321c01
     last_write_checksum: sha1:84e9a19637a94c98e34ecfa97f3982d265be3f6a
@@ -6140,6 +6440,10 @@ trackedFiles:
     id: 5e3c9eccb1a0
     last_write_checksum: sha1:a690da9e3bbff197418c422c852adf6c2441ed13
     pristine_git_object: 243ee80441d9f8dbf3f541107060ce6aa37565d9
+  src/models/operations/getbillingconfiguration.ts:
+    id: 88ce6dc5f233
+    last_write_checksum: sha1:269fbd20ad2196792d5ced003e4fabe11c2095f8
+    pristine_git_object: 2425d4fbdbdf0fe6786f86beb6f2ac9085ea8720
   src/models/operations/getbusinessaccount.ts:
     id: 4490998d4b60
     last_write_checksum: sha1:d8872fc96900a9579dce0f4244917efa82c856d4
@@ -6196,6 +6500,10 @@ trackedFiles:
     id: dd4d39982197
     last_write_checksum: sha1:31fe8878824a929fc9bc196932c9c82c9a51f31f
     pristine_git_object: 307af55e6624f5d15b2c139bf3124acd82934ed5
+  src/models/operations/getinvoicetemplate.ts:
+    id: 1396e3b18450
+    last_write_checksum: sha1:17f4024e42d507ccaba86f71ba5f35ecc30360fb
+    pristine_git_object: c3cf3b9e32b6feb67595b916dbb1608b8b8f9958
   src/models/operations/getmandate.ts:
     id: 590cd8d7bb5d
     last_write_checksum: sha1:be8114cc5f00466e0c0c8fff97faeafb87e2460a
@@ -6276,6 +6584,10 @@ trackedFiles:
     id: 6f6d8e08f880
     last_write_checksum: sha1:12e3fc21552d6a2754ea0edaf380fdcd98dc3eea
     pristine_git_object: f66e0ab61b1aaac03f7046f0a67449baefdc9036
+  src/models/operations/gettaxscheme.ts:
+    id: 9caa31f16aac
+    last_write_checksum: sha1:0eacb111e3b8bc9b222e035a5c266db2c7ab6007
+    pristine_git_object: d9c3a3e06f2fbb714335ed89582e5e8667af234b
   src/models/operations/getterminal.ts:
     id: d6d2a9f84939
     last_write_checksum: sha1:f3cc9e13ea8fd39f169f926337bc3979fd359019
@@ -6298,8 +6610,8 @@ trackedFiles:
     pristine_git_object: d645289cf5155b20a87a9466c234765f0c0ab030
   src/models/operations/index.ts:
     id: 0d9ffaf774d2
-    last_write_checksum: sha1:e83e79e51b9c08595454866c1adb735579ca0f4d
-    pristine_git_object: 763ce41c79a6d481fbc7981f93ab91d1968e4ecf
+    last_write_checksum: sha1:285cf18bee6d6e0e5e3adfbe95df8f125a20b42f
+    pristine_git_object: c58a7dc55a87917cd9e50d60850bec04036152f0
   src/models/operations/listallchargebacks.ts:
     id: 1aefa7b044e4
     last_write_checksum: sha1:5a26a8bce74bb253644de49b1533944f3ef62e29
@@ -6380,6 +6692,10 @@ trackedFiles:
     id: b70c7995d94f
     last_write_checksum: sha1:b634b379d50fd6dcf33293fdf3d45927941b06b0
     pristine_git_object: 3945ce3dbf7526a4039777b47c6abf4b16b5c6bf
+  src/models/operations/listinvoicetemplates.ts:
+    id: 9e2f213f942d
+    last_write_checksum: sha1:d7bb0f787bd7ee064ef6c875d70dd73bdec0676b
+    pristine_git_object: 5628cb1c7c8c029cd38201373d88fe66402b6e78
   src/models/operations/listmandates.ts:
     id: a5f8cd27a56c
     last_write_checksum: sha1:c647dca3993a42c351aab6e5dce68540d53d19bd
@@ -6448,6 +6764,10 @@ trackedFiles:
     id: e53533e98788
     last_write_checksum: sha1:bd31a0ceb0a856a82c4e80fdadb7850f07983cf0
     pristine_git_object: 9644a04f37061d3c39c31077feaa6d3f7b84e8b8
+  src/models/operations/listtaxschemes.ts:
+    id: eb2ad5701f95
+    last_write_checksum: sha1:4843ddfa90037f18f4eec79fb54d54f877cea34a
+    pristine_git_object: 574e818877d916736bbb7a454424b83c7a06b59c
   src/models/operations/listterminals.ts:
     id: c202372bd192
     last_write_checksum: sha1:c05cf33dc93506447b0508b933ea35ff826b29e7
@@ -6524,10 +6844,18 @@ trackedFiles:
     id: c08be6b18e1e
     last_write_checksum: sha1:5b4235e00ee541d72f8351598fa5c38c75b24e92
     pristine_git_object: 32e05250d3c7c49b29d99364304c72958b0bafe5
+  src/models/operations/updatebillingconfiguration.ts:
+    id: abc6e9929cd3
+    last_write_checksum: sha1:78611c38fbac990e4eb2b8084a595c17fce52214
+    pristine_git_object: c0ac3f0bf3a7c4d2ae5e7027bf2595a7fa91e7db
   src/models/operations/updatecustomer.ts:
     id: cabf2b7428c9
     last_write_checksum: sha1:e9647e8c4bfc6ed80d3a7aefb06319ea2a9b6813
     pristine_git_object: 26e043f73fc59a1bdf3032e0fe771057a8515ae0
+  src/models/operations/updateinvoicetemplate.ts:
+    id: 3e8887c86b61
+    last_write_checksum: sha1:e77e44a0710ac010e5fb28e4df1e265d6e9c852a
+    pristine_git_object: d0756a24bf1f291b5c8c7a27406dfd765ebea3e2
   src/models/operations/updatepayment.ts:
     id: 06fce65b1c82
     last_write_checksum: sha1:2053c1fdbc01e0ee65303f15093883d8a286cfe5
@@ -6548,6 +6876,10 @@ trackedFiles:
     id: 056dbed5624c
     last_write_checksum: sha1:bc80761e2dd4fd7b9eb0b6b75cc84e3bfcf167e6
     pristine_git_object: b01509b1460c5cead23be7fb447f48cda3937066
+  src/models/operations/updatetaxscheme.ts:
+    id: 27c35751f63e
+    last_write_checksum: sha1:db69a78fb3f25ae44310de51249328cb5bdfda02
+    pristine_git_object: 95138569b604e25d057b742e5fd1ee356c523eb2
   src/models/operations/updatewebhook.ts:
     id: 96b096bd660b
     last_write_checksum: sha1:02bcb6591c05655d2bb41dd304a3b07625d25feb
@@ -6716,6 +7048,10 @@ trackedFiles:
     id: 6ed1e24f7b48
     last_write_checksum: sha1:a344b1fca19982a68fe9a03f8df4d1c79d655be7
     pristine_git_object: 73ce780a8fb4a57d7a447532d7e0ba130c36519e
+  src/models/requestupdatebillingconfiguration.ts:
+    id: 640f1b38b557
+    last_write_checksum: sha1:3c828025b2df45c7065a03591a6867a2b73e84f2
+    pristine_git_object: 42c4b9a5c262a0559f674d2cfa5d5a0134b99390
   src/models/resolutiontype.ts:
     id: 34f15cbbe403
     last_write_checksum: sha1:95b919eff04275e4297839696540d96af4707d07
@@ -6976,6 +7312,14 @@ trackedFiles:
     id: b9eff7bc2717
     last_write_checksum: sha1:4d0e8b6fbc21adf14f04e2b2f36049d4d8c5ad1d
     pristine_git_object: 3ebaa538971acd0018a833ce600f56bf8d9d9fe8
+  src/models/taxschemevattreatment.ts:
+    id: 46d8ac8c013c
+    last_write_checksum: sha1:db30fb85f05c310ba1c699047b2a3f80d176b9a0
+    pristine_git_object: f87910b4e6701aebdd2fba294bc2fab7ba3b9a35
+  src/models/taxschemevattreatmentresponse.ts:
+    id: 40ea07357770
+    last_write_checksum: sha1:8cca0af48ca4e81b99aac18dd6819faf47bb7ae0
+    pristine_git_object: 551ffe17d4bb26983ebbd81740af4beb5ffbd5b0
   src/models/terminalbrand.ts:
     id: 7ec1944ba2c6
     last_write_checksum: sha1:55ff7cec756a1c6475efa6dfb1861be2d8235cdf
@@ -7036,6 +7380,10 @@ trackedFiles:
     id: e2b8ffb2feac
     last_write_checksum: sha1:3e6ac4c8c600e2b60f8195589321c1ac92d46c22
     pristine_git_object: 0b01c93027147801fa465b0a6ceb95a203975da3
+  src/models/updateinvoicetemplaterequest.ts:
+    id: ac7c999321aa
+    last_write_checksum: sha1:12a0fa82af567927479fbe04174dc6fcc6fb3908
+    pristine_git_object: 59e47624955a0468de4d00e28954789c1e0eda1d
   src/models/url.ts:
     id: 733206adba03
     last_write_checksum: sha1:af0585327b7c51614d9e4ad9f7e4292511449785
@@ -7138,12 +7486,12 @@ trackedFiles:
     pristine_git_object: 4f727344ac3ea898900cd49d706186a7cef147f0
   src/sdk/clients.lazy.ts:
     id: 013a500e322a
-    last_write_checksum: sha1:65e3c5f0cd1e929ff588b1d3889d600a912209d3
-    pristine_git_object: f1eefe4e6453cf2d77966f2498c91ac8d3ea26b3
+    last_write_checksum: sha1:a386a9fa2f33fd1e6c0e1f314de1574c45ffceb9
+    pristine_git_object: d2f2518ae40b6178af610c27572578f4ca31eebd
   src/sdk/clients.ts:
     id: b76ed594ae48
-    last_write_checksum: sha1:2af0d9435430a12357dfc79dff8c4b50910b4e18
-    pristine_git_object: f8808cd6ef8d0ad5b89c14876587ba9a78148fc8
+    last_write_checksum: sha1:d98c386211a0ee2256d72a009dba8563f780f105
+    pristine_git_object: 75962bef82a98dd36f5e90c78701dae7ce52c4b6
   src/sdk/customers.lazy.ts:
     id: 3d34e9958c57
     last_write_checksum: sha1:b6db7616caa47b3903b9871415fc3976a77adbe9
@@ -7196,6 +7544,14 @@ trackedFiles:
     id: b0baec52de2f
     last_write_checksum: sha1:13b03b73ab290d84aee938e4f8e3df5756ebf69c
     pristine_git_object: f0b4902c325b926d5f25a56d625e5ca82dd05c01
+  src/sdk/invoicetemplates.lazy.ts:
+    id: 5aaab25d0152
+    last_write_checksum: sha1:9c758233507c8435cc987b3d020b87a32a5b4ccb
+    pristine_git_object: 4b3b7cd893f7df039e4f1f63cbde1f59b2f03371
+  src/sdk/invoicetemplates.ts:
+    id: cee74a45bbea
+    last_write_checksum: sha1:14b3db15db1a7aeafaa96847657a202da630057a
+    pristine_git_object: e21f423287e3cf5df85c1444e085700e7ee7809e
   src/sdk/mandates.lazy.ts:
     id: 289ab65a8b9b
     last_write_checksum: sha1:1e6b88c0246af9ac6bcc5929d08116928f158af6
@@ -7302,12 +7658,12 @@ trackedFiles:
     pristine_git_object: fe5d13fb8f09ce6a78903942d542a733ca47b5ca
   src/sdk/sdk.lazy.ts:
     id: 233f4c752326
-    last_write_checksum: sha1:d873c9716c9ed1759c0886ad23b241b9e65dc9b0
-    pristine_git_object: 04a7b538f96305f58fd45fc3f5f9e2286ab510c9
+    last_write_checksum: sha1:5f2fef0a9d9cef87b79c75e6f05e57dcf46e857a
+    pristine_git_object: 1786a37861d59064a8a52e83ad8e454065ef82f8
   src/sdk/sdk.ts:
     id: 784571af2f69
-    last_write_checksum: sha1:0d567a4db5054c5298fbfd36b1a6db8be0f58ebd
-    pristine_git_object: 233ee65e351db591b0c4f9561aeaa8469ac8bc05
+    last_write_checksum: sha1:e23984b694a2bb7e0a926921facc585bc11b68c5
+    pristine_git_object: 9359f6234e20a525bc5a029d46bae8fad2996f2f
   src/sdk/settlements.lazy.ts:
     id: 504da30b1818
     last_write_checksum: sha1:b3236242bbdd43d6449083a23f04c34157c6605b
@@ -7324,6 +7680,14 @@ trackedFiles:
     id: fb904d08fb20
     last_write_checksum: sha1:81a017416922d8d6072b0b48e6bfa040214594b7
     pristine_git_object: b8fbe94a076930db3ebdb2c97966760fa08be82c
+  src/sdk/taxschemes.lazy.ts:
+    id: 64ac45d629fa
+    last_write_checksum: sha1:6993ce1ad2938bf029109f3ad1be0a7ab9e537f3
+    pristine_git_object: 4bc5306603e4b3917703bf44c15a48005c7bf5e8
+  src/sdk/taxschemes.ts:
+    id: 2c2bda17f623
+    last_write_checksum: sha1:e0e9548c37d6dc2c0ddb05e217d2a1f088d651b9
+    pristine_git_object: c8a576a5e9549f7f9c11efbe9f1c0fed9d27afde
   src/sdk/terminals.lazy.ts:
     id: 339c962dc23b
     last_write_checksum: sha1:651115ca4cc5d39ed82378d383bcafa93eca5f9a
@@ -12945,19 +13309,326 @@ examples:
           application/hal+json: {"resource": "file", "id": "file_1A2B3C4D5E", "mode": "live", "createdAt": "2024-03-20T09:13:37+00:00", "expiresAt": "2024-02-12T12:13:35.0Z", "filename": "shipping-receipt.pdf", "sizeInBytes": 8429, "purpose": "dispute-evidence", "profileId": "pfl_5B8cwPMGnU", "status": "accepted", "statusReason": "The file has been accepted as valid evidence.", "_links": {"self": {"href": "https://...", "type": "application/hal+json"}, "documentation": {"href": "https://...", "type": "application/hal+json"}}}
         "404":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  get-billing-configuration:
+    get-billing-configuration-200-1:
+      parameters:
+        path:
+          organizationId: "org_1234567"
+        query:
+          _embed: ["invoice-template"]
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"taxSchemeId": "taxs_y27tcqhafthxeHYn5g9BJ", "invoiceTemplateId": "invt_y27tcqhafthxeHYn5g9BK"}
+    get-billing-configuration-200-2:
+      parameters:
+        path:
+          organizationId: "org_1234567"
+        query:
+          _embed: ["invoice-template"]
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"taxSchemeId": null, "invoiceTemplateId": null}
+    billing-configuration-403-1:
+      parameters:
+        path:
+          organizationId: "org_1234567"
+        query:
+          _embed: ["invoice-template"]
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  update-billing-configuration:
+    update-billing-configuration-400-1:
+      parameters:
+        path:
+          organizationId: "org_1234567"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"taxSchemeId": "taxs_y27tcqhafthxeHYn5g9BJ", "invoiceTemplateId": "invt_y27tcqhafthxeHYn5g9BJ"}
+      responses:
+        "400":
+          application/hal+json: {"status": 400, "title": "Bad Request", "detail": "The invoice template's delivery methods are not allowed for this client's country.", "field": "invoiceTemplateId", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+    speakeasy-default-update-billing-configuration:
+      parameters:
+        path:
+          organizationId: "org_1234567"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"taxSchemeId": "taxs_y27tcqhafthxeHYn5g9BJ", "invoiceTemplateId": "invt_y27tcqhafthxeHYn5g9BJ"}
+      responses:
+        "400":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  create-invoice-template:
+    create-invoice-template-201-1:
+      parameters:
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"name": "Default Dutch Invoice", "locale": "nl_NL", "memo": "Thank you for your business.", "deliveryMethods": ["email"]}
+      responses:
+        "201":
+          application/hal+json: {"resource": "invoice-template", "id": "invt_y27tcqhafthxeHYn5g9BJ", "name": "Default Dutch Invoice", "locale": "nl_NL", "memo": "Thank you for your business.", "deliveryMethods": ["email"], "_links": {"self": {"href": "https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/create-invoice-template", "type": "text/html"}}}
+    create-invoice-template-400-1:
+      parameters:
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"name": "Default Dutch Invoice", "locale": "nl_NL", "memo": "Thank you for your business.", "deliveryMethods": ["email"]}
+      responses:
+        "400":
+          application/hal+json: {"status": 400, "title": "Bad Request", "detail": "The provided request parameter is invalid.", "field": "name", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  list-invoice-templates:
+    list-invoice-templates-200-1:
+      parameters:
+        query:
+          limit: 50
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"count": 2, "_embedded": {"invoiceTemplates": [{"resource": "invoice-template", "id": "invt_y27tcqhafthxeHYn5g9BJ", "name": "Default Dutch Invoice", "locale": "nl_NL", "memo": "Thank you for your business.", "deliveryMethods": ["email"], "_links": {"self": {"href": "https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ", "type": "application/hal+json"}}}, {"resource": "invoice-template", "id": "invt_a81tcqhafthxeHYn5g9BK", "name": "English Invoice", "locale": "en_US", "memo": null, "deliveryMethods": ["e-invoice"], "_links": {"self": {"href": "https://api.mollie.com/v2/connect/invoice-templates/invt_a81tcqhafthxeHYn5g9BK", "type": "application/hal+json"}}}]}, "_links": {"self": {"href": "https://api.mollie.com/v2/connect/invoice-templates?limit=50", "type": "application/hal+json"}, "previous": null, "next": null, "documentation": {"href": "https://docs.mollie.com/reference/list-invoice-templates", "type": "text/html"}}}
+    invoice-template-403-1:
+      parameters:
+        query:
+          limit: 50
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  get-invoice-template:
+    get-invoice-template-200-1:
+      parameters:
+        path:
+          invoiceTemplateId: "invt_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "invoice-template", "id": "invt_y27tcqhafthxeHYn5g9BJ", "name": "Default Dutch Invoice", "locale": "nl_NL", "memo": "Thank you for your business.", "deliveryMethods": ["email"], "_links": {"self": {"href": "https://api.mollie.com/v2/connect/invoice-templates/invt_y27tcqhafthxeHYn5g9BJ", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/get-invoice-template", "type": "text/html"}}}
+    invoice-template-403-1:
+      parameters:
+        path:
+          invoiceTemplateId: "invt_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  update-invoice-template:
+    invoice-template-403-1:
+      parameters:
+        path:
+          invoiceTemplateId: "invt_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"name": "Updated Dutch Invoice", "locale": "nl_NL", "memo": "Thank you for your continued business.", "deliveryMethods": ["email"]}
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+    speakeasy-default-update-invoice-template:
+      parameters:
+        path:
+          invoiceTemplateId: "invt_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"name": "Updated Dutch Invoice", "locale": "nl_NL", "memo": "Thank you for your continued business.", "deliveryMethods": ["email"]}
+      responses:
+        "403":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  delete-invoice-template:
+    invoice-template-403-1:
+      parameters:
+        path:
+          invoiceTemplateId: "invt_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+    speakeasy-default-delete-invoice-template:
+      parameters:
+        path:
+          invoiceTemplateId: "invt_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  create-tax-scheme:
+    create-tax-scheme-201-1:
+      parameters:
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"transactionFees": {"description": "Exempt due to reverse charge.", "vat": {"treatment": "standard", "rate": "21"}}}
+      responses:
+        "201":
+          application/hal+json: {"resource": "tax-scheme", "id": "taxs_y27tcqhafthxeHYn5g9BJ", "transactionFees": {"description": "Standard.", "vat": {"rate": "21"}}, "_links": {"self": {"href": "https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/create-tax-scheme", "type": "text/html"}}}
+    create-tax-scheme-400-1:
+      parameters:
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"transactionFees": {"description": "Exempt due to reverse charge.", "vat": {"treatment": "standard", "rate": "21"}}}
+      responses:
+        "400":
+          application/hal+json: {"status": 400, "title": "Bad Request", "detail": "The provided request parameter is invalid.", "field": "transactionFees", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  list-tax-schemes:
+    list-tax-schemes-200-1:
+      parameters:
+        query:
+          limit: 50
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"count": 2, "_embedded": {"taxSchemes": [{"resource": "tax-scheme", "id": "taxs_y27tcqhafthxeHYn5g9BJ", "transactionFees": {"description": "Exempt due to reverse charge.", "vat": {"rate": "21"}}, "_links": {"self": {"href": "https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ", "type": "application/hal+json"}}}, {"resource": "tax-scheme", "id": "taxs_a81tcqhafthxeHYn5g9BK", "transactionFees": {"description": null, "vat": {"treatment": "standard", "rate": "9"}}, "_links": {"self": {"href": "https://api.mollie.com/v2/connect/tax-schemes/taxs_a81tcqhafthxeHYn5g9BK", "type": "application/hal+json"}}}]}, "_links": {"self": {"href": "https://api.mollie.com/v2/connect/tax-schemes?limit=50", "type": "application/hal+json"}, "previous": null, "next": null, "documentation": {"href": "https://docs.mollie.com/reference/list-tax-schemes", "type": "text/html"}}}
+    tax-scheme-403-1:
+      parameters:
+        query:
+          limit: 50
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  get-tax-scheme:
+    get-tax-scheme-200-1:
+      parameters:
+        path:
+          taxSchemeId: "taxs_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "200":
+          application/hal+json: {"resource": "tax-scheme", "id": "taxs_y27tcqhafthxeHYn5g9BJ", "transactionFees": {"description": "Exempt due to reverse charge.", "vat": {"rate": "21"}}, "_links": {"self": {"href": "https://api.mollie.com/v2/connect/tax-schemes/taxs_y27tcqhafthxeHYn5g9BJ", "type": "application/hal+json"}, "documentation": {"href": "https://docs.mollie.com/reference/get-tax-scheme", "type": "text/html"}}}
+    tax-scheme-403-1:
+      parameters:
+        path:
+          taxSchemeId: "taxs_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  update-tax-scheme:
+    tax-scheme-403-1:
+      parameters:
+        path:
+          taxSchemeId: "taxs_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"transactionFees": {"description": "Exempt due to reverse charge.", "vat": {"treatment": "standard", "rate": "21"}}}
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+    speakeasy-default-update-tax-scheme:
+      parameters:
+        path:
+          taxSchemeId: "taxs_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      requestBody:
+        application/json: {"transactionFees": {"description": "Exempt due to reverse charge.", "vat": {"treatment": "standard", "rate": "21"}}}
+      responses:
+        "403":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+  delete-tax-scheme:
+    tax-scheme-403-1:
+      parameters:
+        path:
+          taxSchemeId: "taxs_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 403, "title": "Forbidden", "detail": "Your organization is not eligible to use Connect Billing.", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
+    speakeasy-default-delete-tax-scheme:
+      parameters:
+        path:
+          taxSchemeId: "taxs_y27tcqhafthxeHYn5g9BJ"
+        header:
+          idempotency-key: "123e4567-e89b-12d3-a456-426"
+          X-Client-Signature: "MEUCIQDx8sJvK3z..."
+          X-Client-Signed-At: "2025-01-01T12:00:00Z"
+      responses:
+        "403":
+          application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `client.disputes.listForPayment()`: **Added**
-  * `client.disputes.list()`: **Added**
-  * `client.disputes.get()`: **Added**
-  * `client.disputes.listDefenses()`: **Added**
-  * `client.disputes.createDefense()`: **Added**
-  * `client.disputes.createResolution()`: **Added**
-  * `client.disputes.getDefense()`: **Added**
-  * `client.files.list()`: **Added**
-  * `client.files.upload()`: **Added**
-  * `client.files.get()`: **Added**
+  * `client.clients.getBillingConfiguration()`: **Added**
+  * `client.clients.updateBillingConfiguration()`: **Added**
+  * `client.invoiceTemplates.create()`: **Added**
+  * `client.invoiceTemplates.list()`: **Added**
+  * `client.invoiceTemplates.get()`: **Added**
+  * `client.invoiceTemplates.update()`: **Added**
+  * `client.invoiceTemplates.delete()`: **Added**
+  * `client.taxSchemes.create()`: **Added**
+  * `client.taxSchemes.list()`: **Added**
+  * `client.taxSchemes.get()`: **Added**
+  * `client.taxSchemes.update()`: **Added**
+  * `client.taxSchemes.delete()`: **Added**
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

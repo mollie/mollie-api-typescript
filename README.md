@@ -349,6 +349,8 @@ let client = new Client({
 
 * [list](docs/sdks/clients/README.md#list) - List clients
 * [get](docs/sdks/clients/README.md#get) - Get client
+* [getBillingConfiguration](docs/sdks/clients/README.md#getbillingconfiguration) - Get billing configuration
+* [updateBillingConfiguration](docs/sdks/clients/README.md#updatebillingconfiguration) - Update billing configuration
 
 ### [Customers](docs/sdks/customers/README.md)
 
@@ -388,6 +390,14 @@ let client = new Client({
 * [list](docs/sdks/files/README.md#list) - List files
 * [upload](docs/sdks/files/README.md#upload) - Upload file
 * [get](docs/sdks/files/README.md#get) - Get file
+
+### [InvoiceTemplates](docs/sdks/invoicetemplates/README.md)
+
+* [create](docs/sdks/invoicetemplates/README.md#create) - Create invoice template
+* [list](docs/sdks/invoicetemplates/README.md#list) - List invoice templates
+* [get](docs/sdks/invoicetemplates/README.md#get) - Get invoice template
+* [update](docs/sdks/invoicetemplates/README.md#update) - Update invoice template
+* [delete](docs/sdks/invoicetemplates/README.md#delete) - Delete invoice template
 
 ### [Invoices](docs/sdks/invoices/README.md)
 
@@ -508,6 +518,14 @@ let client = new Client({
 * [all](docs/sdks/subscriptions/README.md#all) - List all subscriptions
 * [listPayments](docs/sdks/subscriptions/README.md#listpayments) - List subscription payments
 
+### [TaxSchemes](docs/sdks/taxschemes/README.md)
+
+* [create](docs/sdks/taxschemes/README.md#create) - Create tax scheme
+* [list](docs/sdks/taxschemes/README.md#list) - List tax schemes
+* [get](docs/sdks/taxschemes/README.md#get) - Get tax scheme
+* [update](docs/sdks/taxschemes/README.md#update) - Update tax scheme
+* [delete](docs/sdks/taxschemes/README.md#delete) - Delete tax scheme
+
 ### [Terminals](docs/sdks/terminals/README.md)
 
 * [list](docs/sdks/terminals/README.md#list) - List terminals
@@ -592,7 +610,9 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`checkoutSessionsGet`](docs/sdks/checkoutsessions/README.md#get) - Get Checkout Session
 - [`clientLinksCreate`](docs/sdks/clientlinks/README.md#create) - Create client link
 - [`clientsGet`](docs/sdks/clients/README.md#get) - Get client
+- [`clientsGetBillingConfiguration`](docs/sdks/clients/README.md#getbillingconfiguration) - Get billing configuration
 - [`clientsList`](docs/sdks/clients/README.md#list) - List clients
+- [`clientsUpdateBillingConfiguration`](docs/sdks/clients/README.md#updatebillingconfiguration) - Update billing configuration
 - [`customersCreate`](docs/sdks/customers/README.md#create) - Create customer
 - [`customersCreatePayment`](docs/sdks/customers/README.md#createpayment) - Create customer payment
 - [`customersDelete`](docs/sdks/customers/README.md#delete) - Delete customer
@@ -619,6 +639,11 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`filesUpload`](docs/sdks/files/README.md#upload) - Upload file
 - [`invoicesGet`](docs/sdks/invoices/README.md#get) - Get invoice
 - [`invoicesList`](docs/sdks/invoices/README.md#list) - List invoices
+- [`invoiceTemplatesCreate`](docs/sdks/invoicetemplates/README.md#create) - Create invoice template
+- [`invoiceTemplatesDelete`](docs/sdks/invoicetemplates/README.md#delete) - Delete invoice template
+- [`invoiceTemplatesGet`](docs/sdks/invoicetemplates/README.md#get) - Get invoice template
+- [`invoiceTemplatesList`](docs/sdks/invoicetemplates/README.md#list) - List invoice templates
+- [`invoiceTemplatesUpdate`](docs/sdks/invoicetemplates/README.md#update) - Update invoice template
 - [`mandatesCreate`](docs/sdks/mandates/README.md#create) - Create mandate
 - [`mandatesGet`](docs/sdks/mandates/README.md#get) - Get mandate
 - [`mandatesList`](docs/sdks/mandates/README.md#list) - List mandates
@@ -688,6 +713,11 @@ To read more about standalone functions, check [FUNCTIONS.md](./FUNCTIONS.md).
 - [`subscriptionsList`](docs/sdks/subscriptions/README.md#list) - List customer subscriptions
 - [`subscriptionsListPayments`](docs/sdks/subscriptions/README.md#listpayments) - List subscription payments
 - [`subscriptionsUpdate`](docs/sdks/subscriptions/README.md#update) - Update subscription
+- [`taxSchemesCreate`](docs/sdks/taxschemes/README.md#create) - Create tax scheme
+- [`taxSchemesDelete`](docs/sdks/taxschemes/README.md#delete) - Delete tax scheme
+- [`taxSchemesGet`](docs/sdks/taxschemes/README.md#get) - Get tax scheme
+- [`taxSchemesList`](docs/sdks/taxschemes/README.md#list) - List tax schemes
+- [`taxSchemesUpdate`](docs/sdks/taxschemes/README.md#update) - Update tax scheme
 - [`terminalsGet`](docs/sdks/terminals/README.md#get) - Get terminal
 - [`terminalsList`](docs/sdks/terminals/README.md#list) - List terminals
 - [`terminalsTerminalsGetPairingCode`](docs/sdks/terminals/README.md#terminalsgetpairingcode) - Get terminal pairing code

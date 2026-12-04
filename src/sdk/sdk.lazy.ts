@@ -19,6 +19,7 @@ import { Disputes } from "./disputes.lazy.js";
 import { DraftTransfers } from "./drafttransfers.lazy.js";
 import { Files } from "./files.lazy.js";
 import { Invoices } from "./invoices.lazy.js";
+import { InvoiceTemplates } from "./invoicetemplates.lazy.js";
 import { Mandates } from "./mandates.lazy.js";
 import { Methods } from "./methods.lazy.js";
 import { Oauth } from "./oauth.lazy.js";
@@ -34,6 +35,7 @@ import { Reports } from "./reports.lazy.js";
 import { SalesInvoices } from "./salesinvoices.lazy.js";
 import { Settlements } from "./settlements.lazy.js";
 import { Subscriptions } from "./subscriptions.lazy.js";
+import { TaxSchemes } from "./taxschemes.lazy.js";
 import { Terminals } from "./terminals.lazy.js";
 import { Transfers } from "./transfers.lazy.js";
 import { UnmatchedCreditTransfers } from "./unmatchedcredittransfers.lazy.js";
@@ -116,6 +118,16 @@ export class Client extends ClientSDK {
   private _balanceTransfers?: BalanceTransfers;
   get balanceTransfers(): BalanceTransfers {
     return (this._balanceTransfers ??= new BalanceTransfers(this._options));
+  }
+
+  private _invoiceTemplates?: InvoiceTemplates;
+  get invoiceTemplates(): InvoiceTemplates {
+    return (this._invoiceTemplates ??= new InvoiceTemplates(this._options));
+  }
+
+  private _taxSchemes?: TaxSchemes;
+  get taxSchemes(): TaxSchemes {
+    return (this._taxSchemes ??= new TaxSchemes(this._options));
   }
 
   private _payments?: Payments;

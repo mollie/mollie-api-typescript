@@ -19,6 +19,7 @@ import { Disputes } from "./disputes.js";
 import { DraftTransfers } from "./drafttransfers.js";
 import { Files } from "./files.js";
 import { Invoices } from "./invoices.js";
+import { InvoiceTemplates } from "./invoicetemplates.js";
 import { Mandates } from "./mandates.js";
 import { Methods } from "./methods.js";
 import { Oauth } from "./oauth.js";
@@ -34,6 +35,7 @@ import { Reports } from "./reports.js";
 import { SalesInvoices } from "./salesinvoices.js";
 import { Settlements } from "./settlements.js";
 import { Subscriptions } from "./subscriptions.js";
+import { TaxSchemes } from "./taxschemes.js";
 import { Terminals } from "./terminals.js";
 import { Transfers } from "./transfers.js";
 import { UnmatchedCreditTransfers } from "./unmatchedcredittransfers.js";
@@ -116,6 +118,16 @@ export class Client extends ClientSDK {
   private _balanceTransfers?: BalanceTransfers;
   get balanceTransfers(): BalanceTransfers {
     return (this._balanceTransfers ??= new BalanceTransfers(this._options));
+  }
+
+  private _invoiceTemplates?: InvoiceTemplates;
+  get invoiceTemplates(): InvoiceTemplates {
+    return (this._invoiceTemplates ??= new InvoiceTemplates(this._options));
+  }
+
+  private _taxSchemes?: TaxSchemes;
+  get taxSchemes(): TaxSchemes {
+    return (this._taxSchemes ??= new TaxSchemes(this._options));
   }
 
   private _payments?: Payments;
