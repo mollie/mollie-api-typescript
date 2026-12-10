@@ -190,7 +190,7 @@ async function $do(
     M.json(200, operations.ListPermissionsResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
-    M.jsonErr([400, 429], errors.ErrorResponse$inboundSchema, {
+    M.jsonErr([400, 401, 429], errors.ErrorResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.fail("4XX"),

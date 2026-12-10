@@ -198,7 +198,7 @@ async function $do(
     M.json(200, models.EntityWebhook$inboundSchema, {
       ctype: "application/hal+json",
     }),
-    M.jsonErr([404, 422, 429], errors.ErrorResponse$inboundSchema, {
+    M.jsonErr([401, 404, 422, 429], errors.ErrorResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.fail("4XX"),

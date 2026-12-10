@@ -89,5 +89,5 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 404, 429                  | application/hal+json      |
+| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |

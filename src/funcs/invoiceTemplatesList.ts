@@ -220,7 +220,7 @@ async function $do(
       ctype: "application/hal+json",
       key: "Result",
     }),
-    M.jsonErr([403, 429], errors.ErrorResponse$inboundSchema, {
+    M.jsonErr([401, 403, 429], errors.ErrorResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.fail("4XX"),

@@ -341,6 +341,6 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 422, 429                  | application/hal+json      |
+| errors.ErrorResponse      | 401, 422, 429             | application/hal+json      |
 | errors.ErrorResponse      | 503                       | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |

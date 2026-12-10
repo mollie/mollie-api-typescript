@@ -189,7 +189,7 @@ async function $do(
     | SDKValidationError
   >(
     M.json(200, operations.OauthGenerateTokensResponse$inboundSchema),
-    M.jsonErr(429, errors.ErrorResponse$inboundSchema, {
+    M.jsonErr([401, 429], errors.ErrorResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.fail("4XX"),

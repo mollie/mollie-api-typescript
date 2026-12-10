@@ -199,7 +199,7 @@ async function $do(
     | SDKValidationError
   >(
     M.nil(202, z.void()),
-    M.jsonErr([400, 403, 422, 429], errors.ErrorResponse$inboundSchema, {
+    M.jsonErr([400, 401, 403, 422, 429], errors.ErrorResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.fail("4XX"),
