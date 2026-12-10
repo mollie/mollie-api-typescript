@@ -197,7 +197,7 @@ async function $do(
     M.json(201, models.EntityInvoiceTemplate$inboundSchema, {
       ctype: "application/hal+json",
     }),
-    M.jsonErr([400, 403, 422, 429], errors.ErrorResponse$inboundSchema, {
+    M.jsonErr([400, 401, 403, 422, 429], errors.ErrorResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.fail("4XX"),

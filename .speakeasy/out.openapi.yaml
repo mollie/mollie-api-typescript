@@ -201,6 +201,8 @@ paths:
                     expires_in: 3600
                     token_type: bearer
                     scope: payments.read organizations.read
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -281,6 +283,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -478,6 +482,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -630,6 +636,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -729,6 +737,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -1548,6 +1558,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -2367,6 +2379,8 @@ paths:
                         type: application/hal+json
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -2446,6 +2460,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/overview/handling-errors
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: |-
             The request was made with a credential scoped to a single website profile. Use an organization-level
@@ -2579,6 +2595,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/overview/handling-errors
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: |-
             The request was made with a credential scoped to a single website profile. Use an organization-level
@@ -2774,6 +2792,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -2955,6 +2975,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -3123,6 +3145,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/get-open-settlement
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -3288,6 +3312,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/get-next-settlement
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -3441,6 +3467,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -3603,6 +3631,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -3768,6 +3798,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -4020,6 +4052,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -5054,6 +5088,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -5162,6 +5198,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -5493,6 +5531,8 @@ paths:
                         type: application/hal+json
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -5590,6 +5630,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -5690,6 +5732,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -5804,6 +5848,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -5978,6 +6024,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -6086,6 +6134,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Profile limit has been reached for demo accounts.
           content:
@@ -6281,6 +6331,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -6356,6 +6408,8 @@ paths:
               examples:
                 get-profile-200-1:
                   $ref: '#/components/examples/get-profile'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '410':
@@ -6575,6 +6629,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: This profile cannot be edited because it belongs to a demo account.
           content:
@@ -6701,6 +6757,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '410':
@@ -6827,6 +6885,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -6915,6 +6975,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -7047,6 +7109,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -7254,6 +7318,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/list-capabilities
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -7394,6 +7460,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -7612,6 +7680,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/v2/partners-api/get-client
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -7706,6 +7776,8 @@ paths:
                   value:
                     taxSchemeId: null
                     invoiceTemplateId: null
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -7785,6 +7857,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/errors
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -7980,6 +8054,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -8122,6 +8198,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/create-webhook
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: The request contains issues. For example, if the URL is missing.
           content:
@@ -8287,6 +8365,8 @@ paths:
                         type: application/hal+json
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -8405,6 +8485,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/get-webhook
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -8525,6 +8607,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/get-webhook
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -8589,6 +8673,8 @@ paths:
       responses:
         '204':
           description: No content.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -8660,6 +8746,8 @@ paths:
       responses:
         '202':
           description: Accepted.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -8782,6 +8870,8 @@ paths:
                       entity:
                         href: /v2/payment-links/pl_qng5gbbv8NAZ5gpM5ZYgx
                         type: application/hal+json
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -8866,6 +8956,8 @@ paths:
                       customer_id: 9876
                     createdAt: '2025-05-01T10:00:00+00:00'
                     mode: live
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: The request contains issues. For example, if the amount is missing.
           content:
@@ -9029,6 +9121,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -9105,6 +9199,8 @@ paths:
                     createdAt: '2025-05-01T10:00:00+00:00'
                     executedAt: '2025-05-01T10:05:00+00:00'
                     mode: live
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -9191,6 +9287,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/errors
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9352,6 +9450,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/list-invoice-templates
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9434,6 +9534,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/get-invoice-template
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9500,6 +9602,8 @@ paths:
       responses:
         '204':
           description: The invoice template has been successfully updated. The response body is empty.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9582,6 +9686,8 @@ paths:
       responses:
         '204':
           description: The invoice template has been successfully deleted. The response body is empty.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9688,6 +9794,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/errors
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9852,6 +9960,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/list-tax-schemes
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9933,6 +10043,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/get-tax-scheme
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -9999,6 +10111,8 @@ paths:
       responses:
         '204':
           description: The tax scheme has been successfully updated. The response body is empty.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -10087,6 +10201,8 @@ paths:
       responses:
         '204':
           description: The tax scheme has been successfully deleted. The response body is empty.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible to use Connect Billing.
           content:
@@ -10702,6 +10818,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: |-
             The request contains issues. For example, if a payment description is
@@ -12964,6 +13082,8 @@ paths:
                         type: application/hal+json
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -13181,6 +13301,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -13404,6 +13526,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -13542,6 +13666,8 @@ paths:
               examples:
                 cancel-payment-200-1:
                   $ref: '#/components/examples/cancel-payment'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -13644,6 +13770,8 @@ paths:
       responses:
         '202':
           description: The request was accepted and will be processed asynchronously.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -13822,6 +13950,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -13874,6 +14004,8 @@ paths:
               examples:
                 get-unmatched-credit-transfer-200-1:
                   $ref: '#/components/examples/get-unmatched-credit-transfer'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -13933,6 +14065,8 @@ paths:
               examples:
                 match-unmatched-credit-transfer-201-1:
                   $ref: '#/components/examples/match-unmatched-credit-transfer'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -14005,6 +14139,8 @@ paths:
               examples:
                 return-unmatched-credit-transfer-201-1:
                   $ref: '#/components/examples/return-unmatched-credit-transfer'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -14184,6 +14320,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: The request contains issues.
           content:
@@ -14340,6 +14478,8 @@ paths:
               examples:
                 get-session-200-1:
                   $ref: '#/components/examples/get-session'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -14877,6 +15017,8 @@ paths:
                   documentation:
                     href: ...
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -16078,6 +16220,8 @@ paths:
                   documentation:
                     href: ...
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -16210,6 +16354,8 @@ paths:
                   documentation:
                     href: ...
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -16363,6 +16509,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -16455,6 +16603,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -16578,6 +16728,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -16667,6 +16819,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -16802,6 +16956,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '409':
@@ -17024,6 +17180,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -17120,6 +17278,8 @@ paths:
               examples:
                 get-refund-200-1:
                   $ref: '#/components/examples/get-refund'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
           description: No item with this ID exists, or the refund was canceled.
@@ -17201,6 +17361,8 @@ paths:
       responses:
         '204':
           description: An empty response if the refund was successfully canceled.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -17366,6 +17528,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -17613,6 +17777,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -17756,6 +17922,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -18122,6 +18290,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -18241,6 +18411,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -18462,6 +18634,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -18588,6 +18762,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -18733,6 +18909,8 @@ paths:
                     domainName: pay.example.org
                     displayName: Chuck Norris's Store
                     signature: 308006092a864886f7...8cc030ad3000000000000
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: The request contains issues. For example, if the validation URL is missing.
           content:
@@ -19113,6 +19291,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -19413,6 +19593,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -19486,6 +19668,8 @@ paths:
               examples:
                 get-payment-link-200-1:
                   $ref: '#/components/examples/get-payment-link'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -19637,6 +19821,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -19723,6 +19909,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -19874,6 +20062,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -20060,6 +20250,8 @@ paths:
                       next: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -20145,6 +20337,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -20259,6 +20453,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/reference/terminals-request-pairing-code
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: Your organization is not eligible for terminal pairing codes. Complete onboarding, then try again.
           content:
@@ -20440,6 +20636,8 @@ paths:
                     type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-readme:
@@ -20528,6 +20726,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/reference/terminals-get-pairing-code
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -20599,6 +20799,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/reference/terminals-revoke-pairing-code
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -20746,6 +20948,8 @@ paths:
                     type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -20959,6 +21163,8 @@ paths:
                     type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -21224,6 +21430,8 @@ paths:
                       documentation:
                         href: https://docs.mollie.com/reference/v2/disputes-api/get-dispute
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -21367,6 +21575,8 @@ paths:
                     type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -21492,19 +21702,7 @@ paths:
                     href: https://docs.mollie.com/errors
                     type: text/html
         '401':
-          description: The request is not authenticated.
-          content:
-            application/hal+json:
-              schema:
-                $ref: '#/components/schemas/error-response'
-              example:
-                status: 401
-                title: Unauthorized
-                detail: Missing authentication, or failed to authenticate.
-                _links:
-                  documentation:
-                    href: https://docs.mollie.com/errors
-                    type: text/html
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: The access token does not have the required scope.
           content:
@@ -21694,19 +21892,7 @@ paths:
                     href: https://docs.mollie.com/errors
                     type: text/html
         '401':
-          description: The request is not authenticated.
-          content:
-            application/hal+json:
-              schema:
-                $ref: '#/components/schemas/error-response'
-              example:
-                status: 401
-                title: Unauthorized
-                detail: Missing authentication, or failed to authenticate.
-                _links:
-                  documentation:
-                    href: https://docs.mollie.com/errors
-                    type: text/html
+          $ref: '#/components/responses/401-unauthorized'
         '403':
           description: The access token does not have the required scope.
           content:
@@ -21863,6 +22049,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/reference/v2/disputes-api/get-defense
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -21988,6 +22176,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/reference/v2/files-api/list-files
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -22107,6 +22297,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/errors
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '413':
           description: File size exceeds the maximum limit.
           content:
@@ -22279,6 +22471,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/reference/v2/files-api/get-file
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -22343,6 +22537,8 @@ paths:
                       payment:
                         href: ...
                         type: application/hal+json
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -22515,6 +22711,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -22593,6 +22791,8 @@ paths:
                       payment:
                         href: ...
                         type: application/hal+json
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -22649,6 +22849,8 @@ paths:
               examples:
                 create-customer-201-1:
                   $ref: '#/components/examples/get-customer'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -22802,6 +23004,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -22881,6 +23085,8 @@ paths:
               examples:
                 get-customer-200-1:
                   $ref: '#/components/examples/get-customer'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -23006,6 +23212,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -23094,6 +23302,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -23685,6 +23895,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: |-
             The request contains issues. For example, if a payment description is
@@ -25951,6 +26163,8 @@ paths:
                         type: application/hal+json
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -26063,6 +26277,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -26255,6 +26471,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -26341,6 +26559,8 @@ paths:
               examples:
                 get-mandate-200-1:
                   $ref: '#/components/examples/get-mandate'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -26417,6 +26637,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -26525,6 +26747,8 @@ paths:
               examples:
                 get-subscription-200-1:
                   $ref: '#/components/examples/get-subscription'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -26726,6 +26950,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -26811,6 +27037,8 @@ paths:
               examples:
                 get-subscription-200-1:
                   $ref: '#/components/examples/get-subscription'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -27031,6 +27259,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -27177,6 +27407,8 @@ paths:
                       documentation:
                         href: ...
                         type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -27352,6 +27584,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -29545,6 +29779,8 @@ paths:
                         type: application/hal+json
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -29677,6 +29913,8 @@ paths:
                   documentation:
                     href: ...
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -29910,6 +30148,8 @@ paths:
                   previous: null
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -30042,6 +30282,8 @@ paths:
                   documentation:
                     href: ...
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -30187,6 +30429,8 @@ paths:
                   documentation:
                     href: ...
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -30293,6 +30537,8 @@ paths:
       responses:
         '204':
           description: An empty response.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -30480,6 +30726,8 @@ paths:
                   documentation:
                     href: https://docs.mollie.com/overview/handling-errors
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '409':
           description: |-
             Your organization already has a business account with this name, or a request with the same
@@ -30672,6 +30920,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -30753,6 +31003,8 @@ paths:
               examples:
                 get-business-account-200:
                   $ref: '#/components/examples/get-business-account'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -30929,6 +31181,8 @@ paths:
                           createdAt: '2025-02-26T10:30:00+00:00'
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -31041,6 +31295,8 @@ paths:
                         value: '5250.00'
                     processedAt: '2025-02-26T10:30:00+00:00'
                     createdAt: '2025-02-26T10:30:00+00:00'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -31174,6 +31430,8 @@ paths:
               examples:
                 create-transfer-201:
                   $ref: '#/components/examples/create-transfer'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: |-
             The request contains issues. For example, if the transfer amount is
@@ -31411,6 +31669,8 @@ paths:
                       - status: processed
                         createdAt: '2025-01-01T12:00:03+00:00'
                     createdAt: '2025-01-01T12:00:00+00:00'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -31547,6 +31807,8 @@ paths:
                     verificationResult:
                       outcome: not-available
                     createdAt: '2025-01-01T12:00:00+00:00'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: |-
             The request contains issues. For example, if the creditor bank account
@@ -31725,6 +31987,8 @@ paths:
                   documentation:
                     href: ...
                     type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: The request contains a field with an invalid value. For example, if the creditor IBAN is invalid.
           content:
@@ -31878,6 +32142,8 @@ paths:
                         type: text/html
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -31944,6 +32210,8 @@ paths:
                   $ref: '#/components/examples/draft-transfer-approved'
                 declined-by-initiator-draft-transfer:
                   $ref: '#/components/examples/draft-transfer-declined-by-initiator'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -32005,6 +32273,8 @@ paths:
               examples:
                 cancel-draft-transfer-200:
                   $ref: '#/components/examples/draft-transfer-declined'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '422':
@@ -32108,6 +32378,8 @@ paths:
               examples:
                 create-payout-201:
                   $ref: '#/components/examples/payout-requested'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '422':
           description: The request contains issues. For example, the `balanceId` is invalid or the balance has insufficient funds.
           content:
@@ -32268,6 +32540,8 @@ paths:
                   $ref: '#/components/examples/list-payouts-200'
         '400':
           $ref: '#/components/responses/400-invalid-list-request'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '429':
           $ref: '#/components/responses/429-rate-limit'
       x-speakeasy-pagination:
@@ -32344,6 +32618,8 @@ paths:
                   $ref: '#/components/examples/payout-completed'
                 get-payout-200-failed:
                   $ref: '#/components/examples/payout-failed'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '429':
@@ -32415,6 +32691,8 @@ paths:
               examples:
                 cancel-payout-200:
                   $ref: '#/components/examples/payout-canceled'
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
         '404':
           $ref: '#/components/responses/404-invalid-id'
         '409':
@@ -32522,6 +32800,20 @@ components:
             status: 429
             title: Too Many Requests
             detail: You have exceeded the rate limit. Please slow down your requests.
+            _links:
+              documentation:
+                href: https://docs.mollie.com/overview/handling-errors
+                type: text/html
+    401-unauthorized:
+      description: The request is not authenticated.
+      content:
+        application/hal+json:
+          schema:
+            $ref: '#/components/schemas/error-response'
+          example:
+            status: 401
+            title: Unauthorized Request
+            detail: Missing authentication, or failed to authenticate.
             _links:
               documentation:
                 href: https://docs.mollie.com/overview/handling-errors

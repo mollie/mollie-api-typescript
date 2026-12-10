@@ -209,7 +209,7 @@ async function $do(
     M.json(201, models.BusinessAccountResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
-    M.jsonErr([400, 409, 422, 429], errors.ErrorResponse$inboundSchema, {
+    M.jsonErr([400, 401, 409, 422, 429], errors.ErrorResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.fail("4XX"),
