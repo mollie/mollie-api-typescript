@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 76982daf-49ff-4801-baec-ca0febb15538
 management:
-  docChecksum: 0cccf054b62183a3190aa2329c5e7687
+  docChecksum: 9c4a14c995a3d37b940bed69ec3ffc07
   docVersion: 1.0.0
   speakeasyVersion: 1.814.2
   generationVersion: 2.970.2
-  releaseVersion: 1.13.2
-  configChecksum: a2d23124dd14b9004fd7882d49fa72cb
+  releaseVersion: 1.13.3
+  configChecksum: a902012a0fab421a0ee7f1fd6b84ce12
   repoURL: https://github.com/mollie/mollie-api-typescript.git
   installationURL: https://github.com/mollie/mollie-api-typescript
   published: true
 persistentEdits:
-  generation_id: 175b98ca-dfcb-4679-9420-3716a06dcc18
-  pristine_commit_hash: 4cbb0d3f9424fae980bc8ff1f89315aa1059ffeb
-  pristine_tree_hash: 24850e964c112b3d923977623683d2934091cf09
+  generation_id: 7f2641dc-d9e8-4909-b847-f0164d1d1338
+  pristine_commit_hash: 29c0b65dc4cc43831f03fd723129ffdc363e80d6
+  pristine_tree_hash: a4af369ae97ec81cd331711c09e12365bccfda46
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1571,8 +1571,8 @@ trackedFiles:
     pristine_git_object: a4478a6206fa66e4d4c9ff367f3f10cc696a0247
   docs/models/methodresponse.md:
     id: bed07a6e5fab
-    last_write_checksum: sha1:cf60497009c4ec9bd40cbf355af44a9feb795ac3
-    pristine_git_object: c266c747019490f4658840b30e6f210484c3a848
+    last_write_checksum: sha1:229ef12f0b58c2ae09e87b76d57a3f0e1e35a4fe
+    pristine_git_object: 53d7ad225a145f3b846084d9645dc557653b8574
   docs/models/methodstatus.md:
     id: 4c77ec67348a
     last_write_checksum: sha1:55cf9ffb518708a195900820d480ff8ca215bc57
@@ -4303,12 +4303,12 @@ trackedFiles:
     pristine_git_object: e1171773b572d8ba64c299bd51728aa399e279c0
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:51c2740ec0290e44e55ed90521ca85e4bdf0ca59
-    pristine_git_object: 435c74a2ef14dc18d7a9f75c16973c2ca854ef7f
+    last_write_checksum: sha1:53274377aa71084e792e5ae2faab746f38fc6962
+    pristine_git_object: 3f9edefd13a79109758ed4d4b38e1fe150025d03
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:839ff530212330d239d68bd8a7eeee417a8bf3b6
-    pristine_git_object: b1a8d9e30c3a2f58dbc522ee361d3ab7d9dd78f5
+    last_write_checksum: sha1:b62fec6597ec3244dbf2f40bd5de848c85a6d73d
+    pristine_git_object: 8963429cd2398de2192c8cb6d7d845c42afa190f
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:9c549ca676523723d1e1a5513f6cc441c1da0e78
@@ -4947,8 +4947,8 @@ trackedFiles:
     pristine_git_object: 42d9739ab67c2fec0689f83777ffa5e1f875e5d5
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:bd829773eaa388f1941201f8ba95500abf091e91
-    pristine_git_object: b9e9b28a31b6c6713fc05be462d3b76160723341
+    last_write_checksum: sha1:4d7239fa38c6541e8945450368cae2af22bb8e4c
+    pristine_git_object: 6533a3ec1ed0749075c6d39233ab9771c639741f
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:9f7ceed155e986b115a171e9ff645533307619c6
@@ -6246,8 +6246,8 @@ trackedFiles:
     pristine_git_object: 755024cfe547402a5979989819fccded8684993d
   src/models/methodresponse.ts:
     id: 5adb47d106f5
-    last_write_checksum: sha1:e851114a4974d0bf00117c16bb88c3bd3b460483
-    pristine_git_object: 3c7e5934f68b1d7eba1a10b8dc16a9764ff49e8e
+    last_write_checksum: sha1:575317f7d5657cf72cffa2410caaff9527bdb26a
+    pristine_git_object: 0f866b3eea2cfccd9edcb6d361e98fc4891bfa4f
   src/models/methodstatus.ts:
     id: 9667ee8b6f81
     last_write_checksum: sha1:4579dfa706a0e23d98cf9872338b7333aacb5035
@@ -13889,157 +13889,17 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `client.oauth.generate()`:  `error.status[401]` **Added**
-  * `client.oauth.revoke()`:  `error.status[401]` **Added**
-  * `client.balances.list()`:  `error.status[401]` **Added**
-  * `client.balances.get()`:  `error.status[401]` **Added**
-  * `client.balances.getPrimary()`:  `error.status[401]` **Added**
-  * `client.balances.getReport()`:  `error.status[401]` **Added**
-  * `client.balances.listTransactions()`:  `error.status[401]` **Added**
-  * `client.reports.create()`:  `error.status[401]` **Added**
-  * `client.reports.get()`:  `error.status[401]` **Added**
-  * `client.settlements.list()`:  `error.status[401]` **Added**
-  * `client.settlements.get()`:  `error.status[401]` **Added**
-  * `client.settlements.getOpen()`:  `error.status[401]` **Added**
-  * `client.settlements.getNext()`:  `error.status[401]` **Added**
-  * `client.settlements.listPayments()`:  `error.status[401]` **Added**
-  * `client.settlements.listCaptures()`:  `error.status[401]` **Added**
-  * `client.settlements.listRefunds()`:  `error.status[401]` **Added**
-  * `client.settlements.listChargebacks()`:  `error.status[401]` **Added**
-  * `client.invoices.list()`:  `error.status[401]` **Added**
-  * `client.invoices.get()`:  `error.status[401]` **Added**
-  * `client.permissions.list()`:  `error.status[401]` **Added**
-  * `client.permissions.get()`:  `error.status[401]` **Added**
-  * `client.organizations.get()`:  `error.status[401]` **Added**
-  * `client.organizations.getCurrent()`:  `error.status[401]` **Added**
-  * `client.organizations.getPartner()`:  `error.status[401]` **Added**
-  * `client.profiles.create()`:  `error.status[401]` **Added**
-  * `client.profiles.list()`:  `error.status[401]` **Added**
-  * `client.profiles.get()`:  `error.status[401]` **Added**
-  * `client.profiles.update()`:  `error.status[401]` **Added**
-  * `client.profiles.delete()`:  `error.status[401]` **Added**
-  * `client.profiles.getCurrent()`:  `error.status[401]` **Added**
-  * `client.onboarding.get()`:  `error.status[401]` **Added**
-  * `client.onboarding.submit()`:  `error.status[401]` **Added**
-  * `client.capabilities.list()`:  `error.status[401]` **Added**
-  * `client.clients.list()`:  `error.status[401]` **Added**
-  * `client.clients.get()`:  `error.status[401]` **Added**
-  * `client.clients.getBillingConfiguration()`:  `error.status[401]` **Added**
-  * `client.clients.updateBillingConfiguration()`:  `error.status[401]` **Added**
-  * `client.clientLinks.create()`:  `error.status[401]` **Added**
-  * `client.webhooks.create()`:  `error.status[401]` **Added**
-  * `client.webhooks.list()`:  `error.status[401]` **Added**
-  * `client.webhooks.update()`:  `error.status[401]` **Added**
-  * `client.webhooks.get()`:  `error.status[401]` **Added**
-  * `client.webhooks.delete()`:  `error.status[401]` **Added**
-  * `client.webhooks.test()`:  `error.status[401]` **Added**
-  * `client.webhookEvents.get()`:  `error.status[401]` **Added**
-  * `client.balanceTransfers.create()`:  `error.status[401]` **Added**
-  * `client.balanceTransfers.list()`:  `error.status[401]` **Added**
-  * `client.balanceTransfers.get()`:  `error.status[401]` **Added**
-  * `client.invoiceTemplates.create()`:  `error.status[401]` **Added**
-  * `client.invoiceTemplates.list()`:  `error.status[401]` **Added**
-  * `client.invoiceTemplates.get()`:  `error.status[401]` **Added**
-  * `client.invoiceTemplates.update()`:  `error.status[401]` **Added**
-  * `client.invoiceTemplates.delete()`:  `error.status[401]` **Added**
-  * `client.taxSchemes.create()`:  `error.status[401]` **Added**
-  * `client.taxSchemes.list()`:  `error.status[401]` **Added**
-  * `client.taxSchemes.get()`:  `error.status[401]` **Added**
-  * `client.taxSchemes.update()`:  `error.status[401]` **Added**
-  * `client.taxSchemes.delete()`:  `error.status[401]` **Added**
-  * `client.payments.create()`:  `error.status[401]` **Added**
-  * `client.payments.list()`:  `error.status[401]` **Added**
-  * `client.payments.get()`:  `error.status[401]` **Added**
-  * `client.payments.update()`:  `error.status[401]` **Added**
-  * `client.payments.cancel()`:  `error.status[401]` **Added**
-  * `client.payments.releaseAuthorization()`:  `error.status[401]` **Added**
-  * `client.unmatchedCreditTransfers.list()`:  `error.status[401]` **Added**
-  * `client.unmatchedCreditTransfers.get()`:  `error.status[401]` **Added**
-  * `client.unmatchedCreditTransfers.match()`:  `error.status[401]` **Added**
-  * `client.unmatchedCreditTransfers.return()`:  `error.status[401]` **Added**
-  * `client.checkoutSessions.create()`:  `error.status[401]` **Added**
-  * `client.checkoutSessions.get()`:  `error.status[401]` **Added**
-  * `client.methods.list()`:  `error.status[401]` **Added**
-  * `client.methods.all()`:  `error.status[401]` **Added**
-  * `client.methods.get()`:  `error.status[401]` **Added**
-  * `client.methods.enable()`:  `error.status[401]` **Added**
-  * `client.methods.disable()`:  `error.status[401]` **Added**
-  * `client.methods.enableIssuer()`:  `error.status[401]` **Added**
-  * `client.methods.disableIssuer()`:  `error.status[401]` **Added**
-  * `client.refunds.create()`:  `error.status[401]` **Added**
-  * `client.refunds.list()`:  `error.status[401]` **Added**
-  * `client.refunds.get()`:  `error.status[401]` **Added**
-  * `client.refunds.cancel()`:  `error.status[401]` **Added**
-  * `client.refunds.all()`:  `error.status[401]` **Added**
-  * `client.chargebacks.list()`:  `error.status[401]` **Added**
-  * `client.chargebacks.get()`:  `error.status[401]` **Added**
-  * `client.chargebacks.all()`:  `error.status[401]` **Added**
-  * `client.captures.create()`:  `error.status[401]` **Added**
-  * `client.captures.list()`:  `error.status[401]` **Added**
-  * `client.captures.get()`:  `error.status[401]` **Added**
-  * `client.wallets.requestApplePaySession()`:  `error.status[401]` **Added**
-  * `client.paymentLinks.create()`:  `error.status[401]` **Added**
-  * `client.paymentLinks.list()`:  `error.status[401]` **Added**
-  * `client.paymentLinks.get()`:  `error.status[401]` **Added**
-  * `client.paymentLinks.update()`:  `error.status[401]` **Added**
-  * `client.paymentLinks.delete()`:  `error.status[401]` **Added**
-  * `client.paymentLinks.listPayments()`:  `error.status[401]` **Added**
-  * `client.terminals.list()`:  `error.status[401]` **Added**
-  * `client.terminals.get()`:  `error.status[401]` **Added**
-  * `client.terminals.terminalsRequestPairingCode()`:  `error.status[401]` **Added**
-  * `client.terminals.terminalsListPairingCodes()`:  `error.status[401]` **Added**
-  * `client.terminals.terminalsGetPairingCode()`:  `error.status[401]` **Added**
-  * `client.terminals.terminalsRevokePairingCode()`:  `error.status[401]` **Added**
-  * `client.disputes.listForPayment()`:  `error.status[401]` **Added**
-  * `client.disputes.list()`:  `error.status[401]` **Added**
-  * `client.disputes.get()`:  `error.status[401]` **Added**
-  * `client.disputes.listDefenses()`:  `error.status[401]` **Added**
-  * `client.disputes.getDefense()`:  `error.status[401]` **Added**
-  * `client.files.list()`:  `error.status[401]` **Added**
-  * `client.files.upload()`:  `error.status[401]` **Added**
-  * `client.files.get()`:  `error.status[401]` **Added**
-  * `client.delayedRouting.create()`:  `error.status[401]` **Added**
-  * `client.delayedRouting.list()`:  `error.status[401]` **Added**
-  * `client.delayedRouting.get()`:  `error.status[401]` **Added**
-  * `client.customers.create()`:  `error.status[401]` **Added**
-  * `client.customers.list()`:  `error.status[401]` **Added**
-  * `client.customers.get()`:  `error.status[401]` **Added**
-  * `client.customers.update()`:  `error.status[401]` **Added**
-  * `client.customers.delete()`:  `error.status[401]` **Added**
-  * `client.customers.createPayment()`:  `error.status[401]` **Added**
-  * `client.customers.listPayments()`:  `error.status[401]` **Added**
-  * `client.mandates.create()`:  `error.status[401]` **Added**
-  * `client.mandates.list()`:  `error.status[401]` **Added**
-  * `client.mandates.get()`:  `error.status[401]` **Added**
-  * `client.mandates.revoke()`:  `error.status[401]` **Added**
-  * `client.subscriptions.create()`:  `error.status[401]` **Added**
-  * `client.subscriptions.list()`:  `error.status[401]` **Added**
-  * `client.subscriptions.get()`:  `error.status[401]` **Added**
-  * `client.subscriptions.update()`:  `error.status[401]` **Added**
-  * `client.subscriptions.cancel()`:  `error.status[401]` **Added**
-  * `client.subscriptions.all()`:  `error.status[401]` **Added**
-  * `client.subscriptions.listPayments()`:  `error.status[401]` **Added**
-  * `client.salesInvoices.create()`:  `error.status[401]` **Added**
-  * `client.salesInvoices.list()`:  `error.status[401]` **Added**
-  * `client.salesInvoices.get()`:  `error.status[401]` **Added**
-  * `client.salesInvoices.update()`:  `error.status[401]` **Added**
-  * `client.salesInvoices.delete()`:  `error.status[401]` **Added**
-  * `client.accounts.createAccount()`:  `error.status[401]` **Added**
-  * `client.accounts.listAccounts()`:  `error.status[401]` **Added**
-  * `client.accounts.getAccount()`:  `error.status[401]` **Added**
-  * `client.accounts.list()`:  `error.status[401]` **Added**
-  * `client.accounts.get()`:  `error.status[401]` **Added**
-  * `client.transfers.create()`:  `error.status[401]` **Added**
-  * `client.transfers.get()`:  `error.status[401]` **Added**
-  * `client.verifyPayee.create()`:  `error.status[401]` **Added**
-  * `client.draftTransfers.create()`:  `error.status[401]` **Added**
-  * `client.draftTransfers.list()`:  `error.status[401]` **Added**
-  * `client.draftTransfers.get()`:  `error.status[401]` **Added**
-  * `client.draftTransfers.cancel()`:  `error.status[401]` **Added**
-  * `client.payouts.create()`:  `error.status[401]` **Added**
-  * `client.payouts.list()`:  `error.status[401]` **Added**
-  * `client.payouts.get()`:  `error.status[401]` **Added**
-  * `client.payouts.cancel()`:  `error.status[401]` **Added**
+  * `client.settlements.listPayments()`:  `response.Embedded.payments[].method` **Changed**
+  * `client.webhookEvents.get()`:  `response.Embedded.entity.union(payment-response).method` **Changed**
+  * `client.payments.create()`:  `response.method` **Changed**
+  * `client.payments.list()`:  `response.Embedded.payments[].method` **Changed**
+  * `client.payments.get()`:  `response.method` **Changed**
+  * `client.payments.update()`:  `response.method` **Changed**
+  * `client.payments.cancel()`:  `response.method` **Changed**
+  * `client.paymentLinks.listPayments()`:  `response.Embedded.payments[].method` **Changed**
+  * `client.customers.createPayment()`:  `response.method` **Changed**
+  * `client.customers.listPayments()`:  `response.Embedded.payments[].method` **Changed**
+  * `client.subscriptions.listPayments()`:  `response.Embedded.payments[].method` **Changed**
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

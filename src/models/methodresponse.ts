@@ -46,6 +46,10 @@ export const MethodResponse = {
   Voucher: "voucher",
   Wero: "wero",
   /**
+   * No longer available
+   */
+  Giropay: "giropay",
+  /**
    * Deprecated, use 'klarna' instead
    */
   Klarnapaylater: "klarnapaylater",
@@ -61,6 +65,10 @@ export const MethodResponse = {
    * No longer available
    */
   Payconiq: "payconiq",
+  /**
+   * No longer available
+   */
+  Sofort: "sofort",
 } as const;
 export type MethodResponse = OpenEnum<typeof MethodResponse>;
 

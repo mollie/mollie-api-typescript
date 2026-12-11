@@ -48037,15 +48037,19 @@ components:
         - vipps
         - voucher
         - wero
+        - giropay
         - klarnapaylater
         - klarnapaynow
         - klarnasliceit
         - payconiq
+        - sofort
       x-speakeasy-enum-descriptions:
+        giropay: No longer available
         klarnapaylater: Deprecated, use 'klarna' instead
         klarnapaynow: Deprecated, use 'klarna' instead
         klarnasliceit: Deprecated, use 'klarna' instead
         payconiq: No longer available
+        sofort: No longer available
       x-speakeasy-unknown-values: allow
     entity-capture-response:
       type: object
