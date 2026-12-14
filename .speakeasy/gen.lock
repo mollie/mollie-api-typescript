@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 76982daf-49ff-4801-baec-ca0febb15538
 management:
-  docChecksum: 9c4a14c995a3d37b940bed69ec3ffc07
+  docChecksum: 2cd8e82c9c2cbc9faffe47a4949638ba
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.2
-  generationVersion: 2.970.2
-  releaseVersion: 1.13.3
-  configChecksum: a902012a0fab421a0ee7f1fd6b84ce12
+  speakeasyVersion: 1.814.3
+  generationVersion: 2.973.1
+  releaseVersion: 1.13.4
+  configChecksum: 1b9b85777ca32901125b4e1048381730
   repoURL: https://github.com/mollie/mollie-api-typescript.git
   installationURL: https://github.com/mollie/mollie-api-typescript
   published: true
 persistentEdits:
-  generation_id: 7f2641dc-d9e8-4909-b847-f0164d1d1338
-  pristine_commit_hash: 29c0b65dc4cc43831f03fd723129ffdc363e80d6
-  pristine_tree_hash: a4af369ae97ec81cd331711c09e12365bccfda46
+  generation_id: 882ae580-15fc-4543-ad7e-7cadfff6f23f
+  pristine_commit_hash: c258efe3c94f583494bc76f7e4d11441682a1ecd
+  pristine_tree_hash: 4c259d7f2e50ab378b3c3b1dd48bbf7be47e1c81
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -1259,8 +1259,8 @@ trackedFiles:
     pristine_git_object: ba85ce5b39379652ab77a4528e8d5c2c109800f6
   docs/models/listpaymentresponse.md:
     id: f3d4bb2c8ff9
-    last_write_checksum: sha1:1f76794f0d7652d2e8aa792fb1cc9c517f51e95b
-    pristine_git_object: 6bec0442ba8fb1da4ff3d3e8dc925814c0a88827
+    last_write_checksum: sha1:b1e441d6cbf0d25882d796bdc8615606a2af0283
+    pristine_git_object: 9585882939afc4ee462be3d33f080a08eb4e3701
   docs/models/listpaymentresponseamountcaptured.md:
     id: 780e0576bc50
     last_write_checksum: sha1:b80466efa54c563f412d5cf2c743ee6ba120f995
@@ -1407,8 +1407,8 @@ trackedFiles:
     pristine_git_object: 2d3c68dc5759392606a155acdc0b667526f7b464
   docs/models/listsettlementpaymentresponse.md:
     id: 24c08bbd7f37
-    last_write_checksum: sha1:06740e3ec6820c64e37cd3821f5bc5aba370e93d
-    pristine_git_object: c62506dc763ffce4ef22d9e8540a19731e1aad69
+    last_write_checksum: sha1:ec3d4421daa54c4d8e9fbe4a1bd958502cf917bc
+    pristine_git_object: 4bab5467bc60c6323d44251b8222de8f16a7b20c
   docs/models/listsettlementpaymentresponseamountcaptured.md:
     id: bd7534632d3a
     last_write_checksum: sha1:5e0d12276dab2467fb20e2606227a8de33721bcd
@@ -3367,8 +3367,8 @@ trackedFiles:
     pristine_git_object: bb2f7d6f5573e74836f4de3fdced3aafb572f791
   docs/models/paymentrequest.md:
     id: 0e4e917b7d33
-    last_write_checksum: sha1:9f050c5566eb7818b3164bef6fcfa309062438a8
-    pristine_git_object: f461e2f3334955a5ce98f94cc831e2c69f911a2b
+    last_write_checksum: sha1:406af998fa1e5c6bbb78de7d8d7a4b56b0278a43
+    pristine_git_object: f75621621d6e25b5c301f9aaa10f9362eceae362
   docs/models/paymentrequestapplicationfee.md:
     id: fceb80514e24
     last_write_checksum: sha1:150ed79ddf85641316e093b310e7819d59a9cc32
@@ -3383,8 +3383,8 @@ trackedFiles:
     pristine_git_object: 98f2a3a32de912adfb2b7e03a970a86661c451ee
   docs/models/paymentresponse.md:
     id: 735e1813b9a0
-    last_write_checksum: sha1:d17e0cda41c333e6dd46a57aa3ce51a57da6d39f
-    pristine_git_object: 5cf1f486d76e87fb0f138d5ec4af43071af96cac
+    last_write_checksum: sha1:07eb8a13f32331e96db4361e607005f51807dc2c
+    pristine_git_object: e6f76ee7747c5adf195bd9373c030270aa459107
   docs/models/paymentresponseamountcaptured.md:
     id: de97b7763ecf
     last_write_checksum: sha1:3be134f51dd9fa23bb9ad753461e3e44dc98751d
@@ -4303,12 +4303,12 @@ trackedFiles:
     pristine_git_object: e1171773b572d8ba64c299bd51728aa399e279c0
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:53274377aa71084e792e5ae2faab746f38fc6962
-    pristine_git_object: 3f9edefd13a79109758ed4d4b38e1fe150025d03
+    last_write_checksum: sha1:2916ad9fe3250359e9d920e8d33e4fd60a46f1ce
+    pristine_git_object: 3bb373a893b1067ad130ca7d546b20034aa1113f
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:b62fec6597ec3244dbf2f40bd5de848c85a6d73d
-    pristine_git_object: 8963429cd2398de2192c8cb6d7d845c42afa190f
+    last_write_checksum: sha1:5596c025d4d34640f33b038fa16be5fd856dc811
+    pristine_git_object: 10c12527b0361d9da058890428c7605aee0767cc
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:9c549ca676523723d1e1a5513f6cc441c1da0e78
@@ -4947,8 +4947,8 @@ trackedFiles:
     pristine_git_object: 42d9739ab67c2fec0689f83777ffa5e1f875e5d5
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:4d7239fa38c6541e8945450368cae2af22bb8e4c
-    pristine_git_object: 6533a3ec1ed0749075c6d39233ab9771c639741f
+    last_write_checksum: sha1:01d6c55397021855d1b0040f3b1e43117430cf4b
+    pristine_git_object: 19ceff53d140680a6df7eabb3ab7744fbcda864a
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:9f7ceed155e986b115a171e9ff645533307619c6
@@ -6142,8 +6142,8 @@ trackedFiles:
     pristine_git_object: 9dd44dd2f1fc83445ce1354e384b218492aafeb7
   src/models/listpaymentresponse.ts:
     id: cbe1ddfd74a5
-    last_write_checksum: sha1:d731949594e907bdc4b710448eec9e3add8d998f
-    pristine_git_object: 297d7bb3a00b83866620b3febc7695f1ea6750ee
+    last_write_checksum: sha1:db427c25280be386b7a7a2ff9e5c265649133497
+    pristine_git_object: 341cb5aad912aa59ef8897803990c12ab33cc73c
   src/models/listprofileresponse.ts:
     id: ebe4cd5cb357
     last_write_checksum: sha1:fdfa4cdadf27af8baf03b8dca494ac948dde2fc4
@@ -6170,8 +6170,8 @@ trackedFiles:
     pristine_git_object: b1e7290e00f5566dae6e660d5817617cb3d55c63
   src/models/listsettlementpaymentresponse.ts:
     id: 53abdd496217
-    last_write_checksum: sha1:ef952f834733bf9866b488a64445b3fb1ae93d69
-    pristine_git_object: 89f988ec1b08c86885fd340b0c6af0bef3dfcacc
+    last_write_checksum: sha1:829a6c86f7ab17aee70aa0b35ff9f88455daa220
+    pristine_git_object: 2e78bf91b4ed2049d780a5cab416a770dc360bd4
   src/models/listsettlementrefundresponse.ts:
     id: b39df3ccac20
     last_write_checksum: sha1:696fd8d8642bf6d54affdecf79b92224a6fc1d04
@@ -6978,12 +6978,12 @@ trackedFiles:
     pristine_git_object: 518b50a01f35b75025ec65812fd26333a2c60c90
   src/models/paymentrequest.ts:
     id: e77cad9043f2
-    last_write_checksum: sha1:48a5afb29976c56964415d7c8fd290f7af1a77a5
-    pristine_git_object: 5bab00ebb9a38dddbb798a8c22babf55a7c21f2a
+    last_write_checksum: sha1:f62889c716e642c5b4c272e311f6a8d869de02e9
+    pristine_git_object: d3b7300469c3a96bcf3a91c273614999fcacb033
   src/models/paymentresponse.ts:
     id: b8cdef722ed3
-    last_write_checksum: sha1:833c6c77f4fd5c75d22e3ac682c00486febe75af
-    pristine_git_object: d60df7b7999a212ded9579748110b3ff343f2d63
+    last_write_checksum: sha1:b7522382c8362901d126681ce22f5f8f99c8d73e
+    pristine_git_object: 153bd20e3859d523a2417626128624ddf380d5af
   src/models/payoutrequest.ts:
     id: 39795b6f75e2
     last_write_checksum: sha1:dac7dacc9096d7ce75b8b911014696697af4eabe
@@ -13887,19 +13887,7 @@ examples:
         "401":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `client.settlements.listPayments()`:  `response.Embedded.payments[].method` **Changed**
-  * `client.webhookEvents.get()`:  `response.Embedded.entity.union(payment-response).method` **Changed**
-  * `client.payments.create()`:  `response.method` **Changed**
-  * `client.payments.list()`:  `response.Embedded.payments[].method` **Changed**
-  * `client.payments.get()`:  `response.method` **Changed**
-  * `client.payments.update()`:  `response.method` **Changed**
-  * `client.payments.cancel()`:  `response.method` **Changed**
-  * `client.paymentLinks.listPayments()`:  `response.Embedded.payments[].method` **Changed**
-  * `client.customers.createPayment()`:  `response.method` **Changed**
-  * `client.customers.listPayments()`:  `response.Embedded.payments[].method` **Changed**
-  * `client.subscriptions.listPayments()`:  `response.Embedded.payments[].method` **Changed**
+releaseNotes: "## Typescript SDK Changes:\n* `client.settlements.listPayments()`:  `response.Embedded.payments[].customerId` **Changed** (Breaking ⚠️)\n* `client.webhookEvents.get()`:  `response.Embedded.entity.union(payment-response).customerId` **Changed** (Breaking ⚠️)\n* `client.payments.create()`: \n  *  `request.paymentRequest.customerId` **Changed**\n  *  `response.customerId` **Changed** (Breaking ⚠️)\n* `client.payments.list()`:  `response.Embedded.payments[].customerId` **Changed** (Breaking ⚠️)\n* `client.payments.get()`:  `response.customerId` **Changed** (Breaking ⚠️)\n* `client.payments.update()`:  `response.customerId` **Changed** (Breaking ⚠️)\n* `client.payments.cancel()`:  `response.customerId` **Changed** (Breaking ⚠️)\n* `client.paymentLinks.listPayments()`:  `response.Embedded.payments[].customerId` **Changed** (Breaking ⚠️)\n* `client.customers.createPayment()`: \n  *  `request.paymentRequest.customerId` **Changed**\n  *  `response.customerId` **Changed** (Breaking ⚠️)\n* `client.customers.listPayments()`:  `response.Embedded.payments[].customerId` **Changed** (Breaking ⚠️)\n* `client.subscriptions.listPayments()`:  `response.Embedded.payments[].customerId` **Changed** (Breaking ⚠️)\n"
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

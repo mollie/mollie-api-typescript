@@ -36200,10 +36200,9 @@ components:
             When creating recurring or stored cards payments, the ID of a specific [mandate](get-mandate) can be supplied to indicate which of
             the customer's accounts should be debited.
         customerId:
-          type:
-            - string
-            - 'null'
-          $ref: '#/components/schemas/customerToken'
+          oneOf:
+            - $ref: '#/components/schemas/customerToken'
+            - type: 'null'
           description: |-
             The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
             payments, but can also be used on regular payments to enable single-click payments.
@@ -44079,10 +44078,9 @@ components:
             When creating recurring or stored cards payments, the ID of a specific [mandate](get-mandate) can be supplied to indicate which of
             the customer's accounts should be debited.
         customerId:
-          type:
-            - string
-            - 'null'
-          $ref: '#/components/schemas/customerToken'
+          oneOf:
+            - $ref: '#/components/schemas/customerToken'
+            - type: 'null'
           description: |-
             The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
             payments, but can also be used on regular payments to enable single-click payments.
@@ -47085,10 +47083,9 @@ components:
             When creating recurring or stored cards payments, the ID of a specific [mandate](get-mandate) can be supplied to indicate which of
             the customer's accounts should be debited.
         customerId:
-          type:
-            - string
-            - 'null'
-          $ref: '#/components/schemas/customerToken'
+          oneOf:
+            - $ref: '#/components/schemas/customerToken'
+            - type: 'null'
           description: |-
             The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
             payments, but can also be used on regular payments to enable single-click payments.

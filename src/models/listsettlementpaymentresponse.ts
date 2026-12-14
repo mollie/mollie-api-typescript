@@ -629,7 +629,15 @@ export type ListSettlementPaymentResponse = {
    * the customer's accounts should be debited.
    */
   mandateId?: string | null | undefined;
-  customerId?: string | undefined;
+  /**
+   * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
+   *
+   * @remarks
+   * payments, but can also be used on regular payments to enable single-click payments.
+   *
+   * If `sequenceType` is set to `recurring`, this field is required.
+   */
+  customerId?: string | null | undefined;
   /**
    * The identifier referring to the [profile](get-profile) this entity belongs to.
    *
@@ -1061,7 +1069,7 @@ export const ListSettlementPaymentResponse$inboundSchema: z.ZodType<
     sequenceType: SequenceTypeResponse$inboundSchema,
     subscriptionId: z.nullable(z.string()).optional(),
     mandateId: z.nullable(z.string()).optional(),
-    customerId: z.string().optional(),
+    customerId: z.nullable(z.string()).optional(),
     profileId: z.string(),
     settlementId: z.nullable(z.string()).optional(),
     orderId: z.nullable(z.string()).optional(),
