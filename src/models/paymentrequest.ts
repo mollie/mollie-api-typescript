@@ -481,7 +481,15 @@ export type PaymentRequest = {
    * the customer's accounts should be debited.
    */
   mandateId?: string | null | undefined;
-  customerId?: string | undefined;
+  /**
+   * The ID of the [customer](get-customer) the payment is being created for. This is used primarily for recurring
+   *
+   * @remarks
+   * payments, but can also be used on regular payments to enable single-click payments.
+   *
+   * If `sequenceType` is set to `recurring`, this field is required.
+   */
+  customerId?: string | null | undefined;
   /**
    * The identifier referring to the [profile](get-profile) this entity belongs to.
    *
@@ -818,7 +826,7 @@ export type PaymentRequest$Outbound = {
   routing?: Array<EntityPaymentRoute$Outbound> | null | undefined;
   sequenceType?: string | undefined;
   mandateId?: string | null | undefined;
-  customerId?: string | undefined;
+  customerId?: string | null | undefined;
   profileId?: string | undefined;
   dueDate?: string | null | undefined;
   storeCredentials?: boolean | undefined;
@@ -872,7 +880,7 @@ export const PaymentRequest$outboundSchema: z.ZodType<
     routing: z.nullable(z.array(EntityPaymentRoute$outboundSchema)).optional(),
     sequenceType: SequenceType$outboundSchema.optional(),
     mandateId: z.nullable(z.string()).optional(),
-    customerId: z.string().optional(),
+    customerId: z.nullable(z.string()).optional(),
     profileId: z.string().optional(),
     dueDate: z.nullable(z.string()).optional(),
     storeCredentials: z.boolean().optional(),
