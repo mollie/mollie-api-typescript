@@ -32,12 +32,6 @@ import { Result } from "../types/fp.js";
  * Create Checkout Session
  *
  * @remarks
- * > 🚧 Beta feature
- * >
- * > This feature is currently in beta.
- * >
- * > The `shipping` and `requiredCustomerDetails` properties are still in private beta.
- *
  * Create a Checkout Session to start a checkout process with Mollie Components.
  *
  * If set, this operation will use one of {@link Security.apiKey}, {@link Security.advancedAccessToken}, or {@link Security.oAuth} from the global security.

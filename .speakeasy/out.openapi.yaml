@@ -14177,14 +14177,7 @@ paths:
             - sessions.write
         - oAuth:
             - sessions.write
-      description: |-
-        > 🚧 Beta feature
-        >
-        > This feature is currently in beta.
-        >
-        > The `shipping` and `requiredCustomerDetails` properties are still in private beta.
-
-        Create a Checkout Session to start a checkout process with Mollie Components.
+      description: Create a Checkout Session to start a checkout process with Mollie Components.
       requestBody:
         content:
           application/json:
@@ -14451,14 +14444,7 @@ paths:
     get:
       summary: Get Checkout Session
       x-speakeasy-name-override: get
-      description: |-
-        > 🚧 Beta feature
-        >
-        > This feature is currently in beta.
-        >
-        > The `shipping` and `requiredCustomerDetails` properties are still in private beta.
-
-        Retrieve a Checkout Session to view its details and status to inform your customers about the checkout process.
+      description: Retrieve a Checkout Session to view its details and status to inform your customers about the checkout process.
       tags:
         - Checkout Sessions API
       operationId: get-session
@@ -41111,7 +41097,8 @@ components:
           description: |-
             > 🚧 Private beta
             >
-            > This property is currently in private beta, and the final specification may still change.
+            > This feature of Mollie Components is in private beta. If you are interested in early access you can
+            > [reach out to us](mailto:mollie-components-beta@mollie.com).
 
             Declare which customer details should be collected during checkout. Mollie can collect these details for you
             with the Express Component and returns them on the Checkout Session's and payment's `billingAddress` and
@@ -41133,7 +41120,8 @@ components:
           description: |-
             > 🚧 Private beta
             >
-            > This property is currently in private beta, and the final specification may still change.
+            > This feature of Mollie Components is in private beta. If you are interested in early access you can
+            > [reach out to us](mailto:mollie-components-beta@mollie.com).
 
             Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
 
@@ -49834,7 +49822,8 @@ components:
           description: |-
             > 🚧 Private beta
             >
-            > This property is currently in private beta, and the final specification may still change.
+            > This feature of Mollie Components is in private beta. If you are interested in early access you can
+            > [reach out to us](mailto:mollie-components-beta@mollie.com).
 
             Declare which customer details should be collected during checkout. Mollie can collect these details for you
             with the Express Component and returns them on the Checkout Session's and payment's `billingAddress` and
@@ -49856,7 +49845,8 @@ components:
           description: |-
             > 🚧 Private beta
             >
-            > This property is currently in private beta, and the final specification may still change.
+            > This feature of Mollie Components is in private beta. If you are interested in early access you can
+            > [reach out to us](mailto:mollie-components-beta@mollie.com).
 
             Shipping information for the Checkout Session. Provide either `options` or `callbackUrl`, not both.
 
