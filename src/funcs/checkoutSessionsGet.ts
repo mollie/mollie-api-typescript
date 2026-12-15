@@ -31,12 +31,6 @@ import { Result } from "../types/fp.js";
  * Get Checkout Session
  *
  * @remarks
- * > 🚧 Beta feature
- * >
- * > This feature is currently in beta.
- * >
- * > The `shipping` and `requiredCustomerDetails` properties are still in private beta.
- *
  * Retrieve a Checkout Session to view its details and status to inform your customers about the checkout process.
  *
  * If set, this operation will use one of {@link Security.apiKey}, {@link Security.advancedAccessToken}, or {@link Security.oAuth} from the global security.
