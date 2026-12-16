@@ -33,8 +33,7 @@ import { Result } from "../types/fp.js";
  * @remarks
  * > 🚧 Beta feature
  * >
- * > This feature is currently in private beta, and the final specification may still change. To
- * > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+ * > This feature is currently in private beta, and the final specification may still change.
  *
  * Retrieve a single invoice template by its ID.
  *

@@ -506,7 +506,7 @@ run();
 
 ### Response
 
-**Promise\<[models.CaptureResponse](../../models/captureresponse.md)\>**
+**Promise\<[models.CaptureResponseEmbedded](../../models/captureresponseembedded.md)\>**
 
 ### Errors
 

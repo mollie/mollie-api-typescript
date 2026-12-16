@@ -33,8 +33,7 @@ import { Result } from "../types/fp.js";
  * @remarks
  * > 🚧 Beta feature
  * >
- * > This feature is currently in private beta, and the final specification may still change. To
- * > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+ * > This feature is currently in private beta, and the final specification may still change.
  *
  * Replace the VAT configuration of a tax scheme. The full `transactionFees` object is required again — this
  * endpoint does not merge partial updates into the existing configuration.

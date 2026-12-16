@@ -43,7 +43,7 @@ export class Chargebacks extends ClientSDK {
   async get(
     request: operations.GetChargebackRequest,
     options?: RequestOptions,
-  ): Promise<models.EntityChargeback> {
+  ): Promise<models.EntityChargebackEmbedded> {
     return unwrapAsync(chargebacksGet(
       this,
       request,

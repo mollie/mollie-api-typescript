@@ -32,6 +32,7 @@ import { Permissions } from "./permissions.lazy.js";
 import { Profiles } from "./profiles.lazy.js";
 import { Refunds } from "./refunds.lazy.js";
 import { Reports } from "./reports.lazy.js";
+import { ResellPricing } from "./resellpricing.lazy.js";
 import { SalesInvoices } from "./salesinvoices.lazy.js";
 import { Settlements } from "./settlements.lazy.js";
 import { Subscriptions } from "./subscriptions.lazy.js";
@@ -118,6 +119,11 @@ export class Client extends ClientSDK {
   private _balanceTransfers?: BalanceTransfers;
   get balanceTransfers(): BalanceTransfers {
     return (this._balanceTransfers ??= new BalanceTransfers(this._options));
+  }
+
+  private _resellPricing?: ResellPricing;
+  get resellPricing(): ResellPricing {
+    return (this._resellPricing ??= new ResellPricing(this._options));
   }
 
   private _invoiceTemplates?: InvoiceTemplates;

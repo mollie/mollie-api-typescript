@@ -1849,3 +1849,13 @@ Based on:
 - [typescript v1.13.5] .
 ### Releases
 - [NPM v1.13.5] https://www.npmjs.com/package/mollie-api-typescript/v/1.13.5 - .
+
+## 2026-12-16 10:10:57
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.814.4 (2.973.3) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [typescript v1.13.6] .
+### Releases
+- [NPM v1.13.6] https://www.npmjs.com/package/mollie-api-typescript/v/1.13.6 - .

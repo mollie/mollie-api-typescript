@@ -1,0 +1,34 @@
+# EntityProductVariant
+
+Identifies exactly which product a pricing rate relates to, so you can build pricing logic around the product
+itself instead of relying on naming conventions.
+
+## Example Usage
+
+```typescript
+import { EntityProductVariant } from "mollie-api-typescript/models";
+
+let value: EntityProductVariant = {
+  resource: "product-variant",
+  id: "bvar_F7HzswwWiPa7BdUhzehoH",
+  description: "Cards - Online - European Visa Consumer Debit",
+  type: "payment-method",
+  taxCategory: "transaction-fees",
+  dimensions: {
+    "paymentMethod": "cards",
+    "channel": "online",
+    "transactionType": "payment",
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                    | Type                                                                                                                                                     | Required                                                                                                                                                 | Description                                                                                                                                              | Example                                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resource`                                                                                                                                               | *string*                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | Indicates the response contains a product variant object. Will always contain `product-variant`.                                                         | product-variant                                                                                                                                          |
+| `id`                                                                                                                                                     | *string*                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | The identifier uniquely referring to this product variant. Example: `bvar_F7HzswwWiPa7BdUhzehoH`.                                                        | bvar_F7HzswwWiPa7BdUhzehoH                                                                                                                               |
+| `description`                                                                                                                                            | *string*                                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | A human-readable description of the product variant.                                                                                                     | Cards - Online - European Visa Consumer Debit                                                                                                            |
+| `type`                                                                                                                                                   | [models.ProductVariantType](../models/productvarianttype.md)                                                                                             | :heavy_check_mark:                                                                                                                                       | Determines how this product variant's `dimensions` are structured.                                                                                       | payment-method                                                                                                                                           |
+| `taxCategory`                                                                                                                                            | [models.ProductVariantTaxCategory](../models/productvarianttaxcategory.md)                                                                               | :heavy_check_mark:                                                                                                                                       | The tax category that identifies the correct fee type for this product variant.                                                                          | transaction-fees                                                                                                                                         |
+| `dimensions`                                                                                                                                             | Record<string, *string*>                                                                                                                                 | :heavy_check_mark:                                                                                                                                       | The dimensions that uniquely identify this product variant. A `payment-method` variant always carries<br/>`paymentMethod`, `channel`, and `transactionType`. | {<br/>"paymentMethod": "cards",<br/>"channel": "online",<br/>"transactionType": "payment"<br/>}                                                          |

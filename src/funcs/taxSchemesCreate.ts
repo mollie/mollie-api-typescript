@@ -34,8 +34,7 @@ import { Result } from "../types/fp.js";
  * @remarks
  * > 🚧 Beta feature
  * >
- * > This feature is currently in private beta, and the final specification may still change. To
- * > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+ * > This feature is currently in private beta, and the final specification may still change.
  *
  * Create a new tax scheme for your organization. A tax-scheme resource serves as a blueprint for defining a tax
  * configuration applied to client fees.

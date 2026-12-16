@@ -32,6 +32,7 @@ import { Permissions } from "./permissions.js";
 import { Profiles } from "./profiles.js";
 import { Refunds } from "./refunds.js";
 import { Reports } from "./reports.js";
+import { ResellPricing } from "./resellpricing.js";
 import { SalesInvoices } from "./salesinvoices.js";
 import { Settlements } from "./settlements.js";
 import { Subscriptions } from "./subscriptions.js";
@@ -118,6 +119,11 @@ export class Client extends ClientSDK {
   private _balanceTransfers?: BalanceTransfers;
   get balanceTransfers(): BalanceTransfers {
     return (this._balanceTransfers ??= new BalanceTransfers(this._options));
+  }
+
+  private _resellPricing?: ResellPricing;
+  get resellPricing(): ResellPricing {
+    return (this._resellPricing ??= new ResellPricing(this._options));
   }
 
   private _invoiceTemplates?: InvoiceTemplates;

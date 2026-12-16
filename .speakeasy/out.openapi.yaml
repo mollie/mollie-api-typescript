@@ -68,6 +68,8 @@ tags:
     description: Operations related to the Refunds API
   - name: Reports API
     description: Operations related to the Reports API
+  - name: Resell Pricing API
+    description: Operations related to the Resell Pricing API
   - name: Sales Invoices API
     description: Operations related to the Sales Invoices API
   - name: Settlements API
@@ -8870,6 +8872,20 @@ paths:
                       entity:
                         href: /v2/payment-links/pl_qng5gbbv8NAZ5gpM5ZYgx
                         type: application/hal+json
+        '400':
+          description: The request was made with an authentication method that is not supported by this endpoint.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: Invalid Authorization header
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/overview/handling-errors
+                    type: text/html
         '401':
           $ref: '#/components/responses/401-unauthorized'
         '404':
@@ -9221,6 +9237,1504 @@ paths:
           - language: ruby
             code: ''
       x-speakeasy-group: balance-transfers
+  /v2/connect/pricing-segments:
+    get:
+      summary: List pricing segments
+      x-speakeasy-name-override: list
+      tags:
+        - Resell Pricing API
+      operationId: list-pricing-segments
+      security:
+        - advancedAccessToken:
+            - pricing-segments.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve a paginated list of all pricing segments configured for your organization.
+      parameters:
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type:
+              - string
+              - 'null'
+            example: rpst_y27tcqhafthxeHYn5g9AH
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of pricing segments.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - pricingSegments
+                    properties:
+                      pricingSegments:
+                        description: A list of pricing segments.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/entity-pricing-segment'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-pricing-segments-200-1:
+                  summary: List pricing segments
+                  value:
+                    count: 1
+                    _embedded:
+                      pricingSegments:
+                        - resource: pricing-segment
+                          id: rpst_y27tcqhafthxeHYn5g9AH
+                          name: Amsterdam Bars
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/pricing-segments?limit=5
+                        type: application/hal+json
+                      previous: null
+                      next:
+                        href: https://api.mollie.com/v2/connect/pricing-segments?from=rpst_y27tcqhafthxeHYn5g9AH&limit=5
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-pricing-segments
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/pricing-segments?limit=5 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+    post:
+      summary: Create pricing segment
+      x-speakeasy-name-override: create
+      tags:
+        - Resell Pricing API
+      operationId: create-pricing-segment
+      security:
+        - advancedAccessToken:
+            - pricing-segments.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Creates a new pricing segment for your organization, so you can assign clients to it and override your base
+        rates for them.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/segment-request'
+      responses:
+        '201':
+          description: The pricing segment object.
+          content:
+            application/hal+json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/entity-pricing-segment'
+                  - type: object
+                    required:
+                      - _links
+                    properties:
+                      _links:
+                        type: object
+                        description: |-
+                          An object with several relevant URLs. Every URL object will contain an `href` and a `type`
+                          field.
+                        required:
+                          - self
+                          - documentation
+                        properties:
+                          self:
+                            $ref: '#/components/schemas/url'
+                          documentation:
+                            $ref: '#/components/schemas/url'
+                        readOnly: true
+              examples:
+                create-pricing-segment-201-1:
+                  summary: Create pricing segment
+                  value:
+                    resource: pricing-segment
+                    id: rpst_y27tcqhafthxeHYn5g9BJ
+                    name: Amsterdam Bars
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9BJ
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/create-pricing-segment
+                        type: text/html
+        '400':
+          description: The request body is missing required fields.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: Field 'name' must be provided
+                field: name
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '422':
+          description: Validation failed, for example the segment name is invalid or too long.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: Field 'name' must be no longer than 255 characters
+                field: name
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X POST https://api.mollie.com/v2/connect/pricing-segments \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{ "name": "Amsterdam Bars" }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+  /v2/connect/pricing-segments/{pricingSegmentId}:
+    parameters:
+      - $ref: '#/components/parameters/pricing-segment-id'
+    get:
+      summary: Get pricing segment
+      x-speakeasy-name-override: get
+      tags:
+        - Resell Pricing API
+      operationId: get-pricing-segment
+      security:
+        - advancedAccessToken:
+            - pricing-segments.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve a single pricing segment by its ID.
+      responses:
+        '200':
+          description: The pricing segment object.
+          content:
+            application/hal+json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/entity-pricing-segment'
+                  - type: object
+                    required:
+                      - _links
+                    properties:
+                      _links:
+                        type: object
+                        description: |-
+                          An object with several relevant URLs. Every URL object will contain an `href` and a `type`
+                          field.
+                        required:
+                          - self
+                          - documentation
+                        properties:
+                          self:
+                            $ref: '#/components/schemas/url'
+                          documentation:
+                            $ref: '#/components/schemas/url'
+                        readOnly: true
+              examples:
+                get-pricing-segment-200-1:
+                  summary: Get pricing segment
+                  value:
+                    resource: pricing-segment
+                    id: rpst_y27tcqhafthxeHYn5g9AH
+                    name: Amsterdam Bars
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/get-pricing-segment
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    patch:
+      summary: Update pricing segment
+      x-speakeasy-name-override: update
+      tags:
+        - Resell Pricing API
+      operationId: update-pricing-segment
+      security:
+        - advancedAccessToken:
+            - pricing-segments.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Rename an existing pricing segment.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/segment-request'
+      responses:
+        '200':
+          description: The updated pricing segment object.
+          content:
+            application/hal+json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/entity-pricing-segment'
+                  - type: object
+                    required:
+                      - _links
+                    properties:
+                      _links:
+                        type: object
+                        description: |-
+                          An object with several relevant URLs. Every URL object will contain an `href` and a `type`
+                          field.
+                        required:
+                          - self
+                          - documentation
+                        properties:
+                          self:
+                            $ref: '#/components/schemas/url'
+                          documentation:
+                            $ref: '#/components/schemas/url'
+                        readOnly: true
+              examples:
+                update-pricing-segment-200-1:
+                  summary: Update pricing segment
+                  value:
+                    resource: pricing-segment
+                    id: rpst_y27tcqhafthxeHYn5g9AH
+                    name: Amsterdam Bars Updated
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/update-pricing-segment
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '422':
+          description: Validation failed, for example the segment name is invalid.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: Field 'name' must be no longer than 255 characters
+                field: name
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X PATCH https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{ "name": "Amsterdam Bars Updated" }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+    delete:
+      summary: Delete pricing segment
+      x-speakeasy-name-override: delete
+      tags:
+        - Resell Pricing API
+      operationId: delete-pricing-segment
+      security:
+        - advancedAccessToken:
+            - pricing-segments.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Permanently delete a pricing segment. Clients assigned to this segment revert to your organization's base
+        rates.
+      responses:
+        '204':
+          description: The pricing segment was successfully deleted.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X DELETE https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+  /v2/connect/pricing-segments/{pricingSegmentId}/rates:
+    parameters:
+      - $ref: '#/components/parameters/pricing-segment-id'
+    get:
+      summary: List segment pricing rates
+      x-speakeasy-name-override: listSegmentRates
+      tags:
+        - Resell Pricing API
+      operationId: list-segment-pricing-rates
+      security:
+        - advancedAccessToken:
+            - pricing-rates.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve the pricing rates specific to a pricing segment. A product with no rate override here falls back to
+        your organization's base rate.
+      parameters:
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type:
+              - string
+              - 'null'
+            example: rpr_A3DsqetQiPs3DeYlteqpN
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of segment pricing rates.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - pricingRates
+                    properties:
+                      pricingRates:
+                        description: A list of pricing rates.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/entity-pricing-rate'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-segment-pricing-rates-200-1:
+                  summary: List segment pricing rates
+                  value:
+                    count: 1
+                    _embedded:
+                      pricingRates:
+                        - resource: pricing-rate
+                          id: rpr_A3DsqetQiPs3DeYlteqpN
+                          productVariantId: bvar_F7HzswwWiPa7BdUhzehoH
+                          name: Cards - Online - European Visa Consumer Debit
+                          source: segment
+                          fixedRate:
+                            value: '1.25'
+                            currency: EUR
+                          variableRate: '0.10'
+                          _embedded:
+                            productVariant:
+                              resource: product-variant
+                              id: bvar_F7HzswwWiPa7BdUhzehoH
+                              description: Cards - Online - European Visa Consumer Debit
+                              type: payment-method
+                              taxCategory: transaction-fees
+                              dimensions:
+                                paymentMethod: cards
+                                channel: online
+                                transactionType: payment
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH/rates?limit=5
+                        type: application/hal+json
+                      previous: null
+                      next: null
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-segment-pricing-rates
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH/rates?limit=50 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+    patch:
+      summary: Update segment pricing rate
+      x-speakeasy-name-override: updateSegmentRate
+      tags:
+        - Resell Pricing API
+      operationId: update-segment-pricing-rate
+      security:
+        - advancedAccessToken:
+            - pricing-rates.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Update or create a rate override for a product within this pricing segment.
+      parameters:
+        - $ref: '#/components/parameters/product-variant-id'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-pricing-rate-request'
+      responses:
+        '204':
+          description: The segment pricing rate was successfully updated.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '403':
+          description: The provided currency doesn't match your organization's currency.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 403
+                title: Forbidden
+                detail: The currency of the provided amount doesn't match your organization's currency
+                field: fixedRate.currency
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '422':
+          description: Validation failed, for example an invalid rate format or currency.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: Field 'variableRate' must be between 0 and 100
+                field: variableRate
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X PATCH "https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH/rates?productVariantId=bvar_F7HzswwWiPa7BdUhzehoH" \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{ "variableRate": "2.50", "fixedRate": { "currency": "EUR", "value": "0.45" } }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+    delete:
+      summary: Reset segment pricing rate
+      x-speakeasy-name-override: deleteSegmentRate
+      tags:
+        - Resell Pricing API
+      operationId: delete-segment-pricing-rate
+      security:
+        - advancedAccessToken:
+            - pricing-rates.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Reset the pricing rate for a product within this segment back to your organization's base rate.
+      parameters:
+        - $ref: '#/components/parameters/product-variant-id'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '204':
+          description: The segment pricing rate was successfully reset to the base rate.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X DELETE "https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH/rates?productVariantId=bvar_F7HzswwWiPa7BdUhzehoH" \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+  /v2/connect/pricing-segments/{pricingSegmentId}/clients:
+    parameters:
+      - $ref: '#/components/parameters/pricing-segment-id'
+    get:
+      summary: List segment clients
+      x-speakeasy-name-override: listSegmentClients
+      tags:
+        - Resell Pricing API
+      operationId: list-segment-clients
+      security:
+        - advancedAccessToken:
+            - pricing-segments.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve a paginated list of clients assigned to this pricing segment.
+      parameters:
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type:
+              - string
+              - 'null'
+            example: org_12345678
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of clients.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - clients
+                    properties:
+                      clients:
+                        description: A list of clients assigned to this pricing segment.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/entity-segment-client'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-segment-clients-200-1:
+                  summary: List segment clients
+                  value:
+                    count: 1
+                    _embedded:
+                      clients:
+                        - resource: client
+                          id: org_12345678
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH/clients?limit=5
+                        type: application/hal+json
+                      previous: null
+                      next: null
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-segment-clients
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/pricing-segments/rpst_y27tcqhafthxeHYn5g9AH/clients?limit=50 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+  /v2/connect/pricing-rates:
+    get:
+      summary: List pricing rates
+      x-speakeasy-name-override: listRates
+      tags:
+        - Resell Pricing API
+      operationId: list-pricing-rates
+      security:
+        - advancedAccessToken:
+            - pricing-rates.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve a paginated list of the pricing rate for every product variant. Each rate is either your own
+        override or Mollie's default rate, check `source` to tell which. These rates apply to every client that
+        isn't assigned to a pricing segment overriding them.
+      parameters:
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type:
+              - string
+              - 'null'
+            example: rpr_A3DsqetQiPs3DeYlteqpN
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of pricing rates.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - pricingRates
+                    properties:
+                      pricingRates:
+                        description: A list of pricing rates.
+                        type: array
+                        items:
+                          allOf:
+                            - $ref: '#/components/schemas/entity-pricing-rate'
+                            - type: object
+                              properties:
+                                source:
+                                  type: string
+                                  description: |-
+                                    Indicates the pricing rate source. This endpoint never returns `segment`, since it
+                                    isn't scoped to a pricing segment.
+                                  enum:
+                                    - base
+                                    - default
+                                  x-enumDescriptions:
+                                    base: Your organization's base rate for this product.
+                                    default: Mollie's platform default rate for this product.
+                                  example: base
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-pricing-rates-200-1:
+                  summary: List pricing rates
+                  value:
+                    count: 1
+                    _embedded:
+                      pricingRates:
+                        - resource: pricing-rate
+                          id: rpr_34Cjhh98jBPkKXDEUngeR8
+                          productVariantId: bvar_9v68TdhaBgpd6hmShxPoH
+                          name: POS Cards - Visa Debit European Business
+                          source: base
+                          fixedRate:
+                            value: '0.10'
+                            currency: EUR
+                          variableRate: '2.50'
+                          _embedded:
+                            productVariant:
+                              resource: product-variant
+                              id: bvar_9v68TdhaBgpd6hmShxPoH
+                              description: Cards - Terminal - European Visa Commercial Debit
+                              type: payment-method
+                              taxCategory: transaction-fees
+                              dimensions:
+                                paymentMethod: cards
+                                channel: point-of-sale
+                                transactionType: payment
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/pricing-rates?limit=5
+                        type: application/hal+json
+                      previous: null
+                      next:
+                        href: https://api.mollie.com/v2/connect/pricing-rates?from=rpr_34Cjhh98jBPkKXDEUngeR8&limit=5
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-pricing-rates
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/pricing-rates?limit=50 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+    patch:
+      summary: Update base pricing rate
+      x-speakeasy-name-override: updateRate
+      tags:
+        - Resell Pricing API
+      operationId: update-pricing-rate
+      security:
+        - advancedAccessToken:
+            - pricing-rates.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Update the base pricing rate for a product variant. This rate applies to every client that isn't assigned to
+        a pricing segment overriding it.
+      parameters:
+        - $ref: '#/components/parameters/product-variant-id'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/update-pricing-rate-request'
+      responses:
+        '204':
+          description: The base pricing rate was successfully updated.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '403':
+          description: The provided currency doesn't match your organization's currency.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 403
+                title: Forbidden
+                detail: The currency of the provided amount doesn't match your organization's currency
+                field: fixedRate.currency
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '422':
+          description: Validation failed, for example an invalid rate format or currency.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: Field 'variableRate' must be between 0 and 100
+                field: variableRate
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X PATCH "https://api.mollie.com/v2/connect/pricing-rates?productVariantId=bvar_F7HzswwWiPa7BdUhzehoH" \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{ "variableRate": "2.50", "fixedRate": { "currency": "EUR", "value": "0.45" } }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+    delete:
+      summary: Reset base pricing rate
+      x-speakeasy-name-override: deleteRate
+      tags:
+        - Resell Pricing API
+      operationId: delete-pricing-rate
+      security:
+        - advancedAccessToken:
+            - pricing-rates.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Reset the base pricing rate for a product variant back to Mollie's default pricing.
+      parameters:
+        - $ref: '#/components/parameters/product-variant-id'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '204':
+          description: The pricing rate was successfully reset to Mollie's defaults.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          $ref: '#/components/responses/404-invalid-id'
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X DELETE "https://api.mollie.com/v2/connect/pricing-rates?productVariantId=bvar_F7HzswwWiPa7BdUhzehoH" \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+  /v2/connect/clients:
+    get:
+      summary: List partner clients
+      x-speakeasy-name-override: listClients
+      tags:
+        - Resell Pricing API
+      operationId: list-partner-clients
+      security:
+        - advancedAccessToken:
+            - clients.read
+            - pricing-segments.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve a paginated list of your clients, including the pricing segment each one is assigned to. This is the
+        same list as the [Clients API](list-clients), with pricing segment information embedded.
+      parameters:
+        - $ref: '#/components/parameters/embed'
+          description: |-
+            This endpoint allows embedding related API items by appending the following values via the `embed` query
+            string parameter.
+
+            * `organization`: Include the organization of the client. Available for `signuplink` partners, or for
+              `oauth` partners with the `organizations.read` scope.
+            * `onboarding`: Include the onboarding status of the client. Available for `signuplink` partners, or for
+              `oauth` partners with the `onboarding.read` scope.
+            * `capabilities`: Include the [capabilities](list-capabilities) of the client organization. Available for
+              `oauth` partners with the `onboarding.read` scope.
+          schema:
+            type:
+              - string
+              - 'null'
+            example: organization
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type:
+              - string
+              - 'null'
+            example: org_12345678
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of client objects, with their pricing segment embedded.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - clients
+                    properties:
+                      clients:
+                        description: A list of client objects.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/list-entity-partner-client'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-partner-clients-200-1:
+                  summary: List partner clients
+                  value:
+                    count: 1
+                    _embedded:
+                      clients:
+                        - resource: client
+                          id: org_12345678
+                          organizationCreatedAt: '2023-04-06T13:10:19+00:00'
+                          _embedded:
+                            pricingSegment:
+                              resource: pricing-segment
+                              id: rpst_y27tcqhafthxeHYn5g9AH
+                              name: Amsterdam Bars
+                          _links:
+                            self:
+                              href: https://api.mollie.com/v2/connect/clients/org_12345678
+                              type: application/hal+json
+                            dashboard:
+                              href: https://my.mollie.com/dashboard/org_12345678/clients
+                              type: text/html
+                            documentation:
+                              href: https://docs.mollie.com/reference/get-partner-client
+                              type: text/html
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/clients?limit=50
+                        type: application/hal+json
+                      previous: null
+                      next:
+                        href: https://api.mollie.com/v2/connect/clients?from=org_12345678&limit=50
+                        type: application/hal+json
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-partner-clients
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          description: Organization not found.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 404
+                title: Not Found
+                detail: The organization doesn't exist.
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/clients?limit=50 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+  /v2/connect/clients/{organizationId}/pricing-rates:
+    parameters:
+      - $ref: '#/components/parameters/parent-organization-id'
+    get:
+      summary: List client pricing rates
+      x-speakeasy-name-override: listClientRates
+      tags:
+        - Resell Pricing API
+      operationId: list-client-pricing-rates
+      security:
+        - advancedAccessToken:
+            - clients.read
+            - pricing-rates.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve the pricing rates that apply to a client. Check `source` to see whether each rate comes from a
+        segment, your base rate, or Mollie's default.
+      parameters:
+        - $ref: '#/components/parameters/list-from'
+          schema:
+            type:
+              - string
+              - 'null'
+            example: rpr_A3DsqetQiPs3DeYlteqpN
+        - $ref: '#/components/parameters/list-limit'
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: A list of the client's effective pricing rates.
+          content:
+            application/hal+json:
+              schema:
+                type: object
+                required:
+                  - count
+                  - _embedded
+                  - _links
+                properties:
+                  count:
+                    $ref: '#/components/schemas/list-count'
+                  _embedded:
+                    type: object
+                    required:
+                      - pricingRates
+                    properties:
+                      pricingRates:
+                        description: A list of pricing rates.
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/entity-pricing-rate'
+                  _links:
+                    $ref: '#/components/schemas/list-links'
+              examples:
+                list-client-pricing-rates-200-1:
+                  summary: List client pricing rates
+                  value:
+                    count: 1
+                    _embedded:
+                      pricingRates:
+                        - resource: pricing-rate
+                          id: rpr_A3DsqetQiPs3DeYlteqpN
+                          productVariantId: bvar_F7HzswwWiPa7BdUhzehoH
+                          name: Cards - Online - European Visa Consumer Debit
+                          source: base
+                          fixedRate:
+                            value: '1.25'
+                            currency: EUR
+                          variableRate: '1.10'
+                          _embedded:
+                            productVariant:
+                              resource: product-variant
+                              id: bvar_F7HzswwWiPa7BdUhzehoH
+                              description: Cards - Online - European Visa Consumer Debit
+                              type: payment-method
+                              taxCategory: transaction-fees
+                              dimensions:
+                                paymentMethod: cards
+                                channel: online
+                                transactionType: payment
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/clients/org_123/pricing-rates?limit=5
+                        type: application/hal+json
+                      previous: null
+                      next: null
+                      documentation:
+                        href: https://docs.mollie.com/reference/list-client-pricing-rates
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          description: The client doesn't exist.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 404
+                title: Not Found
+                detail: No client exists with token 'org_123'
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-speakeasy-pagination:
+        type: url
+        outputs:
+          nextUrl: $._links.next.href
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/clients/org_123/pricing-rates?limit=50 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+  /v2/connect/clients/{organizationId}:
+    parameters:
+      - $ref: '#/components/parameters/parent-organization-id'
+    get:
+      summary: Get partner client
+      x-speakeasy-name-override: getClient
+      tags:
+        - Resell Pricing API
+      operationId: get-partner-client
+      security:
+        - advancedAccessToken:
+            - clients.read
+            - pricing-segments.read
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Retrieve a single client by its ID, including the pricing segment it's assigned to. This is the same client
+        as the [Clients API](get-client), with pricing segment information embedded.
+      parameters:
+        - $ref: '#/components/parameters/embed'
+          description: |-
+            This endpoint allows embedding related API items by appending the following values via the `embed` query
+            string parameter.
+
+            * `organization`: Include the organization of the client. Available for `signuplink` partners, or for
+              `oauth` partners with the `organizations.read` scope.
+            * `onboarding`: Include the onboarding status of the client. Available for `signuplink` partners, or for
+              `oauth` partners with the `onboarding.read` scope.
+            * `capabilities`: Include the [capabilities](list-capabilities) of the client organization. Available for
+              `oauth` partners with the `onboarding.read` scope.
+          schema:
+            type:
+              - string
+              - 'null'
+            example: organization
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
+      responses:
+        '200':
+          description: The client object, with its pricing segment embedded.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/entity-partner-client'
+              examples:
+                get-partner-client-200-1:
+                  summary: Get partner client
+                  value:
+                    resource: client
+                    id: org_12345678
+                    organizationCreatedAt: '2023-04-06T13:10:19+00:00'
+                    _embedded:
+                      pricingSegment:
+                        resource: pricing-segment
+                        id: rpst_y27tcqhafthxeHYn5g9AH
+                        name: Amsterdam Bars
+                    _links:
+                      self:
+                        href: https://api.mollie.com/v2/connect/clients/org_12345678
+                        type: application/hal+json
+                      dashboard:
+                        href: https://my.mollie.com/dashboard/org_12345678/clients
+                        type: text/html
+                      documentation:
+                        href: https://docs.mollie.com/reference/get-partner-client
+                        type: text/html
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          description: The client doesn't exist.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 404
+                title: Not Found
+                detail: No client exists with token 'org_12345678'
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X GET https://api.mollie.com/v2/connect/clients/org_12345678 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ"
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+    patch:
+      summary: Update client segment association
+      x-speakeasy-name-override: updateClientSegment
+      tags:
+        - Resell Pricing API
+      operationId: update-client-segment-association
+      security:
+        - advancedAccessToken:
+            - clients.write
+      description: |-
+        > 🚧 Beta feature
+        >
+        > This feature is currently in early access, and the API structure may still change.
+
+        Attach a client to a pricing segment, or pass `null` to detach them from their current segment. An attached
+        client inherits that segment's pricing rates.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/client-segment-association-request'
+      responses:
+        '204':
+          description: The client's segment association was successfully updated.
+        '401':
+          $ref: '#/components/responses/401-unauthorized'
+        '404':
+          description: The client doesn't exist.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 404
+                title: Not Found
+                detail: No client exists with token 'org_123'
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '422':
+          description: Validation failed, for example the pricing segment wasn't found.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 422
+                title: Unprocessable Entity
+                detail: Field 'pricingSegmentId' does not refer to an existing pricing segment
+                field: pricingSegmentId
+                _links:
+                  documentation:
+                    href: ...
+                    type: text/html
+        '429':
+          $ref: '#/components/responses/429-rate-limit'
+      x-readme:
+        code-samples:
+          - language: shell
+            code: |-
+              curl -X PATCH https://api.mollie.com/v2/connect/clients/org_123 \
+                -H "Authorization: Bearer access_Wwvu7egPcJLLJ9Kb7J632x8wJ2zMeJ" \
+                -H "Content-Type: application/json" \
+                -d '{ "pricingSegment": "rpst_y27tcqhafthxeHYn5g9AH" }'
+          - language: php
+            code: ''
+          - language: node
+            code: ''
+          - language: python
+            code: ''
+          - language: ruby
+            code: ''
+      x-speakeasy-group: resell-pricing
+      parameters:
+        - $ref: '#/components/parameters/idempotency-key'
+        - $ref: '#/components/parameters/x-client-signature'
+        - $ref: '#/components/parameters/x-client-signed-at'
   /v2/connect/invoice-templates:
     post:
       summary: Create invoice template
@@ -9234,8 +10748,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Create a new invoice template for your organization.
       requestBody:
@@ -9364,8 +10877,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a paginated list of all invoice templates for your organization. If no invoice templates are available,
         the resulting array will be empty.
@@ -9505,8 +11017,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a single invoice template by its ID.
       responses:
@@ -9588,8 +11099,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Update one or more fields of an invoice template. Fields that are omitted are left unchanged. Updating a template
         affects every client it is attached to.
@@ -9678,8 +11188,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Delete an invoice template. All client billing configurations referencing it are detached from it as part of the
         same operation.
@@ -9741,8 +11250,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Create a new tax scheme for your organization. A tax-scheme resource serves as a blueprint for defining a tax
         configuration applied to client fees.
@@ -9875,8 +11383,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a paginated list of all tax schemes for your organization. If no tax schemes are available, the
         resulting array will be empty.
@@ -10015,8 +11522,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a single tax scheme by its ID.
       responses:
@@ -10097,8 +11603,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Replace the VAT configuration of a tax scheme. The full `transactionFees` object is required again — this
         endpoint does not merge partial updates into the existing configuration.
@@ -10193,8 +11698,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Delete a tax scheme. A tax scheme that is currently attached to a client's billing configuration cannot be
         deleted — detach it first.
@@ -13198,7 +14702,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/payment-response'
+                $ref: '#/components/schemas/payment-response-embedded'
               examples:
                 get-payment-200-1:
                   $ref: '#/components/examples/get-payment'
@@ -17260,7 +18764,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/refund-response'
+                $ref: '#/components/schemas/refund-response-embedded'
               examples:
                 get-refund-200-1:
                   $ref: '#/components/examples/get-refund'
@@ -17856,7 +19360,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/entity-chargeback'
+                $ref: '#/components/schemas/entity-chargeback-embedded'
               examples:
                 get-chargeback-200-1:
                   summary: A single payment chargeback
@@ -18715,7 +20219,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/capture-response'
+                $ref: '#/components/schemas/capture-response-embedded'
               examples:
                 get-capture-200-1:
                   $ref: '#/components/examples/get-capture'
@@ -18895,6 +20399,21 @@ paths:
                     domainName: pay.example.org
                     displayName: Chuck Norris's Store
                     signature: 308006092a864886f7...8cc030ad3000000000000
+        '400':
+          description: The request contains issues, or was made with a test mode credential.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: This API endpoint is only available in live mode and cannot be accessed in test mode.
+                field: testmode
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/overview/handling-errors
+                    type: text/html
         '401':
           $ref: '#/components/responses/401-unauthorized'
         '422':
@@ -35291,7 +36810,13 @@ components:
       type:
         - string
         - 'null'
-      description: A failure code to help understand why the payment failed.
+      description: |-
+        A failure code to help understand why the payment failed.
+
+        Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+        as-is (title case, with a space), unlike every other value in this enum.
+        It's distinct from `unknown_reason`, which is the equivalent fallback for
+        card payments.
       enum:
         - authentication_abandoned
         - authentication_failed
@@ -35301,13 +36826,16 @@ components:
         - card_expired
         - inactive_card
         - insufficient_funds
+        - invalid_account
         - invalid_cvv
         - invalid_card_holder_name
         - invalid_card_number
         - invalid_card_type
         - possible_fraud
         - refused_by_issuer
+        - shopper_blocked_card
         - unknown_reason
+        - Unknown reason
       example: card_declined
     payment-details-wallet:
       type:
@@ -40246,6 +41774,280 @@ components:
         - statusReason
         - createdAt
         - mode
+    segmentToken:
+      type: string
+      pattern: ^rpst_.+$
+      example: rpst_y27tcqhafthxeHYn5g9AH
+    entity-pricing-segment:
+      type: object
+      description: |-
+        A pricing group you can assign clients to. Each pricing segment can have its own collection of segment rates
+        that override your organization's base rates.
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a pricing segment object. Will always contain `pricing-segment`.
+          readOnly: true
+          example: pricing-segment
+        id:
+          allOf:
+            - $ref: '#/components/schemas/segmentToken'
+          description: 'The identifier uniquely referring to this pricing segment. Example: `rpst_y27tcqhafthxeHYn5g9AH`.'
+          readOnly: true
+        name:
+          type: string
+          description: The name you gave this pricing segment.
+          example: Amsterdam Bars
+          maxLength: 255
+      required:
+        - resource
+        - id
+        - name
+    segment-request:
+      type: object
+      properties:
+        name:
+          type: string
+          description: The name you want to give this pricing segment.
+          example: Amsterdam Bars
+          maxLength: 255
+      required:
+        - name
+    pricingRateToken:
+      type: string
+      pattern: ^rpr_.+$
+      example: rpr_A3DsqetQiPs3DeYlteqpN
+    billableVariantToken:
+      type: string
+      pattern: ^bvar_.+$
+      example: bvar_F7HzswwWiPa7BdUhzehoH
+    pricing-rate-source:
+      type: string
+      description: Indicates where this pricing rate comes from.
+      enum:
+        - base
+        - segment
+        - default
+      x-enumDescriptions:
+        base: Your organization's base rate for this product.
+        segment: A rate override configured for a specific pricing segment.
+        default: Mollie's platform default rate for this product.
+      example: base
+      x-speakeasy-unknown-values: allow
+    product-variant-type:
+      type: string
+      description: Determines how this product variant's `dimensions` are structured.
+      enum:
+        - payment-method
+      x-enumDescriptions:
+        payment-method: A payment method variant. Always carries the paymentMethod, channel, and transactionType dimensions.
+      example: payment-method
+      x-speakeasy-unknown-values: allow
+    product-variant-tax-category:
+      type: string
+      description: The tax category that identifies the correct fee type for this product variant.
+      enum:
+        - transaction-fees
+      x-enumDescriptions:
+        transaction-fees: A fee charged on a payment transaction.
+      example: transaction-fees
+      x-speakeasy-unknown-values: allow
+    entity-product-variant:
+      type: object
+      description: |-
+        Identifies exactly which product a pricing rate relates to, so you can build pricing logic around the product
+        itself instead of relying on naming conventions.
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a product variant object. Will always contain `product-variant`.
+          readOnly: true
+          example: product-variant
+        id:
+          allOf:
+            - $ref: '#/components/schemas/billableVariantToken'
+          description: 'The identifier uniquely referring to this product variant. Example: `bvar_F7HzswwWiPa7BdUhzehoH`.'
+          readOnly: true
+        description:
+          type: string
+          description: A human-readable description of the product variant.
+          readOnly: true
+          example: Cards - Online - European Visa Consumer Debit
+        type:
+          $ref: '#/components/schemas/product-variant-type'
+        taxCategory:
+          $ref: '#/components/schemas/product-variant-tax-category'
+        dimensions:
+          type: object
+          description: |-
+            The dimensions that uniquely identify this product variant. A `payment-method` variant always carries
+            `paymentMethod`, `channel`, and `transactionType`.
+          additionalProperties:
+            type: string
+          readOnly: true
+          example:
+            paymentMethod: cards
+            channel: online
+            transactionType: payment
+      required:
+        - resource
+        - id
+        - description
+        - type
+        - taxCategory
+        - dimensions
+    entity-pricing-rate:
+      type: object
+      description: |-
+        Defines the variable and fixed rate for a single product variant, identified by `productVariantId` and
+        labeled by `name` (for example "iDEAL"). Rates can be set at the organization level (base rates) or at the
+        pricing segment level (segment rates). All rates are VAT-inclusive.
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a pricing rate object. Will always contain `pricing-rate`.
+          readOnly: true
+          example: pricing-rate
+        id:
+          allOf:
+            - $ref: '#/components/schemas/pricingRateToken'
+          description: 'The identifier uniquely referring to this pricing rate. Example: `rpr_A3DsqetQiPs3DeYlteqpN`.'
+          readOnly: true
+        productVariantId:
+          allOf:
+            - $ref: '#/components/schemas/billableVariantToken'
+          description: The identifier of the product variant this rate applies to.
+          readOnly: true
+        name:
+          type: string
+          description: A human-readable name for this pricing rate.
+          readOnly: true
+          example: iDEAL
+        source:
+          $ref: '#/components/schemas/pricing-rate-source'
+        fixedRate:
+          allOf:
+            - $ref: '#/components/schemas/amount'
+            - description: The fixed fee charged per transaction for this product, VAT-inclusive.
+          readOnly: true
+        variableRate:
+          type: string
+          pattern: ^\d{1,3}(\.\d{1,2})?$
+          description: |-
+            The variable fee charged per transaction, as a percentage of the transaction amount (0-100), VAT-inclusive.
+            Up to 2 decimals.
+          readOnly: true
+          example: '2.50'
+        _embedded:
+          type: object
+          description: Objects that are embedded in this pricing rate, which the list endpoints always return.
+          readOnly: true
+          properties:
+            productVariant:
+              $ref: '#/components/schemas/entity-product-variant'
+      required:
+        - resource
+        - id
+        - productVariantId
+        - name
+        - source
+        - fixedRate
+        - variableRate
+        - _embedded
+    update-pricing-rate-request:
+      type: object
+      properties:
+        variableRate:
+          type: string
+          pattern: ^\d{1,3}(\.\d{1,2})?$
+          description: |-
+            The variable fee to charge per transaction, as a percentage of the transaction amount (0-100), VAT-inclusive.
+            Up to 2 decimals.
+          example: '2.50'
+        fixedRate:
+          allOf:
+            - $ref: '#/components/schemas/amount'
+            - description: The fixed fee to charge per transaction for this product, VAT-inclusive.
+      required:
+        - variableRate
+        - fixedRate
+    entity-segment-client:
+      type: object
+      description: A client organization assigned to a pricing segment.
+      properties:
+        resource:
+          type: string
+          description: Indicates the response contains a client object. Will always contain `client`.
+          readOnly: true
+          example: client
+        id:
+          allOf:
+            - $ref: '#/components/schemas/organizationToken'
+          description: The identifier of the client organization.
+          readOnly: true
+      required:
+        - resource
+        - id
+    entity-partner-client:
+      allOf:
+        - $ref: '#/components/schemas/entity-client'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              properties:
+                organization:
+                  $ref: '#/components/schemas/entity-organization'
+                onboarding:
+                  $ref: '#/components/schemas/entity-onboarding-status'
+                capabilities:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/entity-capability'
+                pricingSegment:
+                  description: The pricing segment this client is assigned to. `null` if the client isn't assigned to a segment.
+                  type:
+                    - object
+                    - 'null'
+                  required:
+                    - resource
+                    - id
+                    - name
+                  properties:
+                    resource:
+                      type: string
+                      description: Indicates the response contains a pricing segment object. Will always contain `pricing-segment`.
+                      readOnly: true
+                      example: pricing-segment
+                    id:
+                      allOf:
+                        - $ref: '#/components/schemas/segmentToken'
+                      description: 'The identifier uniquely referring to this pricing segment. Example: `rpst_y27tcqhafthxeHYn5g9AH`.'
+                      readOnly: true
+                    name:
+                      type: string
+                      description: The name of the pricing segment.
+                      example: Amsterdam Bars
+            _links:
+              type: object
+              properties:
+                dashboard:
+                  allOf:
+                    - $ref: '#/components/schemas/url'
+                  description: The URL to view this client in the Mollie Dashboard.
+    client-segment-association-request:
+      type: object
+      properties:
+        pricingSegment:
+          type:
+            - string
+            - 'null'
+          description: |-
+            The ID of the pricing segment to assign this client to. Pass `null` to detach the client from its current
+            segment. This field is mandatory, even when you're passing `null`.
+          example: rpst_y27tcqhafthxeHYn5g9AH
+      required:
+        - pricingSegment
     create-invoice-template-request:
       type: object
       properties:
@@ -40521,6 +42323,45 @@ components:
                   items:
                     $ref: '#/components/schemas/method'
         - $ref: '#/components/schemas/extra-parameter-parameters'
+    payment-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - amount
+        - description
+        - status
+        - profileId
+        - sequenceType
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/payment-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                captures:
+                  type: array
+                  description: The captures created for this payment. Only present when `embed=captures` is requested.
+                  items:
+                    $ref: '#/components/schemas/capture-response'
+                refunds:
+                  type: array
+                  description: The refunds created for this payment. Only present when `embed=refunds` is requested.
+                  items:
+                    $ref: '#/components/schemas/refund-response'
+                chargebacks:
+                  type: array
+                  description: The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-chargeback'
     description:
       type: string
       description: |-
@@ -41683,6 +43524,84 @@ components:
         - type: object
           required:
             - amount
+    refund-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - amount
+        - description
+        - status
+        - paymentId
+        - metadata
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/refund-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this refund was created for. Only present when `embed=payment` is requested.
+    entity-chargeback-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - amount
+        - createdAt
+        - paymentId
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/entity-chargeback'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this chargeback was issued for. Only present when `embed=payment` is requested.
+    capture-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - amount
+        - status
+        - createdAt
+        - paymentId
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/capture-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this capture was created for. Only present when `embed=payment` is requested.
     entity-session-2:
       type: object
       additionalProperties: true
@@ -45122,6 +47041,53 @@ components:
             self:
               $ref: '#/components/schemas/url'
           readOnly: true
+    list-entity-partner-client:
+      allOf:
+        - $ref: '#/components/schemas/list-entity-client'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              properties:
+                organization:
+                  $ref: '#/components/schemas/entity-organization'
+                onboarding:
+                  $ref: '#/components/schemas/entity-onboarding-status'
+                capabilities:
+                  type: array
+                  items:
+                    $ref: '#/components/schemas/entity-capability'
+                pricingSegment:
+                  description: The pricing segment this client is assigned to. `null` if the client isn't assigned to a segment.
+                  type:
+                    - object
+                    - 'null'
+                  required:
+                    - resource
+                    - id
+                    - name
+                  properties:
+                    resource:
+                      type: string
+                      description: Indicates the response contains a pricing segment object. Will always contain `pricing-segment`.
+                      readOnly: true
+                      example: pricing-segment
+                    id:
+                      allOf:
+                        - $ref: '#/components/schemas/segmentToken'
+                      description: 'The identifier uniquely referring to this pricing segment. Example: `rpst_y27tcqhafthxeHYn5g9AH`.'
+                      readOnly: true
+                    name:
+                      type: string
+                      description: The name of the pricing segment.
+                      example: Amsterdam Bars
+            _links:
+              type: object
+              properties:
+                dashboard:
+                  allOf:
+                    - $ref: '#/components/schemas/url'
+                  description: The URL to view this client in the Mollie Dashboard.
     list-entity-invoice-template:
       type: object
       properties:
@@ -47916,7 +49882,13 @@ components:
       type:
         - string
         - 'null'
-      description: A failure code to help understand why the payment failed.
+      description: |-
+        A failure code to help understand why the payment failed.
+
+        Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+        as-is (title case, with a space), unlike every other value in this enum.
+        It's distinct from `unknown_reason`, which is the equivalent fallback for
+        card payments.
       enum:
         - authentication_abandoned
         - authentication_failed
@@ -47926,13 +49898,16 @@ components:
         - card_expired
         - inactive_card
         - insufficient_funds
+        - invalid_account
         - invalid_cvv
         - invalid_card_holder_name
         - invalid_card_number
         - invalid_card_type
         - possible_fraud
         - refused_by_issuer
+        - shopper_blocked_card
         - unknown_reason
+        - Unknown reason
       example: card_declined
       x-speakeasy-unknown-values: allow
     payment-details-wallet-response:
@@ -50589,6 +52564,20 @@ components:
       required: true
       schema:
         $ref: '#/components/schemas/connectBalanceTransferToken'
+    pricing-segment-id:
+      name: pricingSegmentId
+      description: Provide the ID of the pricing segment.
+      in: path
+      required: true
+      schema:
+        $ref: '#/components/schemas/segmentToken'
+    product-variant-id:
+      name: productVariantId
+      description: Provide the ID of the product variant whose pricing rate you want to change.
+      in: query
+      required: true
+      schema:
+        $ref: '#/components/schemas/billableVariantToken'
     parent-invoice-template-id:
       name: invoiceTemplateId
       description: Provide the ID of the related invoice template.
