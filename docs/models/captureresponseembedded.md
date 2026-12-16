@@ -1,0 +1,292 @@
+# CaptureResponseEmbedded
+
+## Example Usage
+
+```typescript
+import { CaptureResponseEmbedded } from "mollie-api-typescript/models";
+import { RFCDate } from "mollie-api-typescript/types";
+
+let value: CaptureResponseEmbedded = {
+  resource: "capture",
+  id: "cpt_vytxeTZskVKR7C7WgdSP3d",
+  mode: "live",
+  description: "Capture for cart #12345",
+  amount: {
+    currency: "EUR",
+    value: "10.00",
+  },
+  status: "succeeded",
+  paymentId: "tr_5B8cwPMGnU",
+  shipmentId: "shp_5x4xQJDWGNcY3tKGL7X5J",
+  settlementId: "stl_5B8cwPMGnU",
+  createdAt: "2024-03-20T09:13:37+00:00",
+  links: {
+    self: {
+      href: "https://...",
+      type: "application/hal+json",
+    },
+    payment: {
+      href: "https://...",
+      type: "application/hal+json",
+    },
+    settlement: {
+      href: "https://...",
+      type: "application/hal+json",
+    },
+    shipment: {
+      href: "https://...",
+      type: "application/hal+json",
+    },
+    documentation: {
+      href: "https://...",
+      type: "application/hal+json",
+    },
+  },
+  embedded: {
+    payment: {
+      resource: "payment",
+      id: "tr_5B8cwPMGnU",
+      mode: "live",
+      description: "Chess Board",
+      amount: {
+        currency: "EUR",
+        value: "10.00",
+      },
+      amountRefunded: {
+        currency: "EUR",
+        value: "10.00",
+      },
+      amountRemaining: {
+        currency: "EUR",
+        value: "10.00",
+      },
+      amountCaptured: {
+        currency: "EUR",
+        value: "10.00",
+      },
+      amountChargedBack: {
+        currency: "EUR",
+        value: "10.00",
+      },
+      redirectUrl: "https://example.org/redirect",
+      cancelUrl: "https://example.org/cancel",
+      webhookUrl: "https://example.org/webhooks",
+      lines: null,
+      billingAddress: {
+        title: "Mr.",
+        givenName: "Piet",
+        familyName: "Mondriaan",
+        streetAndNumber: "Keizersgracht 126",
+        streetAdditional: "Apt. 1",
+        postalCode: "1234AB",
+        email: "piet@example.org",
+        phone: "31208202070",
+        city: "Amsterdam",
+        region: "Noord-Holland",
+        country: "NL",
+      },
+      shippingAddress: {
+        title: "Mr.",
+        givenName: "Piet",
+        familyName: "Mondriaan",
+        organizationName: "Mollie B.V.",
+        streetAndNumber: "Keizersgracht 126",
+        streetAdditional: "Apt. 1",
+        postalCode: "1234AB",
+        email: "piet@example.org",
+        phone: "31208202070",
+        city: "Amsterdam",
+        region: "Noord-Holland",
+        country: "NL",
+      },
+      locale: "en_US",
+      countryCode: "BE",
+      method: "ideal",
+      restrictPaymentMethodsToCountry: "NL",
+      captureMode: "manual",
+      captureDelay: "8 hours",
+      captureBefore: "2024-03-20T09:28:37+00:00",
+      applicationFee: {
+        amount: {
+          currency: "EUR",
+          value: "10.00",
+        },
+        description: "Platform fee",
+      },
+      routing: [
+        {
+          resource: "route",
+          id: "rt_5B8cwPMGnU",
+          mode: "live",
+          amount: {
+            currency: "EUR",
+            value: "10.00",
+          },
+          destination: {
+            type: "organization",
+            organizationId: "org_1234567",
+          },
+          createdAt: "2024-12-12T10:00:00+00:00",
+          releaseDate: "2024-12-12",
+          links: {
+            self: {
+              href: "https://...",
+              type: "application/hal+json",
+            },
+            payment: {
+              href: "https://...",
+              type: "application/hal+json",
+            },
+          },
+        },
+      ],
+      sequenceType: "oneoff",
+      subscriptionId: "sub_5B8cwPMGnU",
+      mandateId: "mdt_5B8cwPMGnU",
+      customerId: "cst_5B8cwPMGnU",
+      profileId: "pfl_5B8cwPMGnU",
+      settlementId: "stl_5B8cwPMGnU",
+      orderId: "ord_5B8cwPMGnU",
+      status: "open",
+      statusReason: null,
+      isCancelable: true,
+      details: {
+        consumerName: "John Doe",
+        consumerAccount: "NL91ABNA0417164300",
+        consumerBic: "ABNANL2A",
+        cardNumber: "************1234",
+        bankName: "Mollie Bank",
+        bankAccount: "NL91ABNA0417164300",
+        bankBic: "ABNANL2A",
+        bizumReference: "2901tq2ure1d",
+        cardHolder: "John Doe",
+        cardAudience: "consumer",
+        cardLabel: "Mastercard",
+        cardCountryCode: "NL",
+        cardExpiryDate: "12/25",
+        cardFunding: "credit",
+        cardSecurity: "normal",
+        feeRegion: "maestro",
+        failureReason: "card_declined",
+        failureMessage: "Your card was declined.",
+        wallet: "applepay",
+        multibancoReference: "123456789",
+        multibancoEntity: "98765",
+        sellerProtection: "ELIGIBLE",
+        paypalFee: {
+          currency: "EUR",
+          value: "10.00",
+        },
+        terminalId: "term_12345",
+        dueDate: new RFCDate("2025-01-01"),
+        signatureDate: new RFCDate("2024-03-20"),
+        qrCode: {
+          height: 300,
+          width: 300,
+          src: "https://www.mollie.com/images/qr-code.png",
+        },
+        remainderAmount: {
+          currency: "EUR",
+          value: "10.00",
+        },
+        remainderMethod: "creditcard",
+      },
+      createdAt: "2024-03-20T09:13:37+00:00",
+      authorizedAt: "2024-03-20T09:28:37+00:00",
+      paidAt: "2024-03-20T09:28:37+00:00",
+      canceledAt: "2024-03-20T09:28:37+00:00",
+      expiresAt: "2024-03-20T09:28:37+00:00",
+      expiredAt: "2024-03-20T09:28:37+00:00",
+      failedAt: "2024-03-20T09:28:37+00:00",
+      links: {
+        self: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        checkout: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        mobileAppCheckout: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        changePaymentState: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        dashboard: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        refunds: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        chargebacks: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        captures: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        settlement: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        customer: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        mandate: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        subscription: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        order: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        terminal: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        documentation: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        status: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+        payOnline: {
+          href: "https://...",
+          type: "application/hal+json",
+        },
+      },
+    },
+  },
+};
+```
+
+## Fields
+
+| Field                                                                                                                                                                                                                             | Type                                                                                                                                                                                                                              | Required                                                                                                                                                                                                                          | Description                                                                                                                                                                                                                       | Example                                                                                                                                                                                                                           |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `resource`                                                                                                                                                                                                                        | *string*                                                                                                                                                                                                                          | :heavy_check_mark:                                                                                                                                                                                                                | Indicates the response contains a capture object. Will always contain the string `capture` for this endpoint.                                                                                                                     | capture                                                                                                                                                                                                                           |
+| `id`                                                                                                                                                                                                                              | *string*                                                                                                                                                                                                                          | :heavy_check_mark:                                                                                                                                                                                                                | The identifier uniquely referring to this capture. Example: `cpt_mNepDkEtco6ah3QNPUGYH`.                                                                                                                                          | cpt_vytxeTZskVKR7C7WgdSP3d                                                                                                                                                                                                        |
+| `mode`                                                                                                                                                                                                                            | [models.Mode](../models/mode.md)                                                                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                                                                                | Whether this entity was created in live mode or in test mode.                                                                                                                                                                     | live                                                                                                                                                                                                                              |
+| `description`                                                                                                                                                                                                                     | *string*                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                | The description of the capture.                                                                                                                                                                                                   | Capture for cart #12345                                                                                                                                                                                                           |
+| `amount`                                                                                                                                                                                                                          | [models.AmountNullable](../models/amountnullable.md)                                                                                                                                                                              | :heavy_check_mark:                                                                                                                                                                                                                | In v2 endpoints, monetary amounts are represented as objects with a `currency` and `value` field.                                                                                                                                 |                                                                                                                                                                                                                                   |
+| `status`                                                                                                                                                                                                                          | [models.CaptureResponseEmbeddedStatus](../models/captureresponseembeddedstatus.md)                                                                                                                                                | :heavy_check_mark:                                                                                                                                                                                                                | N/A                                                                                                                                                                                                                               | succeeded                                                                                                                                                                                                                         |
+| `metadata`                                                                                                                                                                                                                        | *models.Metadata*                                                                                                                                                                                                                 | :heavy_minus_sign:                                                                                                                                                                                                                | Provide any data you like, for example a string or a JSON object. We will save the data alongside the entity. Whenever<br/>you fetch the entity with our API, we will also include the metadata. You can use up to approximately 1kB. |                                                                                                                                                                                                                                   |
+| `paymentId`                                                                                                                                                                                                                       | *string*                                                                                                                                                                                                                          | :heavy_check_mark:                                                                                                                                                                                                                | The unique identifier of the payment this capture was created for. For example: `tr_5B8cwPMGnU6qLbRvo7qEZo`.<br/>The full payment object can be retrieved via the payment URL in the `_links` object.                             | tr_5B8cwPMGnU                                                                                                                                                                                                                     |
+| `shipmentId`                                                                                                                                                                                                                      | *string*                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                | The unique identifier of the shipment that triggered the creation of this capture, if applicable. For example:<br/>`shp_gNapNy9qQTUFZYnCrCF7J`.                                                                                   | shp_5x4xQJDWGNcY3tKGL7X5J                                                                                                                                                                                                         |
+| `settlementId`                                                                                                                                                                                                                    | *string*                                                                                                                                                                                                                          | :heavy_minus_sign:                                                                                                                                                                                                                | The identifier referring to the settlement this capture was settled with. For example, `stl_BkEjN2eBb`. This field<br/>is omitted if the capture is not settled (yet).                                                            | stl_5B8cwPMGnU                                                                                                                                                                                                                    |
+| `createdAt`                                                                                                                                                                                                                       | *string*                                                                                                                                                                                                                          | :heavy_check_mark:                                                                                                                                                                                                                | The entity's date and time of creation, in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) format.                                                                                                                             | 2024-03-20T09:13:37+00:00                                                                                                                                                                                                         |
+| `links`                                                                                                                                                                                                                           | [models.CaptureResponseEmbeddedLinks](../models/captureresponseembeddedlinks.md)                                                                                                                                                  | :heavy_check_mark:                                                                                                                                                                                                                | An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.                                                                                                                                 |                                                                                                                                                                                                                                   |
+| `embedded`                                                                                                                                                                                                                        | [models.CaptureResponseEmbeddedEmbedded](../models/captureresponseembeddedembedded.md)                                                                                                                                            | :heavy_minus_sign:                                                                                                                                                                                                                | An object with the embedded resources you requested via the `embed` query string parameter. Only present<br/>when the `embed` parameter was used.                                                                                 |                                                                                                                                                                                                                                   |

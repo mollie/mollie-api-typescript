@@ -394,7 +394,7 @@ run();
 
 ### Response
 
-**Promise\<[models.EntityChargeback](../../models/entitychargeback.md)\>**
+**Promise\<[models.EntityChargebackEmbedded](../../models/entitychargebackembedded.md)\>**
 
 ### Errors
 

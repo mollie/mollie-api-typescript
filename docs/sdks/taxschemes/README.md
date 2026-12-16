@@ -14,8 +14,7 @@
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Create a new tax scheme for your organization. A tax-scheme resource serves as a blueprint for defining a tax
 configuration applied to client fees.
@@ -195,8 +194,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Retrieve a paginated list of all tax schemes for your organization. If no tax schemes are available, the
 resulting array will be empty.
@@ -289,8 +287,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Retrieve a single tax scheme by its ID.
 
@@ -378,8 +375,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Replace the VAT configuration of a tax scheme. The full `transactionFees` object is required again — this
 endpoint does not merge partial updates into the existing configuration.
@@ -486,8 +482,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Delete a tax scheme. A tax scheme that is currently attached to a client's billing configuration cannot be
 deleted — detach it first.

@@ -41,7 +41,7 @@ export function refundsGet(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.RefundResponse,
+    models.RefundResponseEmbedded,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -67,7 +67,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      models.RefundResponse,
+      models.RefundResponseEmbedded,
       | errors.ErrorResponse
       | ClientError
       | ResponseValidationError
@@ -196,7 +196,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.RefundResponse,
+    models.RefundResponseEmbedded,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -207,7 +207,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.RefundResponse$inboundSchema, {
+    M.json(200, models.RefundResponseEmbedded$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.jsonErr([401, 404, 429], errors.ErrorResponse$inboundSchema, {

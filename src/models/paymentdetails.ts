@@ -191,6 +191,13 @@ export type PaymentDetails = {
   cardIssuer?: string | null | undefined;
   /**
    * A failure code to help understand why the payment failed.
+   *
+   * @remarks
+   *
+   * Note: `Unknown reason` is a PPRO-specific fallback value and is returned
+   * as-is (title case, with a space), unlike every other value in this enum.
+   * It's distinct from `unknown_reason`, which is the equivalent fallback for
+   * card payments.
    */
   failureReason?: PaymentDetailsFailureReasonResponse | null | undefined;
   /**

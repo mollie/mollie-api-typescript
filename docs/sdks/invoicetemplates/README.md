@@ -14,8 +14,7 @@
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Create a new invoice template for your organization.
 
@@ -190,8 +189,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Retrieve a paginated list of all invoice templates for your organization. If no invoice templates are available,
 the resulting array will be empty.
@@ -284,8 +282,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Retrieve a single invoice template by its ID.
 
@@ -373,8 +370,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Update one or more fields of an invoice template. Fields that are omitted are left unchanged. Updating a template
 affects every client it is attached to.
@@ -479,8 +475,7 @@ run();
 
 > 🚧 Beta feature
 >
-> This feature is currently in private beta, and the final specification may still change. To
-> join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+> This feature is currently in private beta, and the final specification may still change.
 
 Delete an invoice template. All client billing configurations referencing it are detached from it as part of the
 same operation.
