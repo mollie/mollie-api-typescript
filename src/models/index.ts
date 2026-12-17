@@ -295,6 +295,7 @@ export * from "./transferschemeresponse.js";
 export * from "./transferschemetype.js";
 export * from "./transferschemetyperesponse.js";
 export * from "./transferstatus.js";
+export * from "./twohundred.js";
 export * from "./unmatchedcredittransferactionresponse.js";
 export * from "./unmatchedcredittransfermatchrequest.js";
 export * from "./unmatchedcredittransferstatus.js";

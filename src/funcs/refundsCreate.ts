@@ -199,9 +199,11 @@ async function $do(
     M.json(201, models.RefundResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
-    M.jsonErr([401, 404, 409, 422, 429], errors.ErrorResponse$inboundSchema, {
-      ctype: "application/hal+json",
-    }),
+    M.jsonErr(
+      [400, 401, 404, 409, 422, 429],
+      errors.ErrorResponse$inboundSchema,
+      { ctype: "application/hal+json" },
+    ),
     M.fail("4XX"),
     M.fail("5XX"),
   )(response, req, { extraFields: responseFields });

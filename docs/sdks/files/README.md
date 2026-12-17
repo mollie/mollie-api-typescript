@@ -100,7 +100,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 429                  | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 403, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## upload
@@ -289,5 +289,5 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 403, 404, 429   | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |

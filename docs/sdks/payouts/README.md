@@ -141,7 +141,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 422, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 422, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## list
@@ -241,7 +241,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 400, 401, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 403, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## get
@@ -449,7 +449,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 403, 404, 429   | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## cancel
@@ -536,7 +536,7 @@ run();
 
 ### Errors
 
-| Error Type                | Status Code               | Content Type              |
-| ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 409, 429        | application/hal+json      |
-| errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| errors.ErrorResponse         | 400, 401, 403, 404, 409, 429 | application/hal+json         |
+| errors.ClientDefaultError    | 4XX, 5XX                     | \*/\*                        |

@@ -97,36 +97,8 @@ export type ListSubscriptionPaymentsRequest = {
   xClientSignedAt?: string | undefined;
 };
 
-export type ListSubscriptionPaymentsEmbedded = {
-  /**
-   * An array of payment objects.
-   */
-  payments?: Array<models.ListPaymentResponse> | undefined;
-};
-
-/**
- * A list of payment objects.
- */
-export type ListSubscriptionPaymentsResponseBody = {
-  /**
-   * The number of items in this result set. If more items are available, a `_links.next` URL will be present in the result
-   *
-   * @remarks
-   * as well.
-   *
-   * The maximum number of items per result set is controlled by the `limit` property provided in the request. The default
-   * limit is 50 items.
-   */
-  count: number;
-  embedded: ListSubscriptionPaymentsEmbedded;
-  /**
-   * Links to help navigate through the lists of items. Every URL object will contain an `href` and a `type` field.
-   */
-  links: models.ListLinks;
-};
-
 export type ListSubscriptionPaymentsResponse = {
-  result: ListSubscriptionPaymentsResponseBody;
+  result: models.TwoHundred;
 };
 
 /** @internal */
@@ -186,63 +158,13 @@ export function listSubscriptionPaymentsRequestToJSON(
 }
 
 /** @internal */
-export const ListSubscriptionPaymentsEmbedded$inboundSchema: z.ZodType<
-  ListSubscriptionPaymentsEmbedded,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    payments: z.array(models.ListPaymentResponse$inboundSchema).optional(),
-  })
-);
-
-export function listSubscriptionPaymentsEmbeddedFromJSON(
-  jsonString: string,
-): SafeParseResult<ListSubscriptionPaymentsEmbedded, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) => ListSubscriptionPaymentsEmbedded$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ListSubscriptionPaymentsEmbedded' from JSON`,
-  );
-}
-
-/** @internal */
-export const ListSubscriptionPaymentsResponseBody$inboundSchema: z.ZodType<
-  ListSubscriptionPaymentsResponseBody,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  z.object({
-    count: z.number().int(),
-    _embedded: z.lazy(() => ListSubscriptionPaymentsEmbedded$inboundSchema),
-    _links: models.ListLinks$inboundSchema,
-  }).transform((v) => {
-    return remap$(v, {
-      "_embedded": "embedded",
-      "_links": "links",
-    });
-  })
-);
-
-export function listSubscriptionPaymentsResponseBodyFromJSON(
-  jsonString: string,
-): SafeParseResult<ListSubscriptionPaymentsResponseBody, SDKValidationError> {
-  return safeParse(
-    jsonString,
-    (x) =>
-      ListSubscriptionPaymentsResponseBody$inboundSchema.parse(JSON.parse(x)),
-    `Failed to parse 'ListSubscriptionPaymentsResponseBody' from JSON`,
-  );
-}
-
-/** @internal */
 export const ListSubscriptionPaymentsResponse$inboundSchema: z.ZodType<
   ListSubscriptionPaymentsResponse,
   z.ZodTypeDef,
   unknown
 > = /* @__PURE__ */ lazySchema$(() =>
   z.object({
-    Result: z.lazy(() => ListSubscriptionPaymentsResponseBody$inboundSchema),
+    Result: models.TwoHundred$inboundSchema,
   }).transform((v) => {
     return remap$(v, {
       "Result": "result",

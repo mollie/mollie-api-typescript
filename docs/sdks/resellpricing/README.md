@@ -110,7 +110,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 429                  | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 429             | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## create
@@ -291,7 +291,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## update
@@ -385,7 +385,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 422, 429        | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 422, 429   | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## delete
@@ -474,7 +474,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## listSegmentRates
@@ -569,7 +569,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## updateSegmentRate
@@ -671,10 +671,10 @@ run();
 
 ### Errors
 
-| Error Type                | Status Code               | Content Type              |
-| ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 403, 404, 422, 429   | application/hal+json      |
-| errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| errors.ErrorResponse         | 400, 401, 403, 404, 422, 429 | application/hal+json         |
+| errors.ClientDefaultError    | 4XX, 5XX                     | \*/\*                        |
 
 ## deleteSegmentRate
 
@@ -763,7 +763,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## listSegmentClients
@@ -857,7 +857,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## listRates
@@ -951,7 +951,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 429                  | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 429             | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## updateRate
@@ -1052,10 +1052,10 @@ run();
 
 ### Errors
 
-| Error Type                | Status Code               | Content Type              |
-| ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 403, 404, 422, 429   | application/hal+json      |
-| errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
+| Error Type                   | Status Code                  | Content Type                 |
+| ---------------------------- | ---------------------------- | ---------------------------- |
+| errors.ErrorResponse         | 400, 401, 403, 404, 422, 429 | application/hal+json         |
+| errors.ClientDefaultError    | 4XX, 5XX                     | \*/\*                        |
 
 ## deleteRate
 
@@ -1142,7 +1142,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## listClients
@@ -1235,7 +1235,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## listClientRates
@@ -1330,7 +1330,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## getClient
@@ -1419,7 +1419,7 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 429             | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 429        | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |
 
 ## updateClientSegment
@@ -1514,5 +1514,5 @@ run();
 
 | Error Type                | Status Code               | Content Type              |
 | ------------------------- | ------------------------- | ------------------------- |
-| errors.ErrorResponse      | 401, 404, 422, 429        | application/hal+json      |
+| errors.ErrorResponse      | 400, 401, 404, 422, 429   | application/hal+json      |
 | errors.ClientDefaultError | 4XX, 5XX                  | \*/\*                     |

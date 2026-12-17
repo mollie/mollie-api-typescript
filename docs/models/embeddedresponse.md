@@ -1,12 +1,12 @@
-# ListSubscriptionPaymentsEmbedded
+# EmbeddedResponse
 
 ## Example Usage
 
 ```typescript
-import { ListSubscriptionPaymentsEmbedded } from "mollie-api-typescript/models/operations";
+import { EmbeddedResponse } from "mollie-api-typescript/models";
 import { RFCDate } from "mollie-api-typescript/types";
 
-let value: ListSubscriptionPaymentsEmbedded = {
+let value: EmbeddedResponse = {
   payments: [
     {
       resource: "payment",
@@ -281,6 +281,6 @@ let value: ListSubscriptionPaymentsEmbedded = {
 
 ## Fields
 
-| Field                                                               | Type                                                                | Required                                                            | Description                                                         |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `payments`                                                          | [models.ListPaymentResponse](../../models/listpaymentresponse.md)[] | :heavy_minus_sign:                                                  | An array of payment objects.                                        |
+| Field                                                            | Type                                                             | Required                                                         | Description                                                      |
+| ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- | ---------------------------------------------------------------- |
+| `payments`                                                       | [models.ListPaymentResponse](../models/listpaymentresponse.md)[] | :heavy_minus_sign:                                               | An array of payment objects.                                     |
