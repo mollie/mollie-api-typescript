@@ -202,7 +202,7 @@ async function $do(
       ctype: "application/hal+json",
     }),
     M.jsonErr(
-      [401, 403, 404, 410, 422, 429],
+      [400, 401, 403, 404, 410, 422, 429],
       errors.ErrorResponse$inboundSchema,
       { ctype: "application/hal+json" },
     ),
