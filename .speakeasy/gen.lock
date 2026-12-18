@@ -3,17 +3,17 @@ id: 76982daf-49ff-4801-baec-ca0febb15538
 management:
   docChecksum: 2e36357ff5aa3062eb12e41ddd504744
   docVersion: 1.0.0
-  speakeasyVersion: 1.814.5
-  generationVersion: 2.973.3
-  releaseVersion: 1.13.7
-  configChecksum: 948e5936fc0a78d503ee70247a797474
+  speakeasyVersion: 1.814.6
+  generationVersion: 2.973.6
+  releaseVersion: 1.13.8
+  configChecksum: 50ce7d777cffe99603a46313ddecc818
   repoURL: https://github.com/mollie/mollie-api-typescript.git
   installationURL: https://github.com/mollie/mollie-api-typescript
   published: true
 persistentEdits:
-  generation_id: 452a7994-1c74-489f-9810-1b9706e7488d
-  pristine_commit_hash: ba69246f06a4d8be125ee05886698aba08185d52
-  pristine_tree_hash: d9dafe8aa8517cb8f8c9d70310565adf533d4059
+  generation_id: 8f998c60-57bc-4c90-bc45-aa8c3d9f32fe
+  pristine_commit_hash: cd61c2b3bb0031246f5586781b69dd2a58ec8b8f
+  pristine_tree_hash: a129f133004b4b9c86b375aff36bfe067007aed8
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -4667,12 +4667,12 @@ trackedFiles:
     pristine_git_object: e1171773b572d8ba64c299bd51728aa399e279c0
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:da6c2bbc2aa59c481adf9ffb360cd0d4e12e9052
-    pristine_git_object: ab3116f42790375ad0eded51e290669ee264c87d
+    last_write_checksum: sha1:4c07f57e0659483b28e57e4d7db07043618ddb1e
+    pristine_git_object: 710025dda36f651a4a076533893e338dde61d91a
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:64c1f66cd8847fb518fd18d8ed1d4336e5db1737
-    pristine_git_object: c93738f8601b708e552a01aaaedee01c12733f30
+    last_write_checksum: sha1:7143e1eaf7a6ca97b08a3ac79ea58de648a26568
+    pristine_git_object: 857400e538bfdd328fd1ed6d67e93433edaeff00
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:9c549ca676523723d1e1a5513f6cc441c1da0e78
@@ -5375,8 +5375,8 @@ trackedFiles:
     pristine_git_object: 42d9739ab67c2fec0689f83777ffa5e1f875e5d5
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:50c44f50e4af2541020406fa94a09cbf63c54fca
-    pristine_git_object: 050588a90f50137dc3410424d13074a2eb15a4ef
+    last_write_checksum: sha1:d03a987fd5711d1d115f87e79be8b519b5712a8e
+    pristine_git_object: a04fc95e2ae2079d58a652fdd1f74f885c140530
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:9f7ceed155e986b115a171e9ff645533307619c6
@@ -15037,136 +15037,6 @@ examples:
         "400":
           application/hal+json: {"status": 404, "title": "Not Found", "detail": "The resource does not exist", "field": "description", "_links": {"documentation": {"href": "https://docs.mollie.com/errors", "type": "text/html"}}}
 examplesVersion: 1.0.2
-releaseNotes: |
-  ## Typescript SDK Changes:
-  * `client.oauth.generate()`:  `error.status[400]` **Added**
-  * `client.oauth.revoke()`:  `error.status[400]` **Added**
-  * `client.balances.get()`:  `error.status[400]` **Added**
-  * `client.balances.getPrimary()`:  `error.status[400]` **Added**
-  * `client.balances.getReport()`:  `error.status[400]` **Added**
-  * `client.settlements.get()`:  `error.status[400]` **Added**
-  * `client.settlements.getOpen()`:  `error.status[400]` **Added**
-  * `client.settlements.getNext()`:  `error.status[400]` **Added**
-  * `client.invoices.get()`:  `error.status[400]` **Added**
-  * `client.permissions.get()`:  `error.status[400]` **Added**
-  * `client.organizations.get()`:  `error.status[400]` **Added**
-  * `client.organizations.getCurrent()`:  `error.status[400]` **Added**
-  * `client.organizations.getPartner()`:  `error.status[400]` **Added**
-  * `client.profiles.create()`:  `error.status[400]` **Added**
-  * `client.profiles.get()`:  `error.status[400]` **Added**
-  * `client.profiles.update()`:  `error.status[400]` **Added**
-  * `client.profiles.delete()`:  `error.status[400]` **Added**
-  * `client.profiles.getCurrent()`:  `error.status[400]` **Added**
-  * `client.onboarding.get()`:  `error.status[400]` **Added**
-  * `client.onboarding.submit()`:  `error.status[400]` **Added**
-  * `client.capabilities.list()`:  `error.status[400]` **Added**
-  * `client.clients.get()`:  `error.status[400]` **Added**
-  * `client.clients.getBillingConfiguration()`:  `error.status[400]` **Added**
-  * `client.clientLinks.create()`:  `error.status[400]` **Added**
-  * `client.webhooks.create()`:  `error.status[400]` **Added**
-  * `client.webhooks.update()`:  `error.status[400]` **Added**
-  * `client.webhooks.get()`:  `error.status[400]` **Added**
-  * `client.webhooks.delete()`:  `error.status[400]` **Added**
-  * `client.webhooks.test()`:  `error.status[400]` **Added**
-  * `client.balanceTransfers.create()`:  `error.status[400]` **Added**
-  * `client.balanceTransfers.get()`:  `error.status[400]` **Added**
-  * `client.resellPricing.list()`:  `error.status[400]` **Added**
-  * `client.resellPricing.get()`:  `error.status[400]` **Added**
-  * `client.resellPricing.update()`:  `error.status[400]` **Added**
-  * `client.resellPricing.delete()`:  `error.status[400]` **Added**
-  * `client.resellPricing.listSegmentRates()`:  `error.status[400]` **Added**
-  * `client.resellPricing.updateSegmentRate()`:  `error.status[400]` **Added**
-  * `client.resellPricing.deleteSegmentRate()`:  `error.status[400]` **Added**
-  * `client.resellPricing.listSegmentClients()`:  `error.status[400]` **Added**
-  * `client.resellPricing.listRates()`:  `error.status[400]` **Added**
-  * `client.resellPricing.updateRate()`:  `error.status[400]` **Added**
-  * `client.resellPricing.deleteRate()`:  `error.status[400]` **Added**
-  * `client.resellPricing.listClients()`:  `error.status[400]` **Added**
-  * `client.resellPricing.listClientRates()`:  `error.status[400]` **Added**
-  * `client.resellPricing.getClient()`:  `error.status[400]` **Added**
-  * `client.resellPricing.updateClientSegment()`:  `error.status[400]` **Added**
-  * `client.invoiceTemplates.list()`:  `error.status[400]` **Added**
-  * `client.invoiceTemplates.get()`:  `error.status[400]` **Added**
-  * `client.invoiceTemplates.update()`:  `error.status[400]` **Added**
-  * `client.invoiceTemplates.delete()`:  `error.status[400]` **Added**
-  * `client.taxSchemes.list()`:  `error.status[400]` **Added**
-  * `client.taxSchemes.get()`:  `error.status[400]` **Added**
-  * `client.taxSchemes.update()`:  `error.status[400]` **Added**
-  * `client.taxSchemes.delete()`:  `error.status[400]` **Added**
-  * `client.payments.create()`:  `error.status[400]` **Added**
-  * `client.payments.list()`:  `error.status[422]` **Added**
-  * `client.payments.get()`:  `error.status[400]` **Added**
-  * `client.payments.update()`:  `error.status[400]` **Added**
-  * `client.payments.cancel()`:  `error.status[400]` **Added**
-  * `client.payments.releaseAuthorization()`:  `error.status[400]` **Added**
-  * `client.unmatchedCreditTransfers.get()`:  `error.status[400]` **Added**
-  * `client.unmatchedCreditTransfers.match()`:  `error.status[400]` **Added**
-  * `client.unmatchedCreditTransfers.return()`:  `error.status[400]` **Added**
-  * `client.checkoutSessions.create()`:  `error.status[400]` **Added**
-  * `client.checkoutSessions.get()`:  `error` **Changed**
-  * `client.methods.list()`:  `error.status[422]` **Added**
-  * `client.methods.all()`:  `error.status[422]` **Added**
-  * `client.methods.get()`:  `error.status[422]` **Added**
-  * `client.methods.enable()`:  `error` **Changed**
-  * `client.methods.disable()`:  `error` **Changed**
-  * `client.methods.enableIssuer()`:  `error` **Changed**
-  * `client.methods.disableIssuer()`:  `error` **Changed**
-  * `client.refunds.create()`:  `error.status[400]` **Added**
-  * `client.refunds.get()`:  `error.status[400]` **Added**
-  * `client.refunds.cancel()`:  `error` **Changed**
-  * `client.refunds.all()`:  `error.status[422]` **Added**
-  * `client.chargebacks.get()`:  `error.status[400]` **Added**
-  * `client.captures.create()`:  `error.status[400]` **Added**
-  * `client.captures.get()`:  `error.status[400]` **Added**
-  * `client.paymentLinks.create()`:  `error.status[400]` **Added**
-  * `client.paymentLinks.get()`:  `error.status[400]` **Added**
-  * `client.paymentLinks.update()`:  `error.status[400]` **Added**
-  * `client.paymentLinks.delete()`:  `error.status[400]` **Added**
-  * `client.paymentLinks.listPayments()`:  `error.status[404]` **Added**
-  * `client.terminals.get()`:  `error.status[400]` **Added**
-  * `client.terminals.terminalsRequestPairingCode()`:  `error.status[400]` **Added**
-  * `client.terminals.terminalsGetPairingCode()`:  `error.status[400]` **Added**
-  * `client.terminals.terminalsRevokePairingCode()`:  `error.status[400]` **Added**
-  * `client.disputes.listForPayment()`:  `error.status[403]` **Added**
-  * `client.disputes.list()`:  `error.status[403]` **Added**
-  * `client.disputes.get()`:  `error` **Changed**
-  * `client.disputes.listDefenses()`:  `error.status[403]` **Added**
-  * `client.disputes.getDefense()`:  `error` **Changed**
-  * `client.files.list()`:  `error` **Changed**
-  * `client.files.get()`:  `error` **Changed**
-  * `client.delayedRouting.create()`:  `error.status[400]` **Added**
-  * `client.delayedRouting.list()`:  `error.status[400]` **Added**
-  * `client.delayedRouting.get()`:  `error.status[400]` **Added**
-  * `client.customers.create()`:  `error` **Changed**
-  * `client.customers.get()`:  `error` **Changed**
-  * `client.customers.update()`:  `error.status[400]` **Added**
-  * `client.customers.delete()`:  `error.status[400]` **Added**
-  * `client.customers.createPayment()`:  `error` **Changed**
-  * `client.customers.listPayments()`:  `error` **Changed**
-  * `client.mandates.create()`:  `error` **Changed**
-  * `client.mandates.get()`:  `error` **Changed**
-  * `client.mandates.revoke()`:  `error` **Changed**
-  * `client.subscriptions.create()`:  `error` **Changed**
-  * `client.subscriptions.get()`:  `error.status[400]` **Added**
-  * `client.subscriptions.update()`:  `error.status[400]` **Added**
-  * `client.subscriptions.cancel()`:  `error` **Changed**
-  * `client.subscriptions.all()`:  `error.status[422]` **Added**
-  * `client.subscriptions.listPayments()`:  `error` **Changed**
-  * `client.salesInvoices.create()`:  `error.status[400]` **Added**
-  * `client.salesInvoices.get()`:  `error.status[400]` **Added**
-  * `client.salesInvoices.update()`:  `error.status[400]` **Added**
-  * `client.salesInvoices.delete()`:  `error.status[400]` **Added**
-  * `client.accounts.getAccount()`:  `error.status[400]` **Added**
-  * `client.accounts.get()`:  `error.status[400]` **Added**
-  * `client.transfers.create()`:  `error.status[400]` **Added**
-  * `client.transfers.get()`:  `error.status[400]` **Added**
-  * `client.verifyPayee.create()`:  `error.status[400]` **Added**
-  * `client.draftTransfers.get()`:  `error.status[400]` **Added**
-  * `client.draftTransfers.cancel()`:  `error.status[400]` **Added**
-  * `client.payouts.create()`:  `error.status[400]` **Added**
-  * `client.payouts.list()`:  `error.status[403]` **Added**
-  * `client.payouts.get()`:  `error` **Changed**
-  * `client.payouts.cancel()`:  `error` **Changed**
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json
