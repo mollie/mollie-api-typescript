@@ -8,6 +8,7 @@ export const globalUsage: Record<string, string[]> = {
     "create-customer-payment",
     "create-subscription",
     "create-sales-invoice",
+    "terminals-request-pairing-code",
   ],
   testmode: [
     "create-webhook",
@@ -38,6 +39,11 @@ export const globalUsage: Record<string, string[]> = {
     "delete-sales-invoice",
     "create-transfer",
     "verify-payee",
+    "create-capture",
+    "create-payout",
+    "create-business-account",
+    "create-draft-transfer",
+    "cancel-draft-transfer",
   ],
   customUserAgent: [
   ],
