@@ -788,6 +788,13 @@ paths:
   /v2/balances/{balanceId}/report:
     parameters:
       - $ref: '#/components/parameters/parent-balance-id'
+        description: |-
+          Provide the ID of the related balance, or the alias `primary` to refer to
+          the organization's primary balance.
+        schema:
+          type: string
+          pattern: ^(bal_.+|primary)$
+          example: bal_gVMhHKqSSRYJyPsuoPNFH
     get:
       summary: Get balance report
       x-speakeasy-name-override: get-report
@@ -1623,6 +1630,13 @@ paths:
   /v2/balances/{balanceId}/transactions:
     parameters:
       - $ref: '#/components/parameters/parent-balance-id'
+        description: |-
+          Provide the ID of the related balance, or the alias `primary` to refer to
+          the organization's primary balance.
+        schema:
+          type: string
+          pattern: ^(bal_.+|primary)$
+          example: bal_gVMhHKqSSRYJyPsuoPNFH
     get:
       summary: List balance transactions
       x-speakeasy-name-override: list-transactions
@@ -38106,6 +38120,9 @@ components:
         - business-account-draft-transfer.created
         - business-account-draft-transfer.approved
         - business-account-draft-transfer.declined
+        - business-account-draft-transfer.requested
+        - business-account-draft-transfer.executed
+        - business-account-draft-transfer.failed
         - business-account.created
         - unmatched-credit-transfer.received
         - unmatched-credit-transfer.matched
@@ -38166,6 +38183,9 @@ components:
         business-account-draft-transfer.created: The draft transfer is created and awaiting review by a human initiator in Mollie Apps.
         business-account-draft-transfer.approved: The draft transfer is approved by the initiator.
         business-account-draft-transfer.declined: The draft transfer is declined, either by the initiator, the creator, or because the debtor account was closed.
+        business-account-draft-transfer.requested: The approved draft money transfer is requested for execution.
+        business-account-draft-transfer.executed: The draft money transfer is executed successfully.
+        business-account-draft-transfer.failed: The draft money transfer fails to execute.
         business-account.created: Occurs when a business account has been created.
         unmatched-credit-transfer.received: An incoming credit transfer has been received and could not be automatically matched to a payment.
         unmatched-credit-transfer.matched: An unmatched credit transfer resource has transitioned to the matched state after a successful match.
@@ -49149,6 +49169,9 @@ components:
         - business-account-draft-transfer.created
         - business-account-draft-transfer.approved
         - business-account-draft-transfer.declined
+        - business-account-draft-transfer.requested
+        - business-account-draft-transfer.executed
+        - business-account-draft-transfer.failed
         - business-account.created
         - unmatched-credit-transfer.received
         - unmatched-credit-transfer.matched
@@ -49209,6 +49232,9 @@ components:
         business-account-draft-transfer.created: The draft transfer is created and awaiting review by a human initiator in Mollie Apps.
         business-account-draft-transfer.approved: The draft transfer is approved by the initiator.
         business-account-draft-transfer.declined: The draft transfer is declined, either by the initiator, the creator, or because the debtor account was closed.
+        business-account-draft-transfer.requested: The approved draft money transfer is requested for execution.
+        business-account-draft-transfer.executed: The draft money transfer is executed successfully.
+        business-account-draft-transfer.failed: The draft money transfer fails to execute.
         business-account.created: Occurs when a business account has been created.
         unmatched-credit-transfer.received: An incoming credit transfer has been received and could not be automatically matched to a payment.
         unmatched-credit-transfer.matched: An unmatched credit transfer resource has transitioned to the matched state after a successful match.

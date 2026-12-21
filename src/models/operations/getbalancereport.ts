@@ -26,7 +26,10 @@ export type GetBalanceReportGlobals = {
 
 export type GetBalanceReportRequest = {
   /**
-   * Provide the ID of the related balance.
+   * Provide the ID of the related balance, or the alias `primary` to refer to
+   *
+   * @remarks
+   * the organization's primary balance.
    */
   balanceId: string;
   /**

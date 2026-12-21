@@ -104,6 +104,11 @@ export const EntityWebhookEventWebhookEventTypes = {
     "business-account-draft-transfer.approved",
   BusinessAccountDraftTransferDeclined:
     "business-account-draft-transfer.declined",
+  BusinessAccountDraftTransferRequested:
+    "business-account-draft-transfer.requested",
+  BusinessAccountDraftTransferExecuted:
+    "business-account-draft-transfer.executed",
+  BusinessAccountDraftTransferFailed: "business-account-draft-transfer.failed",
   BusinessAccountCreated: "business-account.created",
   UnmatchedCreditTransferReceived: "unmatched-credit-transfer.received",
   UnmatchedCreditTransferMatched: "unmatched-credit-transfer.matched",
