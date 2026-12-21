@@ -13,8 +13,8 @@ let value: EntityWebhook = {
   createdAt: "2023-03-15T10:00:00+00:00",
   name: "Profile Updates Webhook",
   eventTypes: [
-    "unmatched-credit-transfer.expired",
-    "payment.pending",
+    "unmatched-credit-transfer.returned",
+    "refund.queued",
   ],
   status: "enabled",
   mode: "live",
