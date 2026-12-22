@@ -137,7 +137,7 @@ export class Refunds extends ClientSDK {
   async get(
     request: operations.GetRefundRequest,
     options?: RequestOptions,
-  ): Promise<models.RefundResponseEmbedded> {
+  ): Promise<models.RefundResponse> {
     return unwrapAsync(refundsGet(
       this,
       request,

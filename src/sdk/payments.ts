@@ -72,7 +72,7 @@ export class Payments extends ClientSDK {
   async get(
     request: operations.GetPaymentRequest,
     options?: RequestOptions,
-  ): Promise<models.PaymentResponseEmbedded> {
+  ): Promise<models.PaymentResponse> {
     return unwrapAsync(paymentsGet(
       this,
       request,

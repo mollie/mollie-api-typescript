@@ -3914,7 +3914,8 @@ paths:
           schema:
             $ref: '#/components/schemas/chargebackToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: This endpoint allows you to embed additional information via the `embed` query string parameter.
           schema:
             type: string
@@ -14840,7 +14841,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/payment-response-embedded'
+                $ref: '#/components/schemas/payment-response'
               examples:
                 get-payment-200-1:
                   $ref: '#/components/examples/get-payment'
@@ -18803,7 +18804,8 @@ paths:
           schema:
             $ref: '#/components/schemas/refundToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows embedding related API items by appending the following values via the `embed` query string
             parameter.
@@ -18961,7 +18963,8 @@ paths:
             - refunds.read
       description: Retrieve a single payment refund by its ID and the ID of its parent payment.
       parameters:
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows embedding related API items by appending the following values via the `embed` query string
             parameter.
@@ -18982,7 +18985,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/refund-response-embedded'
+                $ref: '#/components/schemas/refund-response'
               examples:
                 get-refund-200-1:
                   $ref: '#/components/examples/get-refund'
@@ -19170,7 +19173,8 @@ paths:
             $ref: '#/components/schemas/refundToken'
         - $ref: '#/components/parameters/list-limit'
         - $ref: '#/components/parameters/list-sort'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows embedding related API items by appending the following values via the `embed` query string
             parameter.
@@ -19347,7 +19351,8 @@ paths:
           schema:
             $ref: '#/components/schemas/chargebackToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: This endpoint allows you to embed additional information via the `embed` query string parameter.
           schema:
             type: string
@@ -19589,12 +19594,11 @@ paths:
             - payments.read
       description: Retrieve a single payment chargeback by its ID and the ID of its parent payment.
       parameters:
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: This endpoint allows you to embed additional information via the `embed` query string parameter.
           schema:
-            type:
-              - string
-              - 'null'
+            type: string
             enum:
               - payment
             x-enumDescriptions:
@@ -19610,7 +19614,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/entity-chargeback-embedded'
+                $ref: '#/components/schemas/entity-chargeback'
               examples:
                 get-chargeback-200-1:
                   summary: A single payment chargeback
@@ -19746,7 +19750,8 @@ paths:
           schema:
             $ref: '#/components/schemas/chargebackToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows you to embed additional information via the
             `embed` query string parameter.
@@ -20255,7 +20260,8 @@ paths:
           schema:
             $ref: '#/components/schemas/captureToken'
         - $ref: '#/components/parameters/list-limit'
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows you to embed additional resources via the
             `embed` query string parameter.
@@ -20452,7 +20458,8 @@ paths:
         Retrieve a single payment capture by its ID and the ID of its parent
         payment.
       parameters:
-        - $ref: '#/components/parameters/embed'
+        - name: embed
+          in: query
           description: |-
             This endpoint allows you to embed additional resources via the
             `embed` query string parameter.
@@ -20473,7 +20480,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/capture-response-embedded'
+                $ref: '#/components/schemas/capture-response'
               examples:
                 get-capture-200-1:
                   $ref: '#/components/examples/get-capture'
@@ -36486,7 +36493,7 @@ components:
         - vipps
         - voucher
         - wero
-    payment-response:
+    payment-response-core:
       type: object
       required:
         - resource
@@ -36508,40 +36515,6 @@ components:
               description: |-
                 The payment method used for this transaction. If a specific method was selected during payment initialization,
                 this field reflects that choice.
-    settlement-mode:
-      type: string
-      description: Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
-      enum:
-        - live
-      readOnly: true
-      example: live
-      x-speakeasy-unknown-values: allow
-    settlement-payment-status:
-      type: string
-      description: The payment's status. Settlement payments always have a status of `paid`.
-      enum:
-        - paid
-      readOnly: true
-      example: paid
-      x-speakeasy-unknown-values: allow
-    settlement-payment-response:
-      allOf:
-        - $ref: '#/components/schemas/payment-response'
-        - type: object
-          properties:
-            mode:
-              $ref: '#/components/schemas/settlement-mode'
-            status:
-              $ref: '#/components/schemas/settlement-payment-status'
-            settlementAmount:
-              allOf:
-                - $ref: '#/components/schemas/amount'
-                - description: |-
-                    The amount settled to your account for this payment, converted to the currency your account is settled in.
-
-                    Amounts not settled by Mollie are not reflected here (e.g. PayPal or gift cards). If no amount is settled by
-                    Mollie, this field is omitted from the response.
-              readOnly: true
     capture-status:
       type: string
       description: The capture's status.
@@ -36556,6 +36529,8 @@ components:
       example: shp_5x4xQJDWGNcY3tKGL7X5J
     entity-capture:
       type: object
+      required:
+        - resource
       properties:
         resource:
           type: string
@@ -36640,40 +36615,6 @@ components:
             documentation:
               $ref: '#/components/schemas/url'
           readOnly: true
-    capture-response:
-      required:
-        - resource
-        - id
-        - mode
-        - amount
-        - status
-        - createdAt
-        - paymentId
-        - _links
-      allOf:
-        - $ref: '#/components/schemas/entity-capture-response'
-    settlement-capture-status:
-      type: string
-      description: The capture's status. Settlement captures always have a status of `succeeded`.
-      enum:
-        - succeeded
-      readOnly: true
-      example: succeeded
-      x-speakeasy-unknown-values: allow
-    settlement-capture-response:
-      allOf:
-        - $ref: '#/components/schemas/capture-response'
-        - type: object
-          properties:
-            mode:
-              $ref: '#/components/schemas/settlement-mode'
-            status:
-              $ref: '#/components/schemas/settlement-capture-status'
-            settlementAmount:
-              allOf:
-                - $ref: '#/components/schemas/amount-nullable'
-              description: The amount settled to your account for this capture, converted to the currency your account is settled in.
-              readOnly: true
     refund-status:
       type: string
       enum:
@@ -36698,6 +36639,8 @@ components:
       example: organization
     entity-refund:
       type: object
+      required:
+        - resource
       properties:
         resource:
           type: string
@@ -36831,54 +36774,7 @@ components:
             documentation:
               $ref: '#/components/schemas/url'
           readOnly: true
-    refund-response:
-      type: object
-      required:
-        - resource
-        - id
-        - mode
-        - createdAt
-        - amount
-        - description
-        - status
-        - paymentId
-        - metadata
-        - _links
-      allOf:
-        - $ref: '#/components/schemas/entity-refund-response'
-    settlement-refund-status:
-      type: string
-      description: |-
-        The refund's status. Settlement refunds are normally `refunded`, but can be `failed` if the refund
-        could not be processed.
-      enum:
-        - refunded
-        - failed
-      x-enumDescriptions:
-        refunded: The refund was processed successfully.
-        failed: The refund could not be processed.
-      readOnly: true
-      example: refunded
-      x-speakeasy-unknown-values: allow
-    settlement-refund-response:
-      allOf:
-        - $ref: '#/components/schemas/refund-response'
-        - type: object
-          properties:
-            mode:
-              $ref: '#/components/schemas/settlement-mode'
-            status:
-              $ref: '#/components/schemas/settlement-refund-status'
-            settlementAmount:
-              allOf:
-                - $ref: '#/components/schemas/amount-nullable'
-              description: |-
-                The amount deducted from your account balance for this refund, converted to the currency your account is
-                settled in. Always a **negative** amount.
-
-                For refunds not directly processed by Mollie (e.g. PayPal), the settlement amount is zero.
-              readOnly: true
-    entity-chargeback:
+    entity-chargeback-core:
       type: object
       required:
         - resource
@@ -36970,6 +36866,194 @@ components:
             documentation:
               $ref: '#/components/schemas/url'
           readOnly: true
+    payment-response:
+      allOf:
+        - $ref: '#/components/schemas/payment-response-core'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get payment when the `embed` parameter was used; never present on the responses of
+                Create, Update, or Cancel payment.
+              properties:
+                captures:
+                  type: array
+                  description: The captures created for this payment. Only present when `embed=captures` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-capture-response'
+                refunds:
+                  type: array
+                  description: The refunds created for this payment. Only present when `embed=refunds` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-refund-response'
+                chargebacks:
+                  type: array
+                  description: The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-chargeback-core'
+    settlement-mode:
+      type: string
+      description: Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
+      enum:
+        - live
+      readOnly: true
+      example: live
+      x-speakeasy-unknown-values: allow
+    settlement-payment-status:
+      type: string
+      description: The payment's status. Settlement payments always have a status of `paid`.
+      enum:
+        - paid
+      readOnly: true
+      example: paid
+      x-speakeasy-unknown-values: allow
+    settlement-payment-response:
+      allOf:
+        - $ref: '#/components/schemas/payment-response'
+        - type: object
+          properties:
+            mode:
+              $ref: '#/components/schemas/settlement-mode'
+            status:
+              $ref: '#/components/schemas/settlement-payment-status'
+            settlementAmount:
+              allOf:
+                - $ref: '#/components/schemas/amount'
+                - description: |-
+                    The amount settled to your account for this payment, converted to the currency your account is settled in.
+
+                    Amounts not settled by Mollie are not reflected here (e.g. PayPal or gift cards). If no amount is settled by
+                    Mollie, this field is omitted from the response.
+              readOnly: true
+    capture-response:
+      required:
+        - resource
+        - id
+        - mode
+        - amount
+        - status
+        - createdAt
+        - paymentId
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/entity-capture-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get capture when the `embed` parameter was used; never present on other capture
+                operations.
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response-core'
+                    - description: The payment this capture was created for. Only present when `embed=payment` is requested.
+    settlement-capture-status:
+      type: string
+      description: The capture's status. Settlement captures always have a status of `succeeded`.
+      enum:
+        - succeeded
+      readOnly: true
+      example: succeeded
+      x-speakeasy-unknown-values: allow
+    settlement-capture-response:
+      allOf:
+        - $ref: '#/components/schemas/capture-response'
+        - type: object
+          properties:
+            mode:
+              $ref: '#/components/schemas/settlement-mode'
+            status:
+              $ref: '#/components/schemas/settlement-capture-status'
+            settlementAmount:
+              allOf:
+                - $ref: '#/components/schemas/amount-nullable'
+              description: The amount settled to your account for this capture, converted to the currency your account is settled in.
+              readOnly: true
+    refund-response:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - amount
+        - description
+        - status
+        - paymentId
+        - metadata
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/entity-refund-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get refund when the `embed` parameter was used; never present on other refund
+                operations.
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response-core'
+                    - description: The payment this refund was created for. Only present when `embed=payment` is requested.
+    settlement-refund-status:
+      type: string
+      description: |-
+        The refund's status. Settlement refunds are normally `refunded`, but can be `failed` if the refund
+        could not be processed.
+      enum:
+        - refunded
+        - failed
+      x-enumDescriptions:
+        refunded: The refund was processed successfully.
+        failed: The refund could not be processed.
+      readOnly: true
+      example: refunded
+      x-speakeasy-unknown-values: allow
+    settlement-refund-response:
+      allOf:
+        - $ref: '#/components/schemas/refund-response'
+        - type: object
+          properties:
+            mode:
+              $ref: '#/components/schemas/settlement-mode'
+            status:
+              $ref: '#/components/schemas/settlement-refund-status'
+            settlementAmount:
+              allOf:
+                - $ref: '#/components/schemas/amount-nullable'
+              description: |-
+                The amount deducted from your account balance for this refund, converted to the currency your account is
+                settled in. Always a **negative** amount.
+
+                For refunds not directly processed by Mollie (e.g. PayPal), the settlement amount is zero.
+              readOnly: true
+    entity-chargeback:
+      allOf:
+        - $ref: '#/components/schemas/entity-chargeback-core'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get chargeback when the `embed` parameter was used; never present when listing
+                chargebacks.
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response-core'
+                    - description: The payment this chargeback was issued for. Only present when `embed=payment` is requested.
     settlement-chargeback-response:
       allOf:
         - $ref: '#/components/schemas/entity-chargeback'
@@ -40849,45 +40933,6 @@ components:
                   items:
                     $ref: '#/components/schemas/method'
         - $ref: '#/components/schemas/extra-parameter-parameters'
-    payment-response-embedded:
-      type: object
-      required:
-        - resource
-        - id
-        - mode
-        - createdAt
-        - amount
-        - description
-        - status
-        - profileId
-        - sequenceType
-        - _links
-      allOf:
-        - $ref: '#/components/schemas/payment-response'
-        - type: object
-          properties:
-            _embedded:
-              type: object
-              description: |-
-                An object with the embedded resources you requested via the `embed` query string parameter. Only present
-                when the `embed` parameter was used.
-              readOnly: true
-              properties:
-                captures:
-                  type: array
-                  description: The captures created for this payment. Only present when `embed=captures` is requested.
-                  items:
-                    $ref: '#/components/schemas/capture-response'
-                refunds:
-                  type: array
-                  description: The refunds created for this payment. Only present when `embed=refunds` is requested.
-                  items:
-                    $ref: '#/components/schemas/refund-response'
-                chargebacks:
-                  type: array
-                  description: The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
-                  items:
-                    $ref: '#/components/schemas/entity-chargeback'
     description:
       type: string
       description: |-
@@ -42050,84 +42095,6 @@ components:
         - type: object
           required:
             - amount
-    refund-response-embedded:
-      type: object
-      required:
-        - resource
-        - id
-        - mode
-        - createdAt
-        - amount
-        - description
-        - status
-        - paymentId
-        - metadata
-        - _links
-      allOf:
-        - $ref: '#/components/schemas/refund-response'
-        - type: object
-          properties:
-            _embedded:
-              type: object
-              description: |-
-                An object with the embedded resources you requested via the `embed` query string parameter. Only present
-                when the `embed` parameter was used.
-              readOnly: true
-              properties:
-                payment:
-                  allOf:
-                    - $ref: '#/components/schemas/payment-response'
-                    - description: The payment this refund was created for. Only present when `embed=payment` is requested.
-    entity-chargeback-embedded:
-      type: object
-      required:
-        - resource
-        - id
-        - amount
-        - createdAt
-        - paymentId
-        - _links
-      allOf:
-        - $ref: '#/components/schemas/entity-chargeback'
-        - type: object
-          properties:
-            _embedded:
-              type: object
-              description: |-
-                An object with the embedded resources you requested via the `embed` query string parameter. Only present
-                when the `embed` parameter was used.
-              readOnly: true
-              properties:
-                payment:
-                  allOf:
-                    - $ref: '#/components/schemas/payment-response'
-                    - description: The payment this chargeback was issued for. Only present when `embed=payment` is requested.
-    capture-response-embedded:
-      type: object
-      required:
-        - resource
-        - id
-        - mode
-        - amount
-        - status
-        - createdAt
-        - paymentId
-        - _links
-      allOf:
-        - $ref: '#/components/schemas/capture-response'
-        - type: object
-          properties:
-            _embedded:
-              type: object
-              description: |-
-                An object with the embedded resources you requested via the `embed` query string parameter. Only present
-                when the `embed` parameter was used.
-              readOnly: true
-              properties:
-                payment:
-                  allOf:
-                    - $ref: '#/components/schemas/payment-response'
-                    - description: The payment this capture was created for. Only present when `embed=payment` is requested.
     entity-session-2:
       type: object
       additionalProperties: true
@@ -44718,7 +44685,7 @@ components:
               x-methodSpecific: true
               x-method: bank-transfer
           readOnly: true
-    list-payment-response:
+    list-payment-response-core:
       type: object
       required:
         - resource
@@ -44740,6 +44707,34 @@ components:
               description: |-
                 The payment method used for this transaction. If a specific method was selected during payment initialization,
                 this field reflects that choice.
+    list-payment-response:
+      allOf:
+        - $ref: '#/components/schemas/list-payment-response-core'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get payment when the `embed` parameter was used; never present on the responses of
+                Create, Update, or Cancel payment.
+              properties:
+                captures:
+                  type: array
+                  description: The captures created for this payment. Only present when `embed=captures` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-capture-response'
+                refunds:
+                  type: array
+                  description: The refunds created for this payment. Only present when `embed=refunds` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-refund-response'
+                chargebacks:
+                  type: array
+                  description: The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-chargeback-core'
     list-settlement-payment-response:
       allOf:
         - $ref: '#/components/schemas/list-payment-response'
@@ -44760,6 +44755,8 @@ components:
               readOnly: true
     list-entity-capture:
       type: object
+      required:
+        - resource
       properties:
         resource:
           type: string
@@ -44853,6 +44850,20 @@ components:
         - _links
       allOf:
         - $ref: '#/components/schemas/list-entity-capture'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get capture when the `embed` parameter was used; never present on other capture
+                operations.
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response-core'
+                    - description: The payment this capture was created for. Only present when `embed=payment` is requested.
     list-settlement-capture-response:
       allOf:
         - $ref: '#/components/schemas/list-capture-response'
@@ -44869,6 +44880,8 @@ components:
               readOnly: true
     list-entity-refund:
       type: object
+      required:
+        - resource
       properties:
         resource:
           type: string
@@ -45014,6 +45027,20 @@ components:
         - _links
       allOf:
         - $ref: '#/components/schemas/list-entity-refund'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get refund when the `embed` parameter was used; never present on other refund
+                operations.
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response-core'
+                    - description: The payment this refund was created for. Only present when `embed=payment` is requested.
     list-settlement-refund-response:
       allOf:
         - $ref: '#/components/schemas/list-refund-response'
@@ -45032,7 +45059,7 @@ components:
 
                 For refunds not directly processed by Mollie (e.g. PayPal), the settlement amount is zero.
               readOnly: true
-    list-entity-chargeback:
+    list-entity-chargeback-core:
       type: object
       required:
         - resource
@@ -45121,6 +45148,23 @@ components:
                 The API resource URL of the [settlement](get-settlement) this chargeback has been settled with. Not present if
                 not yet settled.
           readOnly: true
+    list-entity-chargeback:
+      allOf:
+        - $ref: '#/components/schemas/list-entity-chargeback-core'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              readOnly: true
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                in the response of Get chargeback when the `embed` parameter was used; never present when listing
+                chargebacks.
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response-core'
+                    - description: The payment this chargeback was issued for. Only present when `embed=payment` is requested.
     list-settlement-chargeback-response:
       allOf:
         - $ref: '#/components/schemas/list-entity-chargeback'
@@ -48539,6 +48583,8 @@ components:
       x-speakeasy-unknown-values: allow
     entity-capture-response:
       type: object
+      required:
+        - resource
       properties:
         resource:
           type: string
@@ -48634,6 +48680,8 @@ components:
       x-speakeasy-unknown-values: allow
     entity-refund-response:
       type: object
+      required:
+        - resource
       properties:
         resource:
           type: string

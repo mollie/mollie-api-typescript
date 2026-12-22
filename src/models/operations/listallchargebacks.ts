@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -36,6 +37,25 @@ export type ListAllChargebacksGlobals = {
   testmode?: boolean | undefined;
 };
 
+/**
+ * This endpoint allows you to embed additional information via the
+ *
+ * @remarks
+ * `embed` query string parameter.
+ */
+export const ListAllChargebacksEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows you to embed additional information via the
+ *
+ * @remarks
+ * `embed` query string parameter.
+ */
+export type ListAllChargebacksEmbed = ClosedEnum<
+  typeof ListAllChargebacksEmbed
+>;
+
 export type ListAllChargebacksRequest = {
   /**
    * Provide an ID to start the result set from the item with the given ID and onwards. This allows you to paginate the
@@ -54,7 +74,7 @@ export type ListAllChargebacksRequest = {
    * @remarks
    * `embed` query string parameter.
    */
-  embed?: string | null | undefined;
+  embed?: ListAllChargebacksEmbed | undefined;
   /**
    * Used for setting the direction of the result set. Defaults to descending order, meaning the results are ordered from
    *
@@ -132,10 +152,15 @@ export type ListAllChargebacksResponse = {
 };
 
 /** @internal */
+export const ListAllChargebacksEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof ListAllChargebacksEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListAllChargebacksEmbed));
+
+/** @internal */
 export type ListAllChargebacksRequest$Outbound = {
   from?: string | undefined;
   limit?: number | null | undefined;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   sort?: string | undefined;
   profileId?: string | undefined;
   testmode?: boolean | undefined;
@@ -155,7 +180,7 @@ export const ListAllChargebacksRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^chb_.+$",
     }).optional(),
     limit: z.nullable(z.number().int()).optional(),
-    embed: z.nullable(z.string()).optional(),
+    embed: ListAllChargebacksEmbed$outboundSchema.optional(),
     sort: models.Sorting$outboundSchema.optional(),
     profileId: z.string().optional(),
     testmode: z.boolean().optional(),

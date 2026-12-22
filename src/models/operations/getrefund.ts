@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 
 export type GetRefundGlobals = {
   /**
@@ -22,6 +23,23 @@ export type GetRefundGlobals = {
    */
   testmode?: boolean | undefined;
 };
+
+/**
+ * This endpoint allows embedding related API items by appending the following values via the `embed` query string
+ *
+ * @remarks
+ * parameter.
+ */
+export const GetRefundEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows embedding related API items by appending the following values via the `embed` query string
+ *
+ * @remarks
+ * parameter.
+ */
+export type GetRefundEmbed = ClosedEnum<typeof GetRefundEmbed>;
 
 export type GetRefundRequest = {
   /**
@@ -38,7 +56,7 @@ export type GetRefundRequest = {
    * @remarks
    * parameter.
    */
-  embed?: string | null | undefined;
+  embed?: GetRefundEmbed | undefined;
   /**
    * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
    *
@@ -64,10 +82,15 @@ export type GetRefundRequest = {
 };
 
 /** @internal */
+export const GetRefundEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof GetRefundEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetRefundEmbed));
+
+/** @internal */
 export type GetRefundRequest$Outbound = {
   paymentId: string;
   refundId: string;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
   "X-Client-Signature"?: string | undefined;
@@ -87,7 +110,7 @@ export const GetRefundRequest$outboundSchema: z.ZodType<
     refundId: z.string().refine(matchesPattern$("^re_.+$"), {
       message: "Value must match pattern ^re_.+$",
     }),
-    embed: z.nullable(z.string()).optional(),
+    embed: GetRefundEmbed$outboundSchema.optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),
     xClientSignature: z.string().optional(),

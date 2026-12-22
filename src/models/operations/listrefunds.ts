@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -25,6 +26,23 @@ export type ListRefundsGlobals = {
    */
   testmode?: boolean | undefined;
 };
+
+/**
+ * This endpoint allows embedding related API items by appending the following values via the `embed` query string
+ *
+ * @remarks
+ * parameter.
+ */
+export const ListRefundsEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows embedding related API items by appending the following values via the `embed` query string
+ *
+ * @remarks
+ * parameter.
+ */
+export type ListRefundsEmbed = ClosedEnum<typeof ListRefundsEmbed>;
 
 export type ListRefundsRequest = {
   /**
@@ -48,7 +66,7 @@ export type ListRefundsRequest = {
    * @remarks
    * parameter.
    */
-  embed?: string | null | undefined;
+  embed?: ListRefundsEmbed | undefined;
   /**
    * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
    *
@@ -109,11 +127,16 @@ export type ListRefundsResponse = {
 };
 
 /** @internal */
+export const ListRefundsEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof ListRefundsEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListRefundsEmbed));
+
+/** @internal */
 export type ListRefundsRequest$Outbound = {
   paymentId: string;
   from?: string | undefined;
   limit?: number | null | undefined;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
   "X-Client-Signature"?: string | undefined;
@@ -134,7 +157,7 @@ export const ListRefundsRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^re_.+$",
     }).optional(),
     limit: z.nullable(z.number().int()).optional(),
-    embed: z.nullable(z.string()).optional(),
+    embed: ListRefundsEmbed$outboundSchema.optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),
     xClientSignature: z.string().optional(),

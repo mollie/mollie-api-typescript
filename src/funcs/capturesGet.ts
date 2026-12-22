@@ -42,7 +42,7 @@ export function capturesGet(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.CaptureResponseEmbedded,
+    models.CaptureResponse,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -68,7 +68,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      models.CaptureResponseEmbedded,
+      models.CaptureResponse,
       | errors.ErrorResponse
       | ClientError
       | ResponseValidationError
@@ -197,7 +197,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.CaptureResponseEmbedded,
+    models.CaptureResponse,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -208,7 +208,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.CaptureResponseEmbedded$inboundSchema, {
+    M.json(200, models.CaptureResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.jsonErr([400, 401, 404, 429], errors.ErrorResponse$inboundSchema, {

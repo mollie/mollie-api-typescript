@@ -15,9 +15,21 @@ import {
   CaptureModeResponse$inboundSchema,
 } from "./capturemoderesponse.js";
 import {
+  EntityCaptureResponse,
+  EntityCaptureResponse$inboundSchema,
+} from "./entitycaptureresponse.js";
+import {
+  EntityChargebackCore,
+  EntityChargebackCore$inboundSchema,
+} from "./entitychargebackcore.js";
+import {
   EntityPaymentRouteResponse,
   EntityPaymentRouteResponse$inboundSchema,
 } from "./entitypaymentrouteresponse.js";
+import {
+  EntityRefundResponse,
+  EntityRefundResponse$inboundSchema,
+} from "./entityrefundresponse.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
   LineCategoriesResponse,
@@ -411,6 +423,28 @@ export type PaymentResponseLinks = {
   payOnline?: Url | undefined;
 };
 
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get payment when the `embed` parameter was used; never present on the responses of
+ * Create, Update, or Cancel payment.
+ */
+export type PaymentResponseEmbedded = {
+  /**
+   * The captures created for this payment. Only present when `embed=captures` is requested.
+   */
+  captures?: Array<EntityCaptureResponse> | undefined;
+  /**
+   * The refunds created for this payment. Only present when `embed=refunds` is requested.
+   */
+  refunds?: Array<EntityRefundResponse> | undefined;
+  /**
+   * The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
+   */
+  chargebacks?: Array<EntityChargebackCore> | undefined;
+};
+
 export type PaymentResponse = {
   /**
    * Indicates the response contains a payment object. Will always contain the string `payment` for this endpoint.
@@ -727,6 +761,14 @@ export type PaymentResponse = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: PaymentResponseLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get payment when the `embed` parameter was used; never present on the responses of
+   * Create, Update, or Cancel payment.
+   */
+  embedded?: PaymentResponseEmbedded | undefined;
 };
 
 /** @internal */
@@ -952,6 +994,29 @@ export function paymentResponseLinksFromJSON(
 }
 
 /** @internal */
+export const PaymentResponseEmbedded$inboundSchema: z.ZodType<
+  PaymentResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    captures: z.array(EntityCaptureResponse$inboundSchema).optional(),
+    refunds: z.array(EntityRefundResponse$inboundSchema).optional(),
+    chargebacks: z.array(EntityChargebackCore$inboundSchema).optional(),
+  })
+);
+
+export function paymentResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<PaymentResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => PaymentResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'PaymentResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const PaymentResponse$inboundSchema: z.ZodType<
   PaymentResponse,
   z.ZodTypeDef,
@@ -1012,9 +1077,11 @@ export const PaymentResponse$inboundSchema: z.ZodType<
     expiredAt: z.nullable(z.string()).optional(),
     failedAt: z.nullable(z.string()).optional(),
     _links: z.lazy(() => PaymentResponseLinks$inboundSchema),
+    _embedded: z.lazy(() => PaymentResponseEmbedded$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

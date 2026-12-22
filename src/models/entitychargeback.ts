@@ -9,6 +9,10 @@ import { lazySchema as lazySchema$, safeParse } from "../lib/schemas.js";
 import { Result as SafeParseResult } from "../types/fp.js";
 import { Amount, Amount$inboundSchema } from "./amount.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
+import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
 import { Url, Url$inboundSchema } from "./url.js";
 import { UrlNullable, UrlNullable$inboundSchema } from "./urlnullable.js";
 
@@ -46,6 +50,17 @@ export type EntityChargebackLinks = {
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
   documentation: Url;
+};
+
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+ * chargebacks.
+ */
+export type EntityChargebackEmbedded = {
+  payment?: PaymentResponseCore | undefined;
 };
 
 export type EntityChargeback = {
@@ -97,6 +112,14 @@ export type EntityChargeback = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: EntityChargebackLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+   * chargebacks.
+   */
+  embedded?: EntityChargebackEmbedded | undefined;
 };
 
 /** @internal */
@@ -146,6 +169,27 @@ export function entityChargebackLinksFromJSON(
 }
 
 /** @internal */
+export const EntityChargebackEmbedded$inboundSchema: z.ZodType<
+  EntityChargebackEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function entityChargebackEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<EntityChargebackEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => EntityChargebackEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'EntityChargebackEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const EntityChargeback$inboundSchema: z.ZodType<
   EntityChargeback,
   z.ZodTypeDef,
@@ -162,9 +206,11 @@ export const EntityChargeback$inboundSchema: z.ZodType<
     createdAt: z.string(),
     reversedAt: z.nullable(z.string()).optional(),
     _links: z.lazy(() => EntityChargebackLinks$inboundSchema),
+    _embedded: z.lazy(() => EntityChargebackEmbedded$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

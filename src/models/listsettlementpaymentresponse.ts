@@ -13,9 +13,21 @@ import {
   CaptureModeResponse$inboundSchema,
 } from "./capturemoderesponse.js";
 import {
+  EntityCaptureResponse,
+  EntityCaptureResponse$inboundSchema,
+} from "./entitycaptureresponse.js";
+import {
+  EntityChargebackCore,
+  EntityChargebackCore$inboundSchema,
+} from "./entitychargebackcore.js";
+import {
   EntityPaymentRouteResponse,
   EntityPaymentRouteResponse$inboundSchema,
 } from "./entitypaymentrouteresponse.js";
+import {
+  EntityRefundResponse,
+  EntityRefundResponse$inboundSchema,
+} from "./entityrefundresponse.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
   LineCategoriesResponse,
@@ -390,6 +402,28 @@ export type ListSettlementPaymentResponseLinks = {
 };
 
 /**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get payment when the `embed` parameter was used; never present on the responses of
+ * Create, Update, or Cancel payment.
+ */
+export type ListSettlementPaymentResponseEmbedded = {
+  /**
+   * The captures created for this payment. Only present when `embed=captures` is requested.
+   */
+  captures?: Array<EntityCaptureResponse> | undefined;
+  /**
+   * The refunds created for this payment. Only present when `embed=refunds` is requested.
+   */
+  refunds?: Array<EntityRefundResponse> | undefined;
+  /**
+   * The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
+   */
+  chargebacks?: Array<EntityChargebackCore> | undefined;
+};
+
+/**
  * The amount settled to your account for this payment, converted to the currency your account is settled in.
  *
  * @remarks
@@ -732,6 +766,14 @@ export type ListSettlementPaymentResponse = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: ListSettlementPaymentResponseLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get payment when the `embed` parameter was used; never present on the responses of
+   * Create, Update, or Cancel payment.
+   */
+  embedded?: ListSettlementPaymentResponseEmbedded | undefined;
   settlementAmount?: ListSettlementPaymentResponseSettlementAmount | undefined;
 };
 
@@ -991,6 +1033,30 @@ export function listSettlementPaymentResponseLinksFromJSON(
 }
 
 /** @internal */
+export const ListSettlementPaymentResponseEmbedded$inboundSchema: z.ZodType<
+  ListSettlementPaymentResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    captures: z.array(EntityCaptureResponse$inboundSchema).optional(),
+    refunds: z.array(EntityRefundResponse$inboundSchema).optional(),
+    chargebacks: z.array(EntityChargebackCore$inboundSchema).optional(),
+  })
+);
+
+export function listSettlementPaymentResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<ListSettlementPaymentResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ListSettlementPaymentResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListSettlementPaymentResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListSettlementPaymentResponseSettlementAmount$inboundSchema:
   z.ZodType<
     ListSettlementPaymentResponseSettlementAmount,
@@ -1085,12 +1151,15 @@ export const ListSettlementPaymentResponse$inboundSchema: z.ZodType<
     expiredAt: z.nullable(z.string()).optional(),
     failedAt: z.nullable(z.string()).optional(),
     _links: z.lazy(() => ListSettlementPaymentResponseLinks$inboundSchema),
+    _embedded: z.lazy(() => ListSettlementPaymentResponseEmbedded$inboundSchema)
+      .optional(),
     settlementAmount: z.lazy(() =>
       ListSettlementPaymentResponseSettlementAmount$inboundSchema
     ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

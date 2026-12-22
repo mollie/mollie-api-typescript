@@ -417,7 +417,7 @@ run();
 
 ### Response
 
-**Promise\<[models.RefundResponseEmbedded](../../models/refundresponseembedded.md)\>**
+**Promise\<[models.RefundResponse](../../models/refundresponse.md)\>**
 
 ### Errors
 

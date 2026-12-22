@@ -14,6 +14,10 @@ import {
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Metadata, Metadata$inboundSchema } from "./metadata.js";
 import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
+import {
   SettlementCaptureStatus,
   SettlementCaptureStatus$inboundSchema,
 } from "./settlementcapturestatus.js";
@@ -44,6 +48,17 @@ export type ListSettlementCaptureResponseLinks = {
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
   shipment?: UrlNullable | null | undefined;
+};
+
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get capture when the `embed` parameter was used; never present on other capture
+ * operations.
+ */
+export type ListSettlementCaptureResponseEmbedded = {
+  payment?: PaymentResponseCore | undefined;
 };
 
 /**
@@ -122,6 +137,14 @@ export type ListSettlementCaptureResponse = {
    */
   links: ListSettlementCaptureResponseLinks;
   /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get capture when the `embed` parameter was used; never present on other capture
+   * operations.
+   */
+  embedded?: ListSettlementCaptureResponseEmbedded | undefined;
+  /**
    * The amount settled to your account for this capture, converted to the currency your account is settled in.
    */
   settlementAmount?:
@@ -152,6 +175,28 @@ export function listSettlementCaptureResponseLinksFromJSON(
     (x) =>
       ListSettlementCaptureResponseLinks$inboundSchema.parse(JSON.parse(x)),
     `Failed to parse 'ListSettlementCaptureResponseLinks' from JSON`,
+  );
+}
+
+/** @internal */
+export const ListSettlementCaptureResponseEmbedded$inboundSchema: z.ZodType<
+  ListSettlementCaptureResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function listSettlementCaptureResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<ListSettlementCaptureResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ListSettlementCaptureResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListSettlementCaptureResponseEmbedded' from JSON`,
   );
 }
 
@@ -203,12 +248,15 @@ export const ListSettlementCaptureResponse$inboundSchema: z.ZodType<
     settlementId: z.nullable(z.string()).optional(),
     createdAt: z.string(),
     _links: z.lazy(() => ListSettlementCaptureResponseLinks$inboundSchema),
+    _embedded: z.lazy(() => ListSettlementCaptureResponseEmbedded$inboundSchema)
+      .optional(),
     settlementAmount: z.nullable(
       z.lazy(() => ListSettlementCaptureResponseSettlementAmount$inboundSchema),
     ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

@@ -4540,7 +4540,7 @@ run();
 
 ### Response
 
-**Promise\<[models.PaymentResponseEmbedded](../../models/paymentresponseembedded.md)\>**
+**Promise\<[models.PaymentResponse](../../models/paymentresponse.md)\>**
 
 ### Errors
 

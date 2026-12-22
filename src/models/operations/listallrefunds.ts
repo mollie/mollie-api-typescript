@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -36,6 +37,23 @@ export type ListAllRefundsGlobals = {
   testmode?: boolean | undefined;
 };
 
+/**
+ * This endpoint allows embedding related API items by appending the following values via the `embed` query string
+ *
+ * @remarks
+ * parameter.
+ */
+export const ListAllRefundsEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows embedding related API items by appending the following values via the `embed` query string
+ *
+ * @remarks
+ * parameter.
+ */
+export type ListAllRefundsEmbed = ClosedEnum<typeof ListAllRefundsEmbed>;
+
 export type ListAllRefundsRequest = {
   /**
    * Provide an ID to start the result set from the item with the given ID and onwards. This allows you to paginate the
@@ -61,7 +79,7 @@ export type ListAllRefundsRequest = {
    * @remarks
    * parameter.
    */
-  embed?: string | null | undefined;
+  embed?: ListAllRefundsEmbed | undefined;
   /**
    * The identifier referring to the [profile](get-profile) you wish to
    *
@@ -129,11 +147,16 @@ export type ListAllRefundsResponse = {
 };
 
 /** @internal */
+export const ListAllRefundsEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof ListAllRefundsEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListAllRefundsEmbed));
+
+/** @internal */
 export type ListAllRefundsRequest$Outbound = {
   from?: string | undefined;
   limit?: number | null | undefined;
   sort?: string | undefined;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   profileId?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
@@ -153,7 +176,7 @@ export const ListAllRefundsRequest$outboundSchema: z.ZodType<
     }).optional(),
     limit: z.nullable(z.number().int()).optional(),
     sort: models.Sorting$outboundSchema.optional(),
-    embed: z.nullable(z.string()).optional(),
+    embed: ListAllRefundsEmbed$outboundSchema.optional(),
     profileId: z.string().optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),

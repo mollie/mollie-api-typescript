@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -25,6 +26,23 @@ export type ListCapturesGlobals = {
    */
   testmode?: boolean | undefined;
 };
+
+/**
+ * This endpoint allows you to embed additional resources via the
+ *
+ * @remarks
+ * `embed` query string parameter.
+ */
+export const ListCapturesEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows you to embed additional resources via the
+ *
+ * @remarks
+ * `embed` query string parameter.
+ */
+export type ListCapturesEmbed = ClosedEnum<typeof ListCapturesEmbed>;
 
 export type ListCapturesRequest = {
   /**
@@ -48,7 +66,7 @@ export type ListCapturesRequest = {
    * @remarks
    * `embed` query string parameter.
    */
-  embed?: string | null | undefined;
+  embed?: ListCapturesEmbed | undefined;
   /**
    * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
    *
@@ -106,11 +124,16 @@ export type ListCapturesResponse = {
 };
 
 /** @internal */
+export const ListCapturesEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof ListCapturesEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListCapturesEmbed));
+
+/** @internal */
 export type ListCapturesRequest$Outbound = {
   paymentId: string;
   from?: string | undefined;
   limit?: number | null | undefined;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
   "X-Client-Signature"?: string | undefined;
@@ -131,7 +154,7 @@ export const ListCapturesRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^cpt_.+$",
     }).optional(),
     limit: z.nullable(z.number().int()).optional(),
-    embed: z.nullable(z.string()).optional(),
+    embed: ListCapturesEmbed$outboundSchema.optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),
     xClientSignature: z.string().optional(),

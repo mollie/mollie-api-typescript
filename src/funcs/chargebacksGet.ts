@@ -41,7 +41,7 @@ export function chargebacksGet(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.EntityChargebackEmbedded,
+    models.EntityChargeback,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -67,7 +67,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      models.EntityChargebackEmbedded,
+      models.EntityChargeback,
       | errors.ErrorResponse
       | ClientError
       | ResponseValidationError
@@ -196,7 +196,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.EntityChargebackEmbedded,
+    models.EntityChargeback,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -207,7 +207,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.EntityChargebackEmbedded$inboundSchema, {
+    M.json(200, models.EntityChargeback$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.jsonErr([400, 401, 404, 429], errors.ErrorResponse$inboundSchema, {
