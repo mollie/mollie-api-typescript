@@ -11,6 +11,10 @@ import { Amount, Amount$inboundSchema } from "./amount.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Metadata, Metadata$inboundSchema } from "./metadata.js";
 import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
+import {
   RefundExternalReferenceTypeResponse,
   RefundExternalReferenceTypeResponse$inboundSchema,
 } from "./refundexternalreferencetyperesponse.js";
@@ -70,6 +74,17 @@ export type ListSettlementRefundResponseLinks = {
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
   settlement?: UrlNullable | null | undefined;
+};
+
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get refund when the `embed` parameter was used; never present on other refund
+ * operations.
+ */
+export type ListSettlementRefundResponseEmbedded = {
+  payment?: PaymentResponseCore | undefined;
 };
 
 /**
@@ -165,6 +180,14 @@ export type ListSettlementRefundResponse = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: ListSettlementRefundResponseLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get refund when the `embed` parameter was used; never present on other refund
+   * operations.
+   */
+  embedded?: ListSettlementRefundResponseEmbedded | undefined;
   /**
    * The amount deducted from your account balance for this refund, converted to the currency your account is
    *
@@ -284,6 +307,28 @@ export function listSettlementRefundResponseLinksFromJSON(
 }
 
 /** @internal */
+export const ListSettlementRefundResponseEmbedded$inboundSchema: z.ZodType<
+  ListSettlementRefundResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function listSettlementRefundResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<ListSettlementRefundResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ListSettlementRefundResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListSettlementRefundResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListSettlementRefundResponseSettlementAmount$inboundSchema:
   z.ZodType<
     ListSettlementRefundResponseSettlementAmount,
@@ -338,12 +383,15 @@ export const ListSettlementRefundResponse$inboundSchema: z.ZodType<
     _links: z.lazy(() =>
       ListSettlementRefundResponseLinks$inboundSchema
     ),
+    _embedded: z.lazy(() => ListSettlementRefundResponseEmbedded$inboundSchema)
+      .optional(),
     settlementAmount: z.nullable(
       z.lazy(() => ListSettlementRefundResponseSettlementAmount$inboundSchema),
     ).optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

@@ -16,6 +16,10 @@ import {
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Metadata, Metadata$inboundSchema } from "./metadata.js";
 import { Mode, Mode$inboundSchema } from "./mode.js";
+import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
 import { Url, Url$inboundSchema } from "./url.js";
 import { UrlNullable, UrlNullable$inboundSchema } from "./urlnullable.js";
 
@@ -54,6 +58,17 @@ export type ListCaptureResponseLinks = {
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
   shipment?: UrlNullable | null | undefined;
+};
+
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get capture when the `embed` parameter was used; never present on other capture
+ * operations.
+ */
+export type ListCaptureResponseEmbedded = {
+  payment?: PaymentResponseCore | undefined;
 };
 
 export type ListCaptureResponse = {
@@ -114,6 +129,14 @@ export type ListCaptureResponse = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: ListCaptureResponseLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get capture when the `embed` parameter was used; never present on other capture
+   * operations.
+   */
+  embedded?: ListCaptureResponseEmbedded | undefined;
 };
 
 /** @internal */
@@ -150,6 +173,27 @@ export function listCaptureResponseLinksFromJSON(
 }
 
 /** @internal */
+export const ListCaptureResponseEmbedded$inboundSchema: z.ZodType<
+  ListCaptureResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function listCaptureResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<ListCaptureResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListCaptureResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListCaptureResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListCaptureResponse$inboundSchema: z.ZodType<
   ListCaptureResponse,
   z.ZodTypeDef,
@@ -168,9 +212,12 @@ export const ListCaptureResponse$inboundSchema: z.ZodType<
     settlementId: z.nullable(z.string()).optional(),
     createdAt: z.string(),
     _links: z.lazy(() => ListCaptureResponseLinks$inboundSchema),
+    _embedded: z.lazy(() => ListCaptureResponseEmbedded$inboundSchema)
+      .optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

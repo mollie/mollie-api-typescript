@@ -16,6 +16,10 @@ import {
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Metadata, Metadata$inboundSchema } from "./metadata.js";
 import { Mode, Mode$inboundSchema } from "./mode.js";
+import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
 import { Url, Url$inboundSchema } from "./url.js";
 import { UrlNullable, UrlNullable$inboundSchema } from "./urlnullable.js";
 
@@ -56,6 +60,17 @@ export type CaptureResponseLinks = {
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
   documentation: Url;
+};
+
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get capture when the `embed` parameter was used; never present on other capture
+ * operations.
+ */
+export type CaptureResponseEmbedded = {
+  payment?: PaymentResponseCore | undefined;
 };
 
 export type CaptureResponse = {
@@ -116,6 +131,14 @@ export type CaptureResponse = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: CaptureResponseLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get capture when the `embed` parameter was used; never present on other capture
+   * operations.
+   */
+  embedded?: CaptureResponseEmbedded | undefined;
 };
 
 /** @internal */
@@ -153,6 +176,27 @@ export function captureResponseLinksFromJSON(
 }
 
 /** @internal */
+export const CaptureResponseEmbedded$inboundSchema: z.ZodType<
+  CaptureResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function captureResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<CaptureResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => CaptureResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'CaptureResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const CaptureResponse$inboundSchema: z.ZodType<
   CaptureResponse,
   z.ZodTypeDef,
@@ -171,9 +215,11 @@ export const CaptureResponse$inboundSchema: z.ZodType<
     settlementId: z.nullable(z.string()).optional(),
     createdAt: z.string(),
     _links: z.lazy(() => CaptureResponseLinks$inboundSchema),
+    _embedded: z.lazy(() => CaptureResponseEmbedded$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

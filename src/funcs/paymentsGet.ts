@@ -41,7 +41,7 @@ export function paymentsGet(
   options?: RequestOptions,
 ): APIPromise<
   Result<
-    models.PaymentResponseEmbedded,
+    models.PaymentResponse,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -67,7 +67,7 @@ async function $do(
 ): Promise<
   [
     Result<
-      models.PaymentResponseEmbedded,
+      models.PaymentResponse,
       | errors.ErrorResponse
       | ClientError
       | ResponseValidationError
@@ -190,7 +190,7 @@ async function $do(
   };
 
   const [result] = await M.match<
-    models.PaymentResponseEmbedded,
+    models.PaymentResponse,
     | errors.ErrorResponse
     | ClientError
     | ResponseValidationError
@@ -201,7 +201,7 @@ async function $do(
     | UnexpectedClientError
     | SDKValidationError
   >(
-    M.json(200, models.PaymentResponseEmbedded$inboundSchema, {
+    M.json(200, models.PaymentResponse$inboundSchema, {
       ctype: "application/hal+json",
     }),
     M.jsonErr([400, 401, 404, 429], errors.ErrorResponse$inboundSchema, {

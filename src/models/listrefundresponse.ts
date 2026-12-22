@@ -14,6 +14,10 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Metadata, Metadata$inboundSchema } from "./metadata.js";
 import { Mode, Mode$inboundSchema } from "./mode.js";
 import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
+import {
   RefundExternalReferenceTypeResponse,
   RefundExternalReferenceTypeResponse$inboundSchema,
 } from "./refundexternalreferencetyperesponse.js";
@@ -77,6 +81,17 @@ export type ListRefundResponseLinks = {
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
   settlement?: UrlNullable | null | undefined;
+};
+
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get refund when the `embed` parameter was used; never present on other refund
+ * operations.
+ */
+export type ListRefundResponseEmbedded = {
+  payment?: PaymentResponseCore | undefined;
 };
 
 export type ListRefundResponse = {
@@ -147,6 +162,14 @@ export type ListRefundResponse = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: ListRefundResponseLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get refund when the `embed` parameter was used; never present on other refund
+   * operations.
+   */
+  embedded?: ListRefundResponseEmbedded | undefined;
 };
 
 /** @internal */
@@ -248,6 +271,27 @@ export function listRefundResponseLinksFromJSON(
 }
 
 /** @internal */
+export const ListRefundResponseEmbedded$inboundSchema: z.ZodType<
+  ListRefundResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function listRefundResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<ListRefundResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => ListRefundResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'ListRefundResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListRefundResponse$inboundSchema: z.ZodType<
   ListRefundResponse,
   z.ZodTypeDef,
@@ -271,9 +315,12 @@ export const ListRefundResponse$inboundSchema: z.ZodType<
       z.array(z.lazy(() => ListRefundResponseRoutingReversal$inboundSchema)),
     ).optional(),
     _links: z.lazy(() => ListRefundResponseLinks$inboundSchema),
+    _embedded: z.lazy(() => ListRefundResponseEmbedded$inboundSchema)
+      .optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

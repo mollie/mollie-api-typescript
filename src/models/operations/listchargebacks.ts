@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -25,6 +26,17 @@ export type ListChargebacksGlobals = {
    */
   testmode?: boolean | undefined;
 };
+
+/**
+ * This endpoint allows you to embed additional information via the `embed` query string parameter.
+ */
+export const ListChargebacksEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows you to embed additional information via the `embed` query string parameter.
+ */
+export type ListChargebacksEmbed = ClosedEnum<typeof ListChargebacksEmbed>;
 
 export type ListChargebacksRequest = {
   /**
@@ -45,7 +57,7 @@ export type ListChargebacksRequest = {
   /**
    * This endpoint allows you to embed additional information via the `embed` query string parameter.
    */
-  embed?: string | null | undefined;
+  embed?: ListChargebacksEmbed | undefined;
   /**
    * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
    *
@@ -103,11 +115,16 @@ export type ListChargebacksResponse = {
 };
 
 /** @internal */
+export const ListChargebacksEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof ListChargebacksEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(ListChargebacksEmbed));
+
+/** @internal */
 export type ListChargebacksRequest$Outbound = {
   paymentId: string;
   from?: string | undefined;
   limit?: number | null | undefined;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
   "X-Client-Signature"?: string | undefined;
@@ -128,7 +145,7 @@ export const ListChargebacksRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^chb_.+$",
     }).optional(),
     limit: z.nullable(z.number().int()).optional(),
-    embed: z.nullable(z.string()).optional(),
+    embed: ListChargebacksEmbed$outboundSchema.optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),
     xClientSignature: z.string().optional(),

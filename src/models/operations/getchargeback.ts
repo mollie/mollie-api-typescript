@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 
 export type GetChargebackGlobals = {
   /**
@@ -23,6 +24,17 @@ export type GetChargebackGlobals = {
   testmode?: boolean | undefined;
 };
 
+/**
+ * This endpoint allows you to embed additional information via the `embed` query string parameter.
+ */
+export const GetChargebackEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows you to embed additional information via the `embed` query string parameter.
+ */
+export type GetChargebackEmbed = ClosedEnum<typeof GetChargebackEmbed>;
+
 export type GetChargebackRequest = {
   /**
    * Provide the ID of the related payment.
@@ -35,7 +47,7 @@ export type GetChargebackRequest = {
   /**
    * This endpoint allows you to embed additional information via the `embed` query string parameter.
    */
-  embed?: string | null | undefined;
+  embed?: GetChargebackEmbed | undefined;
   /**
    * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
    *
@@ -61,10 +73,15 @@ export type GetChargebackRequest = {
 };
 
 /** @internal */
+export const GetChargebackEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof GetChargebackEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetChargebackEmbed));
+
+/** @internal */
 export type GetChargebackRequest$Outbound = {
   paymentId: string;
   chargebackId: string;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
   "X-Client-Signature"?: string | undefined;
@@ -84,7 +101,7 @@ export const GetChargebackRequest$outboundSchema: z.ZodType<
     chargebackId: z.string().refine(matchesPattern$("^chb_.+$"), {
       message: "Value must match pattern ^chb_.+$",
     }),
-    embed: z.nullable(z.string()).optional(),
+    embed: GetChargebackEmbed$outboundSchema.optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),
     xClientSignature: z.string().optional(),

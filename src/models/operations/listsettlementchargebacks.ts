@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$, safeParse } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 import { Result as SafeParseResult } from "../../types/fp.js";
 import { SDKValidationError } from "../errors/sdkvalidationerror.js";
 import * as models from "../index.js";
@@ -25,6 +26,19 @@ export type ListSettlementChargebacksGlobals = {
    */
   testmode?: boolean | undefined;
 };
+
+/**
+ * This endpoint allows you to embed additional information via the `embed` query string parameter.
+ */
+export const ListSettlementChargebacksEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows you to embed additional information via the `embed` query string parameter.
+ */
+export type ListSettlementChargebacksEmbed = ClosedEnum<
+  typeof ListSettlementChargebacksEmbed
+>;
 
 export type ListSettlementChargebacksRequest = {
   /**
@@ -45,7 +59,7 @@ export type ListSettlementChargebacksRequest = {
   /**
    * This endpoint allows you to embed additional information via the `embed` query string parameter.
    */
-  embed?: string | null | undefined;
+  embed?: ListSettlementChargebacksEmbed | undefined;
   /**
    * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
    *
@@ -103,11 +117,18 @@ export type ListSettlementChargebacksResponse = {
 };
 
 /** @internal */
+export const ListSettlementChargebacksEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof ListSettlementChargebacksEmbed
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.nativeEnum(ListSettlementChargebacksEmbed)
+);
+
+/** @internal */
 export type ListSettlementChargebacksRequest$Outbound = {
   settlementId: string;
   from?: string | undefined;
   limit?: number | null | undefined;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
   "X-Client-Signature"?: string | undefined;
@@ -128,7 +149,7 @@ export const ListSettlementChargebacksRequest$outboundSchema: z.ZodType<
       message: "Value must match pattern ^chb_.+$",
     }).optional(),
     limit: z.nullable(z.number().int()).optional(),
-    embed: z.nullable(z.string()).optional(),
+    embed: ListSettlementChargebacksEmbed$outboundSchema.optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),
     xClientSignature: z.string().optional(),

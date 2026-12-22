@@ -9,6 +9,7 @@ import {
   remap as remap$,
 } from "../../lib/primitives.js";
 import { lazySchema as lazySchema$ } from "../../lib/schemas.js";
+import { ClosedEnum } from "../../types/enums.js";
 
 export type GetCaptureGlobals = {
   /**
@@ -22,6 +23,23 @@ export type GetCaptureGlobals = {
    */
   testmode?: boolean | undefined;
 };
+
+/**
+ * This endpoint allows you to embed additional resources via the
+ *
+ * @remarks
+ * `embed` query string parameter.
+ */
+export const GetCaptureEmbed = {
+  Payment: "payment",
+} as const;
+/**
+ * This endpoint allows you to embed additional resources via the
+ *
+ * @remarks
+ * `embed` query string parameter.
+ */
+export type GetCaptureEmbed = ClosedEnum<typeof GetCaptureEmbed>;
 
 export type GetCaptureRequest = {
   /**
@@ -38,7 +56,7 @@ export type GetCaptureRequest = {
    * @remarks
    * `embed` query string parameter.
    */
-  embed?: string | null | undefined;
+  embed?: GetCaptureEmbed | undefined;
   /**
    * Most API credentials are specifically created for either live mode or test mode. In those cases the `testmode` query
    *
@@ -64,10 +82,15 @@ export type GetCaptureRequest = {
 };
 
 /** @internal */
+export const GetCaptureEmbed$outboundSchema: z.ZodNativeEnum<
+  typeof GetCaptureEmbed
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(GetCaptureEmbed));
+
+/** @internal */
 export type GetCaptureRequest$Outbound = {
   paymentId: string;
   captureId: string;
-  embed?: string | null | undefined;
+  embed?: string | undefined;
   testmode?: boolean | undefined;
   "idempotency-key"?: string | undefined;
   "X-Client-Signature"?: string | undefined;
@@ -87,7 +110,7 @@ export const GetCaptureRequest$outboundSchema: z.ZodType<
     captureId: z.string().refine(matchesPattern$("^cpt_.+$"), {
       message: "Value must match pattern ^cpt_.+$",
     }),
-    embed: z.nullable(z.string()).optional(),
+    embed: GetCaptureEmbed$outboundSchema.optional(),
     testmode: z.boolean().optional(),
     idempotencyKey: z.string().optional(),
     xClientSignature: z.string().optional(),

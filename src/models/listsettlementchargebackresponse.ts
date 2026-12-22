@@ -10,6 +10,10 @@ import { Result as SafeParseResult } from "../types/fp.js";
 import { Amount, Amount$inboundSchema } from "./amount.js";
 import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
+import {
   SettlementMode,
   SettlementMode$inboundSchema,
 } from "./settlementmode.js";
@@ -46,6 +50,17 @@ export type ListSettlementChargebackResponseLinks = {
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
   settlement?: UrlNullable | null | undefined;
+};
+
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+ * chargebacks.
+ */
+export type ListSettlementChargebackResponseEmbedded = {
+  payment?: PaymentResponseCore | undefined;
 };
 
 /**
@@ -115,6 +130,14 @@ export type ListSettlementChargebackResponse = {
    */
   links: ListSettlementChargebackResponseLinks;
   /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get chargeback when the `embed` parameter was used; never present when listing
+   * chargebacks.
+   */
+  embedded?: ListSettlementChargebackResponseEmbedded | undefined;
+  /**
    * Whether this entity was created in live mode or in test mode. Settlements are always in live mode.
    */
   mode?: SettlementMode | undefined;
@@ -178,6 +201,33 @@ export function listSettlementChargebackResponseLinksFromJSON(
 }
 
 /** @internal */
+export const ListSettlementChargebackResponseEmbedded$inboundSchema: z.ZodType<
+  ListSettlementChargebackResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function listSettlementChargebackResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<
+  ListSettlementChargebackResponseEmbedded,
+  SDKValidationError
+> {
+  return safeParse(
+    jsonString,
+    (x) =>
+      ListSettlementChargebackResponseEmbedded$inboundSchema.parse(
+        JSON.parse(x),
+      ),
+    `Failed to parse 'ListSettlementChargebackResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const ListSettlementChargebackResponseSettlementAmount$inboundSchema:
   z.ZodType<
     ListSettlementChargebackResponseSettlementAmount,
@@ -224,6 +274,9 @@ export const ListSettlementChargebackResponse$inboundSchema: z.ZodType<
     createdAt: z.string(),
     reversedAt: z.nullable(z.string()).optional(),
     _links: z.lazy(() => ListSettlementChargebackResponseLinks$inboundSchema),
+    _embedded: z.lazy(() =>
+      ListSettlementChargebackResponseEmbedded$inboundSchema
+    ).optional(),
     mode: SettlementMode$inboundSchema.optional(),
     settlementAmount: z.nullable(z.lazy(() =>
       ListSettlementChargebackResponseSettlementAmount$inboundSchema
@@ -231,6 +284,7 @@ export const ListSettlementChargebackResponse$inboundSchema: z.ZodType<
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

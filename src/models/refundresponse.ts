@@ -14,6 +14,10 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Metadata, Metadata$inboundSchema } from "./metadata.js";
 import { Mode, Mode$inboundSchema } from "./mode.js";
 import {
+  PaymentResponseCore,
+  PaymentResponseCore$inboundSchema,
+} from "./paymentresponsecore.js";
+import {
   RefundExternalReferenceTypeResponse,
   RefundExternalReferenceTypeResponse$inboundSchema,
 } from "./refundexternalreferencetyperesponse.js";
@@ -81,6 +85,17 @@ export type RefundResponseLinks = {
   documentation: Url;
 };
 
+/**
+ * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+ *
+ * @remarks
+ * in the response of Get refund when the `embed` parameter was used; never present on other refund
+ * operations.
+ */
+export type RefundResponseEmbedded = {
+  payment?: PaymentResponseCore | undefined;
+};
+
 export type RefundResponse = {
   /**
    * Indicates the response contains a refund object. Will always contain the string `refund` for this endpoint.
@@ -146,6 +161,14 @@ export type RefundResponse = {
    * An object with several relevant URLs. Every URL object will contain an `href` and a `type` field.
    */
   links: RefundResponseLinks;
+  /**
+   * An object with the embedded resources you requested via the `embed` query string parameter. Only present
+   *
+   * @remarks
+   * in the response of Get refund when the `embed` parameter was used; never present on other refund
+   * operations.
+   */
+  embedded?: RefundResponseEmbedded | undefined;
 };
 
 /** @internal */
@@ -247,6 +270,27 @@ export function refundResponseLinksFromJSON(
 }
 
 /** @internal */
+export const RefundResponseEmbedded$inboundSchema: z.ZodType<
+  RefundResponseEmbedded,
+  z.ZodTypeDef,
+  unknown
+> = /* @__PURE__ */ lazySchema$(() =>
+  z.object({
+    payment: PaymentResponseCore$inboundSchema.optional(),
+  })
+);
+
+export function refundResponseEmbeddedFromJSON(
+  jsonString: string,
+): SafeParseResult<RefundResponseEmbedded, SDKValidationError> {
+  return safeParse(
+    jsonString,
+    (x) => RefundResponseEmbedded$inboundSchema.parse(JSON.parse(x)),
+    `Failed to parse 'RefundResponseEmbedded' from JSON`,
+  );
+}
+
+/** @internal */
 export const RefundResponse$inboundSchema: z.ZodType<
   RefundResponse,
   z.ZodTypeDef,
@@ -270,9 +314,11 @@ export const RefundResponse$inboundSchema: z.ZodType<
       z.array(z.lazy(() => RefundResponseRoutingReversal$inboundSchema)),
     ).optional(),
     _links: z.lazy(() => RefundResponseLinks$inboundSchema),
+    _embedded: z.lazy(() => RefundResponseEmbedded$inboundSchema).optional(),
   }).transform((v) => {
     return remap$(v, {
       "_links": "links",
+      "_embedded": "embedded",
     });
   })
 );

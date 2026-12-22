@@ -66,7 +66,7 @@ export class Captures extends ClientSDK {
   async get(
     request: operations.GetCaptureRequest,
     options?: RequestOptions,
-  ): Promise<models.CaptureResponseEmbedded> {
+  ): Promise<models.CaptureResponse> {
     return unwrapAsync(capturesGet(
       this,
       request,
