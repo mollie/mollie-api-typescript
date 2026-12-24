@@ -11,9 +11,9 @@ import { SDKValidationError } from "./errors/sdkvalidationerror.js";
 import { Mode, Mode$inboundSchema } from "./mode.js";
 import { Url, Url$inboundSchema } from "./url.js";
 import {
-  WebhookEventTypes,
-  WebhookEventTypes$inboundSchema,
-} from "./webhookeventtypes.js";
+  WebhookEventTypesResponse,
+  WebhookEventTypesResponse$inboundSchema,
+} from "./webhookeventtypesresponse.js";
 import { WebhookStatus, WebhookStatus$inboundSchema } from "./webhookstatus.js";
 
 /**
@@ -58,7 +58,7 @@ export type CreateWebhook = {
   /**
    * The events types that are subscribed.
    */
-  eventTypes: Array<WebhookEventTypes>;
+  eventTypes: Array<WebhookEventTypesResponse>;
   /**
    * The subscription's current status.
    */
@@ -112,7 +112,7 @@ export const CreateWebhook$inboundSchema: z.ZodType<
     profileId: z.nullable(z.string()),
     createdAt: z.string(),
     name: z.string(),
-    eventTypes: z.array(WebhookEventTypes$inboundSchema),
+    eventTypes: z.array(WebhookEventTypesResponse$inboundSchema),
     status: WebhookStatus$inboundSchema,
     mode: Mode$inboundSchema,
     webhookSecret: z.string(),

@@ -308,4 +308,5 @@ export * from "./verificationofpayeeresponse.js";
 export * from "./verificationresultenum.js";
 export * from "./voucher.js";
 export * from "./webhookeventtypes.js";
+export * from "./webhookeventtypesresponse.js";
 export * from "./webhookstatus.js";
