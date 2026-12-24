@@ -60,7 +60,7 @@ import { Url, Url$inboundSchema } from "./url.js";
  * @remarks
  * that require explicit selection.
  */
-export const EntityWebhookEventWebhookEventTypes = {
+export const EntityWebhookEventWebhookEventTypesResponse = {
   PaymentPaid: "payment.paid",
   PaymentAuthorized: "payment.authorized",
   PaymentFailed: "payment.failed",
@@ -137,8 +137,8 @@ export const EntityWebhookEventWebhookEventTypes = {
  * @remarks
  * that require explicit selection.
  */
-export type EntityWebhookEventWebhookEventTypes = OpenEnum<
-  typeof EntityWebhookEventWebhookEventTypes
+export type EntityWebhookEventWebhookEventTypesResponse = OpenEnum<
+  typeof EntityWebhookEventWebhookEventTypesResponse
 >;
 
 export type Entity =
@@ -202,7 +202,7 @@ export type EntityWebhookEvent = {
    * The identifier uniquely referring to this event.
    */
   id: string;
-  webhookEventTypes: EntityWebhookEventWebhookEventTypes;
+  webhookEventTypesResponse: EntityWebhookEventWebhookEventTypesResponse;
   /**
    * The entity token that triggered the event
    */
@@ -222,13 +222,14 @@ export type EntityWebhookEvent = {
 };
 
 /** @internal */
-export const EntityWebhookEventWebhookEventTypes$inboundSchema: z.ZodType<
-  EntityWebhookEventWebhookEventTypes,
-  z.ZodTypeDef,
-  unknown
-> = /* @__PURE__ */ lazySchema$(() =>
-  openEnums.inboundSchema(EntityWebhookEventWebhookEventTypes)
-);
+export const EntityWebhookEventWebhookEventTypesResponse$inboundSchema:
+  z.ZodType<
+    EntityWebhookEventWebhookEventTypesResponse,
+    z.ZodTypeDef,
+    unknown
+  > = /* @__PURE__ */ lazySchema$(() =>
+    openEnums.inboundSchema(EntityWebhookEventWebhookEventTypesResponse)
+  );
 
 /** @internal */
 export const Entity$inboundSchema: z.ZodType<Entity, z.ZodTypeDef, unknown> =
@@ -325,7 +326,7 @@ export const EntityWebhookEvent$inboundSchema: z.ZodType<
   z.object({
     resource: z.string(),
     id: z.string(),
-    type: EntityWebhookEventWebhookEventTypes$inboundSchema,
+    type: EntityWebhookEventWebhookEventTypesResponse$inboundSchema,
     entityId: z.string(),
     createdAt: z.string(),
     _embedded: z.nullable(
@@ -334,7 +335,7 @@ export const EntityWebhookEvent$inboundSchema: z.ZodType<
     _links: z.lazy(() => EntityWebhookEventLinks$inboundSchema),
   }).transform((v) => {
     return remap$(v, {
-      "type": "webhookEventTypes",
+      "type": "webhookEventTypesResponse",
       "_embedded": "embedded",
       "_links": "links",
     });

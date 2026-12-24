@@ -93,10 +93,6 @@ export const WebhookEventTypes = {
 export type WebhookEventTypes = ClosedEnum<typeof WebhookEventTypes>;
 
 /** @internal */
-export const WebhookEventTypes$inboundSchema: z.ZodNativeEnum<
-  typeof WebhookEventTypes
-> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(WebhookEventTypes));
-/** @internal */
 export const WebhookEventTypes$outboundSchema: z.ZodNativeEnum<
   typeof WebhookEventTypes
-> = WebhookEventTypes$inboundSchema;
+> = /* @__PURE__ */ lazySchema$(() => z.nativeEnum(WebhookEventTypes));

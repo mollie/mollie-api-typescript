@@ -36920,6 +36920,7 @@ components:
             status:
               $ref: '#/components/schemas/settlement-payment-status'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount'
                 - description: |-
@@ -36972,6 +36973,7 @@ components:
             status:
               $ref: '#/components/schemas/settlement-capture-status'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount-nullable'
               description: The amount settled to your account for this capture, converted to the currency your account is settled in.
@@ -37029,6 +37031,7 @@ components:
             status:
               $ref: '#/components/schemas/settlement-refund-status'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount-nullable'
               description: |-
@@ -37062,6 +37065,7 @@ components:
             mode:
               $ref: '#/components/schemas/settlement-mode'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount-nullable'
               description: |-
@@ -44745,6 +44749,7 @@ components:
             status:
               $ref: '#/components/schemas/settlement-payment-status'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount'
                 - description: |-
@@ -44874,6 +44879,7 @@ components:
             status:
               $ref: '#/components/schemas/settlement-capture-status'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount-nullable'
               description: The amount settled to your account for this capture, converted to the currency your account is settled in.
@@ -45051,6 +45057,7 @@ components:
             status:
               $ref: '#/components/schemas/settlement-refund-status'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount-nullable'
               description: |-
@@ -45173,6 +45180,7 @@ components:
             mode:
               $ref: '#/components/schemas/settlement-mode'
             settlementAmount:
+              deprecated: false
               allOf:
                 - $ref: '#/components/schemas/amount-nullable'
               description: |-
@@ -49176,7 +49184,7 @@ components:
       description: |-
         The list of events to enable for this webhook. You may specify `'*'` to add all events, except those
         that require explicit selection.
-      x-speakeasy-name-override: webhook-event-types
+      x-speakeasy-name-override: webhook-event-types-response
       enum:
         - payment.paid
         - payment.authorized

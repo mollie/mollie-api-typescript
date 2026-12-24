@@ -1,4 +1,4 @@
-# EntityWebhookEventWebhookEventTypes
+# EntityWebhookEventWebhookEventTypesResponse
 
 The list of events to enable for this webhook. You may specify `'*'` to add all events, except those
 that require explicit selection.
@@ -6,9 +6,9 @@ that require explicit selection.
 ## Example Usage
 
 ```typescript
-import { EntityWebhookEventWebhookEventTypes } from "mollie-api-typescript/models";
+import { EntityWebhookEventWebhookEventTypesResponse } from "mollie-api-typescript/models";
 
-let value: EntityWebhookEventWebhookEventTypes = "payment-link.paid";
+let value: EntityWebhookEventWebhookEventTypesResponse = "payment-link.paid";
 
 // Open enum: unrecognized values are captured as Unrecognized<string>
 ```
