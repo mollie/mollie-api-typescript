@@ -36595,7 +36595,6 @@ components:
           required:
             - self
             - payment
-            - documentation
           properties:
             self:
               $ref: '#/components/schemas/url'
@@ -36759,7 +36758,6 @@ components:
           required:
             - self
             - payment
-            - documentation
           properties:
             self:
               $ref: '#/components/schemas/url'
@@ -36851,7 +36849,6 @@ components:
           required:
             - self
             - payment
-            - documentation
           properties:
             self:
               $ref: '#/components/schemas/url'
@@ -48657,7 +48654,6 @@ components:
           required:
             - self
             - payment
-            - documentation
           properties:
             self:
               $ref: '#/components/schemas/url'
@@ -48808,7 +48804,6 @@ components:
           required:
             - self
             - payment
-            - documentation
           properties:
             self:
               $ref: '#/components/schemas/url'

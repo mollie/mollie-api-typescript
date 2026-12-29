@@ -57,7 +57,7 @@ export type EntityCaptureResponseLinks = {
   /**
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
-  documentation: Url;
+  documentation?: Url | undefined;
 };
 
 export type EntityCaptureResponse = {
@@ -140,7 +140,7 @@ export const EntityCaptureResponseLinks$inboundSchema: z.ZodType<
     payment: Url$inboundSchema,
     settlement: z.nullable(UrlNullable$inboundSchema).optional(),
     shipment: z.nullable(UrlNullable$inboundSchema).optional(),
-    documentation: Url$inboundSchema,
+    documentation: Url$inboundSchema.optional(),
   })
 );
 

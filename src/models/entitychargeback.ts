@@ -49,7 +49,7 @@ export type EntityChargebackLinks = {
   /**
    * In v2 endpoints, URLs are commonly represented as objects with an `href` and `type` field.
    */
-  documentation: Url;
+  documentation?: Url | undefined;
 };
 
 /**
@@ -154,7 +154,7 @@ export const EntityChargebackLinks$inboundSchema: z.ZodType<
     self: Url$inboundSchema,
     payment: Url$inboundSchema,
     settlement: z.nullable(UrlNullable$inboundSchema).optional(),
-    documentation: Url$inboundSchema,
+    documentation: Url$inboundSchema.optional(),
   })
 );
 
