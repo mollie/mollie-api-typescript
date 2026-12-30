@@ -1,19 +1,19 @@
 lockVersion: 2.0.0
 id: 76982daf-49ff-4801-baec-ca0febb15538
 management:
-  docChecksum: 9db9635df262c51f70fc5193332ebe89
+  docChecksum: 8f5aa097e5146205acfaa83c27e9af6a
   docVersion: 1.0.0
   speakeasyVersion: 1.814.8
   generationVersion: 2.973.9
-  releaseVersion: 1.13.12
-  configChecksum: c35b48382865633fb370ea7142c5a097
+  releaseVersion: 1.13.13
+  configChecksum: 6bad92545eae099cf6c72404aa1a8827
   repoURL: https://github.com/mollie/mollie-api-typescript.git
   installationURL: https://github.com/mollie/mollie-api-typescript
   published: true
 persistentEdits:
-  generation_id: 09eb406f-becc-4119-bcef-09a375aa82d8
-  pristine_commit_hash: ddac02c6f080ae5e1c7312df83712bbd946ffdaf
-  pristine_tree_hash: c2d928d16cc2b9a6cf3d686a15e37d19e291e44d
+  generation_id: d69bbb07-310a-4dcc-8d66-afb0b87b3010
+  pristine_commit_hash: 1a0bff1f81a6095ea6f50df913d2e73fab7868d9
+  pristine_tree_hash: 18669ae95dfed2065164829c054f3458dfec7e99
 features:
   typescript:
     additionalDependencies: 0.1.0
@@ -2903,8 +2903,8 @@ trackedFiles:
     pristine_git_object: 5e3a2a2731ed426d61a11efce966ced7bc90e304
   docs/models/operations/listmethodsrequest.md:
     id: 8942ce207aa4
-    last_write_checksum: sha1:526914c14ab0a84a9875b94adc50ac4a03f4091c
-    pristine_git_object: 1762ff5b8698348d23887403eadb386c5c69946b
+    last_write_checksum: sha1:0620307c3aaeaa38c207ddf6ca029b33dac3755c
+    pristine_git_object: a8200fa055cc16e533dc9f0ebd0fbcb3eba08590
   docs/models/operations/listmethodsresponse.md:
     id: ee68bb710bdb
     last_write_checksum: sha1:7a641a82e1a37f9021ac63ca159f0710c30413d0
@@ -4623,8 +4623,8 @@ trackedFiles:
     pristine_git_object: 52a6d4ea959c256db4b6023a544ba73d45daf6a8
   docs/sdks/methods/README.md:
     id: 430c1db41d45
-    last_write_checksum: sha1:9e9477ccc713e5f6c70444187837bd138da4ee01
-    pristine_git_object: 74b2bfe394b7e3ab2dbf52dc5980f5cd7491a4d0
+    last_write_checksum: sha1:e913f2b0682fd67e4648ac5b68be2dcb342bd8c0
+    pristine_git_object: d8a53c71b82661121ebe636d2f9330ad45a117b0
   docs/sdks/oauth/README.md:
     id: 80ad2c1a7b62
     last_write_checksum: sha1:3155c8c83a18ff1b3902b707a10b20fbbd6db91d
@@ -4739,12 +4739,12 @@ trackedFiles:
     pristine_git_object: e1171773b572d8ba64c299bd51728aa399e279c0
   jsr.json:
     id: 7f6ab7767282
-    last_write_checksum: sha1:f427c56df172d3516edba7351dd02f2b02cc39b9
-    pristine_git_object: 24a35e9bdbfc356455e7f9c9fd9a834dc2692bcc
+    last_write_checksum: sha1:efe2f4ed8ce7e6dcbf125566ef231b25dcdafe11
+    pristine_git_object: 034664d0d6e3f032757dba1db0ead8b40936f04b
   package.json:
     id: 7030d0b2f71b
-    last_write_checksum: sha1:43813a02365c235b199c5d84f3fcaefeabc82031
-    pristine_git_object: 290efeb7ed2b3b4dfe988acb06940f014f40fa8c
+    last_write_checksum: sha1:7af00dc8a15eaecacf6798fac092f3eaa35e643b
+    pristine_git_object: a7c498ed3b3f811742cd74927ffebf07f7017724
   src/core.ts:
     id: f431fdbcd144
     last_write_checksum: sha1:9c549ca676523723d1e1a5513f6cc441c1da0e78
@@ -5023,8 +5023,8 @@ trackedFiles:
     pristine_git_object: c973523b8c7c9f9304e64ab9980480e2027bf404
   src/funcs/methodsList.ts:
     id: 92be471f3aa4
-    last_write_checksum: sha1:68044531d4ea92c4eb0bf3ceb990934c721e1440
-    pristine_git_object: f4cffe70e9ad30b872fdae367fc0000fdb7aab9b
+    last_write_checksum: sha1:c06a129bfe003e0314cbb8f9838da3830cff073d
+    pristine_git_object: ff5f13efa4f4dbaa2a6ab14f8b4585c4c5ceb96a
   src/funcs/oauthGenerate.ts:
     id: 35ab1f6a4a10
     last_write_checksum: sha1:87bebd93f1ba372bd33417e52e2ecb5a5733e6ab
@@ -5447,8 +5447,8 @@ trackedFiles:
     pristine_git_object: 42d9739ab67c2fec0689f83777ffa5e1f875e5d5
   src/lib/config.ts:
     id: 320761608fb3
-    last_write_checksum: sha1:75135a79786e815ffb8eb9bfa0c5b19975c6fd0b
-    pristine_git_object: 48e2a04e0198d0c24e2eae3d5077d11873cc7403
+    last_write_checksum: sha1:09b7e0eef3f3afa42e630289ae2b8afef750f7ab
+    pristine_git_object: 80875c0f4ab393672f2113f7650f9154657c06a8
   src/lib/encodings.ts:
     id: 3bd8ead98afd
     last_write_checksum: sha1:9f7ceed155e986b115a171e9ff645533307619c6
@@ -7270,8 +7270,8 @@ trackedFiles:
     pristine_git_object: 9b97ba0d49b8c5654af2ea897d9fbba4ceb88592
   src/models/operations/listmethods.ts:
     id: 58af1354f2ac
-    last_write_checksum: sha1:3d24a9fcd4f38e2af387c3ee28c3a680da21e551
-    pristine_git_object: 2e0936ff9799924c29c14ae2ddd9f020dfc12f21
+    last_write_checksum: sha1:1eb8bcb894abd1b19a3349f24f253bf4ef57c1cf
+    pristine_git_object: 4cbe0e95bf38950d89022d2573340c62be2ec62c
   src/models/operations/listpartnerclients.ts:
     id: fa92bc3d6550
     last_write_checksum: sha1:d1a135b05d6a022d4969dcd3574bf347d2fa44d2
@@ -8877,8 +8877,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
           profileId: "pfl_5B8cwPMGnU"
           include: "issuers"
           testmode: false
@@ -8897,8 +8897,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
           profileId: "pfl_5B8cwPMGnU"
           include: "issuers"
           testmode: false
@@ -8917,8 +8917,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
           profileId: "pfl_5B8cwPMGnU"
           include: "issuers"
           testmode: false
@@ -8937,8 +8937,8 @@ examples:
           locale: "en_US"
           amount: {"currency": "EUR", "value": "10.00"}
           billingCountry: "DE"
-          includeWallets: "applepay"
-          orderLineCategories: "eco"
+          includeWallets: ["applepay"]
+          orderLineCategories: ["eco"]
           profileId: "pfl_5B8cwPMGnU"
           include: "issuers"
           testmode: false
@@ -15115,22 +15115,7 @@ examples:
 examplesVersion: 1.0.2
 releaseNotes: |
   ## Typescript SDK Changes:
-  * `client.settlements.listPayments()`:  `response.Embedded.payments[].Embedded` **Changed**
-  * `client.webhookEvents.get()`:  `response.Embedded.entity` **Changed**
-  * `client.payments.create()`:  `response.Embedded` **Changed**
-  * `client.payments.list()`:  `response.Embedded.payments[].Embedded` **Changed**
-  * `client.payments.get()`:  `response.Embedded` **Changed**
-  * `client.payments.update()`:  `response.Embedded` **Changed**
-  * `client.payments.cancel()`:  `response.Embedded` **Changed**
-  * `client.refunds.create()`:  `response.Links.documentation` **Changed**
-  * `client.refunds.get()`:  `response.Links.documentation` **Changed**
-  * `client.chargebacks.get()`:  `response.Links.documentation` **Changed**
-  * `client.captures.create()`:  `response.Links.documentation` **Changed**
-  * `client.captures.get()`:  `response.Links.documentation` **Changed**
-  * `client.paymentLinks.listPayments()`:  `response.Embedded.payments[].Embedded` **Changed**
-  * `client.customers.createPayment()`:  `response.Embedded` **Changed**
-  * `client.customers.listPayments()`:  `response.Embedded.payments[].Embedded` **Changed**
-  * `client.subscriptions.listPayments()`:  `response.Embedded.payments[].Embedded` **Changed**
+  * `client.methods.list()`:  `request` **Changed** (Breaking ⚠️)
 generatedFiles:
   - .devcontainer/README.md
   - .devcontainer/devcontainer.json

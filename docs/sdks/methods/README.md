@@ -58,8 +58,12 @@ async function run() {
     },
     resource: "payments",
     billingCountry: "DE",
-    includeWallets: "applepay",
-    orderLineCategories: "eco",
+    includeWallets: [
+      "applepay",
+    ],
+    orderLineCategories: [
+      "eco",
+    ],
     include: "issuers",
     idempotencyKey: "123e4567-e89b-12d3-a456-426",
     xClientSignature: "MEUCIQDx8sJvK3z...",
@@ -100,8 +104,12 @@ async function run() {
     },
     resource: "payments",
     billingCountry: "DE",
-    includeWallets: "applepay",
-    orderLineCategories: "eco",
+    includeWallets: [
+      "applepay",
+    ],
+    orderLineCategories: [
+      "eco",
+    ],
     include: "issuers",
     idempotencyKey: "123e4567-e89b-12d3-a456-426",
     xClientSignature: "MEUCIQDx8sJvK3z...",
@@ -141,8 +149,12 @@ async function run() {
     },
     resource: "payments",
     billingCountry: "DE",
-    includeWallets: "applepay",
-    orderLineCategories: "eco",
+    includeWallets: [
+      "applepay",
+    ],
+    orderLineCategories: [
+      "eco",
+    ],
     include: "issuers",
     idempotencyKey: "123e4567-e89b-12d3-a456-426",
     xClientSignature: "MEUCIQDx8sJvK3z...",
@@ -183,8 +195,12 @@ async function run() {
     },
     resource: "payments",
     billingCountry: "DE",
-    includeWallets: "applepay",
-    orderLineCategories: "eco",
+    includeWallets: [
+      "applepay",
+    ],
+    orderLineCategories: [
+      "eco",
+    ],
     include: "issuers",
     idempotencyKey: "123e4567-e89b-12d3-a456-426",
     xClientSignature: "MEUCIQDx8sJvK3z...",
@@ -224,8 +240,12 @@ async function run() {
     },
     resource: "payments",
     billingCountry: "DE",
-    includeWallets: "applepay",
-    orderLineCategories: "eco",
+    includeWallets: [
+      "applepay",
+    ],
+    orderLineCategories: [
+      "eco",
+    ],
     include: "issuers",
     idempotencyKey: "123e4567-e89b-12d3-a456-426",
     xClientSignature: "MEUCIQDx8sJvK3z...",
@@ -266,8 +286,12 @@ async function run() {
     },
     resource: "payments",
     billingCountry: "DE",
-    includeWallets: "applepay",
-    orderLineCategories: "eco",
+    includeWallets: [
+      "applepay",
+    ],
+    orderLineCategories: [
+      "eco",
+    ],
     include: "issuers",
     idempotencyKey: "123e4567-e89b-12d3-a456-426",
     xClientSignature: "MEUCIQDx8sJvK3z...",

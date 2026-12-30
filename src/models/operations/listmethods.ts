@@ -88,7 +88,7 @@ export type ListMethodsRequest = {
    * @remarks
    * to check if they are available on the shoppers device, hence the need to indicate your support.
    */
-  includeWallets?: models.MethodIncludeWalletsParameter | undefined;
+  includeWallets?: Array<models.MethodIncludeWalletsParameter> | undefined;
   /**
    * A comma-separated list of the line categories you support in your checkout.
    *
@@ -96,7 +96,7 @@ export type ListMethodsRequest = {
    *
    * Example: `/v2/methods?orderLineCategories=eco,meal`
    */
-  orderLineCategories?: models.LineCategories | undefined;
+  orderLineCategories?: Array<models.LineCategories> | undefined;
   /**
    * The identifier referring to the [profile](get-profile) you wish to
    *
@@ -186,8 +186,8 @@ export type ListMethodsRequest$Outbound = {
   amount?: models.Amount$Outbound | undefined;
   resource?: string | undefined;
   billingCountry?: string | undefined;
-  includeWallets?: string | undefined;
-  orderLineCategories?: string | undefined;
+  includeWallets?: Array<string> | undefined;
+  orderLineCategories?: Array<string> | undefined;
   profileId?: string | undefined;
   include?: string | null | undefined;
   testmode?: boolean | undefined;
@@ -208,9 +208,10 @@ export const ListMethodsRequest$outboundSchema: z.ZodType<
     amount: models.Amount$outboundSchema.optional(),
     resource: models.MethodResourceParameter$outboundSchema.optional(),
     billingCountry: z.string().optional(),
-    includeWallets: models.MethodIncludeWalletsParameter$outboundSchema
+    includeWallets: z.array(models.MethodIncludeWalletsParameter$outboundSchema)
       .optional(),
-    orderLineCategories: models.LineCategories$outboundSchema.optional(),
+    orderLineCategories: z.array(models.LineCategories$outboundSchema)
+      .optional(),
     profileId: z.string().optional(),
     include: z.nullable(z.string()).optional(),
     testmode: z.boolean().optional(),
