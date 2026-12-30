@@ -123,11 +123,13 @@ async function $do(
       "amount": payload?.amount,
     }),
     encodeFormQuery({
+      "includeWallets": payload?.includeWallets,
+      "orderLineCategories": payload?.orderLineCategories,
+    }, { explode: false }),
+    encodeFormQuery({
       "billingCountry": payload?.billingCountry,
       "include": payload?.include,
-      "includeWallets": payload?.includeWallets,
       "locale": payload?.locale,
-      "orderLineCategories": payload?.orderLineCategories,
       "profileId": payload?.profileId ?? client._options.profileId,
       "resource": payload?.resource,
       "sequenceType": payload?.sequenceType,
