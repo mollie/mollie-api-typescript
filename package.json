@@ -1,6 +1,6 @@
 {
   "name": "mollie-api-typescript",
-  "version": "1.13.13",
+  "version": "1.13.14",
   "author": "Speakeasy",
   "type": "module",
   "tshy": {
